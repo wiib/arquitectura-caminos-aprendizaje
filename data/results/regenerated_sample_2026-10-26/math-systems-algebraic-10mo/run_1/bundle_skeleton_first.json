@@ -1,0 +1,1107 @@
+{
+  "bundle_id": "408dd2d8-71b9-4ddd-bfb7-4b3973052252",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Resolución de sistemas de dos ecuaciones lineales con dos incógnitas",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_10MO",
+    "learning_objective": "Resolver sistemas de dos ecuaciones lineales con dos incógnitas mediante sustitución, igualación y eliminación, verificando la solución en ambas ecuaciones.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.1.55",
+      "M.4.1.56",
+      "M.4.1.20"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Sistemas de ecuaciones y solución como par ordenado",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "linear_system_solution",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Un sistema de dos ecuaciones lineales con dos incógnitas está formado por dos igualdades de primer grado que deben cumplirse al mismo tiempo, por ejemplo:\n(1) x + y = 7\n(2) 2x - y = 2\n\nCada ecuación, por separado, tiene infinitas parejas de valores que la cumplen; en el plano se representa como una recta. Cuando reunimos las dos ecuaciones, buscamos la pareja de valores que satisface las dos a la vez.\n\nLa solución del sistema es un par ordenado (x, y). Decir que (3, 4) es la solución significa que al reemplazar x = 3 e y = 4 se cumplen ambas igualdades: 3 + 4 = 7 y 2(3) - 4 = 2.\n\nPropiedades importantes:\n- El orden del par importa: (3, 4) no es lo mismo que (4, 3).\n- Un par ordenado solo es solución si verifica las dos ecuaciones, no únicamente una.\n- Gráficamente, la solución es el punto donde se cortan las dos rectas; si las rectas se cortan en un solo punto, el sistema tiene solución única.\n\nPara comprobar cualquier respuesta, sustituye el par ordenado en las dos ecuaciones originales: si las dos igualdades son verdaderas, la solución es correcta.",
+            "hints": [
+              "Antes de aceptar un par ordenado como solución, sustitúyelo en las dos ecuaciones del sistema.",
+              "Recuerda que en un par ordenado el primer valor corresponde a x y el segundo a y."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_te_1",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para comprobar tu solución de {concept}, pregúntate: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_te_2",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Excelente: verificaste el par ordenado en las dos ecuaciones, que es justamente la regla del {concept}.",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -2.0,
+              "x_max": 8.0,
+              "y_min": -4.0,
+              "y_max": 10.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "x + y = 7",
+                  "slope": -1.0,
+                  "intercept": 7.0
+                },
+                {
+                  "label": "2x - y = 2",
+                  "slope": 2.0,
+                  "intercept": -2.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Dos rectas que se cortan en el punto (3, 4) del plano cartesiano.",
+                "long_description": "La recta y = -x + 7 desciende y la recta y = 2x - 2 asciende. Se cruzan exactamente en el punto (3, 4), que es el par ordenado que satisface las dos ecuaciones del sistema. Cualquier otro punto de una sola recta cumple únicamente una de las dos igualdades."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_02",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "En el bar de la escuela, Ana compra 1 jugo y 1 sándwich y paga 5 dólares. Luis compra 1 jugo y 2 sándwiches iguales a los de Ana y paga 8 dólares.\n\nCada compra nos da una condición sobre los mismos dos precios desconocidos: el precio del jugo (j) y el precio del sándwich (s).\n- Compra de Ana: j + s = 5\n- Compra de Luis: j + 2s = 8\n\nNinguna compra, por separado, alcanza para conocer los dos precios: la primera sola admite muchas parejas (j, s) y la segunda también. Solo cuando consideramos las dos condiciones al mismo tiempo obtenemos una única pareja de precios: el jugo cuesta 2 dólares y el sándwich 3 dólares, es decir, el par ordenado (2, 3).\n\nComprobación: 2 + 3 = 5 (se cumple la primera condición) y 2 + 2(3) = 8 (se cumple la segunda).\n\nLa analogía clave: la solución del sistema es la respuesta que deja satisfechas todas las condiciones a la vez, igual que un precio debe explicar el total de Ana y el total de Luis simultáneamente.",
+            "hints": [
+              "¿Qué dos cantidades desconocidas se repiten en las dos compras?",
+              "Si un par de precios explica solo una compra, ¿qué debe ocurrir para que explique las dos?"
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_ca_1",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Piensa en las dos compras como dos condiciones simultáneas sobre el {concept}: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_ca_2",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Detectamos este error: {student_error}. Recuerda que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -1.0,
+              "x_max": 7.0,
+              "y_min": -1.0,
+              "y_max": 7.0,
+              "x_label": "precio del jugo (j)",
+              "y_label": "precio del sándwich (s)",
+              "series": [
+                {
+                  "label": "j + s = 5",
+                  "slope": -1.0,
+                  "intercept": 5.0
+                },
+                {
+                  "label": "j + 2s = 8",
+                  "slope": 1.0,
+                  "intercept": 4.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Rectas s = -j + 5 y s = 0.5j + 4, que se cortan en el punto (2, 3).",
+                "long_description": "La primera recta representa la compra de Ana y la segunda la de Luis. Se cruzan en el punto (2, 3), lo que significa que el jugo cuesta 2 dólares y el sándwich 3 dólares; esa es la única pareja de precios que explica las dos compras al mismo tiempo."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_03",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Comprueba si reconoces el par ordenado que satisface al mismo tiempo las dos ecuaciones del sistema:\nx + y = 7\n2x - y = 2\n\nRecuerda que un par ordenado (x, y) solo es solución si al reemplazarlo en las dos ecuaciones se obtienen dos igualdades verdaderas.",
+            "hints": [
+              "Sustituye el par en la primera ecuación y luego en la segunda; deben cumplirse las dos.",
+              "El primer número del par ordenado es x y el segundo es y; no los intercambies al reemplazar."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál par ordenado es solución del sistema x + y = 7; 2x - y = 2?",
+              "options": [
+                {
+                  "option_id": "opt_1",
+                  "text": "(3, 4)",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: 3 + 4 = 7 y 2(3) - 4 = 2, por lo que el par satisface las dos ecuaciones del sistema.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_2",
+                  "text": "(4, 3)",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Verifica solo la primera ecuación (4 + 3 = 7), pero en la segunda 2(4) - 3 = 5, no 2. Un par solo es solución si cumple ambas igualdades.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                },
+                {
+                  "option_id": "opt_3",
+                  "text": "(3, -4)",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Proviene de un error de signo al despejar: 2(3) - (-4) = 10, que no es 2. Al sustituir hay que conservar el signo del valor y usar paréntesis.",
+                  "misconception_type": "ELIMINATION_SIGN_ERROR"
+                },
+                {
+                  "option_id": "opt_4",
+                  "text": "(7, 0)",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se toma un par que anula y en la primera ecuación, pero no se verifica la segunda: 2(7) - 0 = 14, no 2. La solución debe cumplir las dos condiciones simultáneas.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_fa_1",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "El error que apareció fue: {student_error}. Aplica esta regla: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_fa_2",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Vuelve a tu par ordenado y pregúntate: {guiding_question}",
+                "variables": [
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_fa_3",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Muy bien: comprobaste el {concept} en las dos ecuaciones antes de responder.",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -2.0,
+              "x_max": 8.0,
+              "y_min": -6.0,
+              "y_max": 10.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "x + y = 7",
+                  "slope": -1.0,
+                  "intercept": 7.0
+                },
+                {
+                  "label": "2x - y = 2",
+                  "slope": 2.0,
+                  "intercept": -2.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Rectas y = -x + 7 y y = 2x - 2, con su único punto de corte.",
+                "long_description": "Las dos rectas del sistema se cruzan en un solo punto, que corresponde al par ordenado solución. Puedes usar la gráfica para estimar ese punto y luego confirmarlo sustituyéndolo en las dos ecuaciones."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Método de sustitución",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "substitution_method",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "MÉTODO DE SUSTITUCIÓN PASO A PASO\n\nResolver el sistema:\n(1) y = 2x + 1\n(2) 3x + y = 11\n\nPaso 1. Despejar una incógnita en una de las ecuaciones.\nLa ecuación (1) ya tiene a y despejada: y = 2x + 1. Si ninguna estuviera despejada, elegimos la incógnita con coeficiente 1 o -1 para que el despeje sea más simple.\n\nPaso 2. Sustituir esa expresión en la OTRA ecuación.\nReemplazamos y por (2x + 1) en la ecuación (2):\n3x + (2x + 1) = 11\nObserva que al escribir la expresión entre paréntesis conservamos el signo de todos sus términos; ese detalle evita la mayor parte de los errores.\n\nPaso 3. Resolver la ecuación que queda, que ya tiene una sola incógnita.\n3x + 2x + 1 = 11\n5x + 1 = 11\n5x = 11 - 1\n5x = 10\nx = 2\n\nPaso 4. Hallar el valor de la otra incógnita.\nSustituimos x = 2 en la expresión despejada (1):\ny = 2(2) + 1 = 4 + 1 = 5\n\nPaso 5. Escribir el par ordenado completo.\nLa solución es (2, 5). No basta con x = 2: la solución de un sistema es la pareja de valores, no un valor suelto.\n\nPaso 6. Verificar en AMBAS ecuaciones originales.\nEn (1): 5 = 2(2) + 1 = 5 ✓\nEn (2): 3(2) + 5 = 6 + 5 = 11 ✓\nComo se cumplen las dos igualdades, (2, 5) es la solución del sistema.\n\nSEGUNDO CASO, CON SIGNO NEGATIVO\nResolver:\n(1) 2x + y = 8\n(2) 3x - y = 2\n\nDespejamos y de (1): y = 8 - 2x\nSustituimos en (2) escribiendo el paréntesis:\n3x - (8 - 2x) = 2\n3x - 8 + 2x = 2   ← el signo menos cambia el signo de los dos términos del paréntesis\n5x - 8 = 2\n5x = 10 → x = 2\nEntonces y = 8 - 2(2) = 4.\nSolución: (2, 4). Verificación: 2(2) + 4 = 8 ✓ y 3(2) - 4 = 2 ✓\n\nIDEA CLAVE: sustituir significa reemplazar una incógnita por una expresión equivalente, resolver la ecuación resultante de una sola incógnita y luego completar el par ordenado, verificando siempre en las dos ecuaciones originales.",
+            "hints": [
+              "Antes de sustituir, elige la ecuación donde alguna incógnita tenga coeficiente 1 o -1: el despeje será más corto y con menos signos.",
+              "Al reemplazar una expresión con dos términos, escríbela entre paréntesis; así el signo que la antecede afecta a todos sus términos."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_02_01_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Antes de sustituir, revisa cómo queda despejada la incógnita en {concept}. Pregúntate: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_02_01_02",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Bien: aplicaste la regla {rule} y conservaste la equivalencia entre las dos ecuaciones. Ahora verifica el par ordenado en ambas.",
+                "variables": [
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -6.0,
+              "x_max": 6.0,
+              "y_min": -4.0,
+              "y_max": 14.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "y = 2x + 1",
+                  "slope": 2.0,
+                  "intercept": 1.0
+                },
+                {
+                  "label": "3x + y = 11",
+                  "slope": -3.0,
+                  "intercept": 11.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Dos rectas que se cortan en el punto (2, 5): y = 2x + 1 y 3x + y = 11.",
+                "long_description": "La primera recta, y = 2x + 1, corta el eje y en 1 y sube dos unidades por cada unidad de x. La segunda, equivalente a y = 11 - 3x, corta el eje y en 11 y baja tres unidades por cada unidad de x. Ambas se intersecan en el punto (2, 5), que es el par ordenado que satisface las dos ecuaciones del sistema resuelto por sustitución."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "PRÁCTICA: RESUELVE POR SUSTITUCIÓN\n\nResuelve el siguiente sistema usando el método de sustitución y verifica tu respuesta en las dos ecuaciones:\n(1) x + y = 10\n(2) y = x + 4\n\nOrganiza tu trabajo en estos pasos:\n1. La ecuación (2) ya tiene a y despejada; sustitúyela en la ecuación (1) escribiendo la expresión entre paréntesis.\n2. Resuelve la ecuación de una sola incógnita que resulta.\n3. Reemplaza el valor encontrado en la expresión despejada para hallar la otra incógnita.\n4. Escribe el par ordenado completo y compruébalo en (1) y en (2).\n\nComprobación de tu resultado: en la ecuación (1), la suma de los dos valores debe dar 10; en la ecuación (2), el segundo valor debe superar al primero en 4.",
+            "hints": [
+              "Sustituir no es sumar: reemplaza la letra por toda la expresión, sin cambiar sus términos ni sus signos.",
+              "Cuando obtengas el valor de la primera incógnita, no te detengas: la solución de un sistema es un par ordenado (x, y), así que todavía falta el segundo valor.",
+              "Si al verificar una de las dos ecuaciones no se cumple la igualdad, revisa los signos del despeje antes de cambiar el resultado."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Al resolver por sustitución el sistema x + y = 10, y = x + 4, ¿cuál es el par ordenado solución?",
+              "options": [
+                {
+                  "option_id": "opt_1",
+                  "text": "(3, 7)",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: al sustituir queda x + (x + 4) = 10, es decir 2x = 6, de donde x = 3 e y = 3 + 4 = 7; el par verifica ambas ecuaciones.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_2",
+                  "text": "x = 3, sin indicar el valor de y",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se resolvió la ecuación resultante pero no se completó el par ordenado; un sistema de dos incógnitas se responde con los dos valores, no con uno solo.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                },
+                {
+                  "option_id": "opt_3",
+                  "text": "(-3, 7)",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El valor de y es correcto, pero al resolver 2x = 6 se cambió indebidamente el signo de x; un error de signo en el despeje produce un par que no satisface el sistema.",
+                  "misconception_type": "SIGN_ERROR_IN_SUBSTITUTION"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_02_02_01",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Detectamos este error: {student_error}. Recuerda que {rule} y vuelve a comprobar tu par ordenado en las dos ecuaciones.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_02_02_02",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Observa cómo queda {concept} después de sustituir y pregúntate: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -4.0,
+              "x_max": 10.0,
+              "y_min": -2.0,
+              "y_max": 12.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "x + y = 10",
+                  "slope": -1.0,
+                  "intercept": 10.0
+                },
+                {
+                  "label": "y = x + 4",
+                  "slope": 1.0,
+                  "intercept": 4.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Dos rectas que se cortan en (3, 7): x + y = 10 y y = x + 4.",
+                "long_description": "La recta x + y = 10, escrita como y = 10 - x, baja una unidad por cada unidad de x y corta el eje y en 10. La recta y = x + 4 sube una unidad por cada unidad de x y corta el eje y en 4. El punto de intersección es (3, 7), el par ordenado que se obtiene al aplicar el método de sustitución al sistema propuesto."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Método de igualación",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "equalization_method",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "MÉTODO DE IGUALACIÓN: EJEMPLO RESUELTO PASO A PASO\n\nLa igualación se apoya en una idea que ya usaste al despejar: si dos expresiones representan la MISMA incógnita, entonces esas dos expresiones valen lo mismo y puedo escribir una igualdad entre ellas. Como en un sistema las dos ecuaciones hablan de las mismas incógnitas, puedo despejar la misma incógnita en ambas y luego igualar.\n\nSistema:\n(1) y = 2x + 1\n(2) y = -x + 7\n\nPaso 1. Comprueba que la MISMA incógnita esté despejada en las dos ecuaciones. Aquí ya lo está: en (1) y en (2) aparece «y» sola a la izquierda. Si no lo estuviera, primero despejarías, por ejemplo en 3x + y = 11 tendrías y = 11 - 3x.\n\nPaso 2. Iguala las dos expresiones, porque ambas valen «y»:\n2x + 1 = -x + 7\n\nPaso 3. Resuelve la ecuación que quedó con una sola incógnita. Agrupa las x a la izquierda y los números a la derecha, cambiando el signo de lo que cambia de lado:\n2x + x = 7 - 1\n3x = 6\nx = 2\n\nPaso 4. Halla el valor de la otra incógnita sustituyendo x = 2 en la ecuación más sencilla (aquí sirven las dos):\ny = 2(2) + 1 = 5\n\nPaso 5. Verifica en AMBAS ecuaciones originales, no solo en una:\n(1) 5 = 2(2) + 1 → 5 = 5 ✔\n(2) 5 = -(2) + 7 → 5 = 5 ✔\n\nLa solución es el par ordenado (2, 5), escrito siempre con el valor de x primero.\n\nOBSERVA: si al verificar el par falla una de las dos ecuaciones, ese par no es la solución. Antes de repetir todo el proceso, revisa el despeje (signos) y la igualación, que son los dos pasos donde más se pierden signos.",
+            "hints": [
+              "Antes de igualar, confirma que las dos expresiones estén despejadas para la MISMA incógnita.",
+              "Cuando un término cambia de lado de la igualdad, cambia su signo; escribe ese paso aparte para no perderlo.",
+              "Sustituye el valor encontrado en las dos ecuaciones originales: si falla una, el par todavía no es la solución."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "En el ejemplo, después de igualar 2x + 1 = -x + 7, ¿cuál es el paso correcto para agrupar los términos?",
+              "options": [
+                {
+                  "option_id": "opt_1",
+                  "text": "2x + x = 7 - 1, porque los términos que cambian de lado cambian de signo.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Al pasar -x a la izquierda se suma 2x + x y al pasar +1 a la derecha se escribe 7 - 1; la igualdad se conserva y se llega a 3x = 6.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_2",
+                  "text": "2x - x = 7 - 1, porque el término -x se resta en el lado izquierdo.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se conserva el signo del término que cambia de lado en lugar de cambiarlo; así se pierde la equivalencia y no se obtiene el valor correcto de x.",
+                  "misconception_type": "SIGN_ERROR_ON_VARIABLE_TRANSPOSITION"
+                },
+                {
+                  "option_id": "opt_3",
+                  "text": "2x + x = 7 + 1, porque el 1 pasa sumando al otro lado.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El término independiente +1 estaba sumando a la izquierda; al pasar a la derecha debe restar. Mantener el signo produce una ecuación distinta a la original.",
+                  "misconception_type": "SIGN_ERROR_ON_CONSTANT_TRANSPOSITION"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_03_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Antes de igualar, pregúntate: {guiding_question} Así confirmas que estás aplicando bien el método de {concept}.",
+                "variables": [
+                  "guiding_question",
+                  "concept"
+                ]
+              },
+              {
+                "template_id": "tpl_03_02",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Detectamos que {student_error}. Recuerda la regla: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -10.0,
+              "x_max": 10.0,
+              "y_min": -10.0,
+              "y_max": 10.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "y = 2x + 1",
+                  "slope": 2.0,
+                  "intercept": 1.0
+                },
+                {
+                  "label": "y = -x + 7",
+                  "slope": -1.0,
+                  "intercept": 7.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Gráfica de las rectas y = 2x + 1 y y = -x + 7 en el plano cartesiano.",
+                "long_description": "Dos rectas en el plano: la primera sube con pendiente 2 y corta el eje y en 1; la segunda baja con pendiente -1 y corta el eje y en 7. Las rectas se cruzan en un único punto del primer cuadrante, y ese punto de corte es la solución del sistema que se resuelve por igualación: al despejar la misma incógnita en ambas ecuaciones e igualar, se obtiene justamente la coordenada de ese cruce."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_03_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "PRACTICA: RESUELVE POR IGUALACIÓN\n\nAntes de empezar, ten presente el orden del método: (a) despeja la MISMA incógnita en las dos ecuaciones, (b) iguala las dos expresiones, (c) resuelve la ecuación de una sola incógnita, (d) halla el valor de la otra incógnita, (e) verifica el par ordenado en las dos ecuaciones originales.\n\n1) y = 3x - 2 ; y = x + 6\n   En este sistema la incógnita y ya está despejada en las dos ecuaciones. Iguala, agrupa los términos cambiando de signo lo que pasa de lado, resuelve y completa el par ordenado.\n\n2) x + y = 9 ; y = 2x\n   Aquí solo una ecuación tiene la y despejada. Despeja y en la primera (resta x en ambos lados, y = 9 - x) y recién entonces iguala con y = 2x.\n\n3) y = x + 5 ; 2x + y = 2\n   Cuidado con los signos: al despejar y en la segunda ecuación, el término +2x cambia de signo y queda y = 2 - 2x. Un error en ese signo produce un par que no satisface el sistema.\n\nPara cerrar, escribe en tu cuaderno una frase que explique por qué es válido igualar: ¿qué representan las dos expresiones que escribiste a cada lado de la igualdad? En los tres ejercicios, comprueba el par obtenido en las dos ecuaciones antes de darlo por bueno.",
+            "hints": [
+              "Si una incógnita no está despejada, elige la que tenga coeficiente 1 para evitar fracciones.",
+              "Escribe en un renglón aparte el despeje de cada ecuación y compáralos: deben decir «lo mismo» expresado de dos formas.",
+              "Después de hallar el par ordenado, sustitúyelo en las dos ecuaciones originales; si falla una, revisa primero el despeje."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "En el ejercicio 3, ¿cuál es la expresión correcta de y despejada a partir de 2x + y = 2?",
+              "options": [
+                {
+                  "option_id": "opt_1",
+                  "text": "y = 2 - 2x",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Al restar 2x en ambos lados de la igualdad se conserva la equivalencia y queda y = 2 - 2x, lista para igualarse con y = x + 5.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_2",
+                  "text": "y = 2 + 2x",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se trasladó el término 2x sin cambiar su signo; con esta expresión la igualación conduce a un par que no satisface la ecuación original.",
+                  "misconception_type": "SIGN_CHANGE_WHEN_TRANSPOSING"
+                },
+                {
+                  "option_id": "opt_3",
+                  "text": "y = 2x - 2",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se invirtió el papel de los términos: el coeficiente quedó positivo y el término independiente negativo. El despeje correcto conserva el signo de cada término al cambiar de lado.",
+                  "misconception_type": "TERM_ORDER_SIGN_CONFUSION"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_03_03",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu par ordenado no cumple una de las ecuaciones porque {student_error}. Recuerda: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_03_04",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Pregúntate: {guiding_question} Eso te ayuda a aplicar con seguridad el método de {concept}.",
+                "variables": [
+                  "guiding_question",
+                  "concept"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -10.0,
+              "x_max": 10.0,
+              "y_min": -10.0,
+              "y_max": 12.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "y = 3x - 2",
+                  "slope": 3.0,
+                  "intercept": -2.0
+                },
+                {
+                  "label": "y = x + 6",
+                  "slope": 1.0,
+                  "intercept": 6.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Gráfica de las rectas y = 3x - 2 y y = x + 6 del ejercicio 1.",
+                "long_description": "Se muestran las dos rectas del primer ejercicio: una sube con pendiente 3 y corta el eje y en -2; la otra sube con pendiente 1 y corta el eje y en 6. Como no son paralelas, se cruzan en un solo punto del primer cuadrante. Puedes usar la gráfica para verificar el par ordenado que obtengas algebraicamente: el punto solución debe quedar exactamente sobre las dos rectas."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_03_03",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "EVALUACIÓN FORMATIVA: ¿SE VERIFICÓ EN LAS DOS ECUACIONES?\n\nUn estudiante resuelve por igualación el sistema:\n(1) y = x + 5\n(2) 2x + y = 2\n\nSu procedimiento: despeja y en (2) y anota y = 2x + 2; luego iguala x + 5 = 2x + 2, resuelve y llega a x = 3, y = 8. Su respuesta es el par (3, 8).\n\nAntes de elegir una opción, haz tu propia verificación: sustituye el par (3, 8) en la ecuación (1) y en la ecuación (2) por separado y anota el resultado de cada lado. Compara después con las opciones.",
+            "hints": [
+              "Sustituye el par en cada ecuación por separado y compara el valor que obtienes con el segundo miembro.",
+              "Un par ordenado es solución del sistema solo si hace verdaderas las dos ecuaciones al mismo tiempo.",
+              "Si una ecuación falla, revisa primero el despeje: ¿cambió de signo el término que pasó al otro lado?"
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Qué muestra la verificación del par (3, 8) en el sistema formado por y = x + 5 y 2x + y = 2?",
+              "options": [
+                {
+                  "option_id": "opt_1",
+                  "text": "Que (3, 8) no es la solución: cumple la primera ecuación (8 = 3 + 5), pero en la segunda 2(3) + 8 = 14, que no es 2.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "La solución de un sistema debe satisfacer las dos ecuaciones a la vez. La verificación en (2) revela el error de signo cometido al despejar y en esa ecuación.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_2",
+                  "text": "Que (3, 8) sí es la solución, porque cumple la primera ecuación del sistema.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Cumplir una sola ecuación significa que el punto está en una de las rectas, pero no en la otra; un punto de una sola recta no resuelve el sistema.",
+                  "misconception_type": "VERIFY_IN_ONE_EQUATION_ONLY"
+                },
+                {
+                  "option_id": "opt_3",
+                  "text": "Que el sistema no tiene solución, porque los resultados de la verificación son distintos.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Que un par candidato falle no significa que el sistema sea incompatible: solo indica que ese par no es el correcto o que hubo un error algebraico en el despeje o en la igualación.",
+                  "misconception_type": "CONFUSE_VERIFICATION_FAILURE_WITH_INCONSISTENT_SYSTEM"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_03_05",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "¡Bien! Comprobar el par en ambas ecuaciones confirma que aplicaste correctamente el método de {concept}.",
+                "variables": [
+                  "concept"
+                ]
+              },
+              {
+                "template_id": "tpl_03_06",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "El par falla en una de las ecuaciones porque {student_error}. Recuerda: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -10.0,
+              "x_max": 10.0,
+              "y_min": -10.0,
+              "y_max": 10.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "y = x + 5",
+                  "slope": 1.0,
+                  "intercept": 5.0
+                },
+                {
+                  "label": "y = 2 - 2x",
+                  "slope": -2.0,
+                  "intercept": 2.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Gráfica de las rectas y = x + 5 y y = 2 - 2x del sistema que se evalúa.",
+                "long_description": "El plano muestra las dos rectas del sistema: la que sube corresponde a y = x + 5 y la que baja corresponde a y = 2 - 2x. Como no son paralelas, se cortan en un único punto, y solo ese punto satisface las dos ecuaciones al mismo tiempo. Cualquier otro par, como el que se obtiene con un despeje equivocado, queda sobre una recta pero fuera de la otra."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Método de eliminación",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "elimination_method",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "MÉTODO DE ELIMINACIÓN: EJEMPLO RESUELTO PASO A PASO\n\nIdea central: en un sistema, si las dos ecuaciones presentan el MISMO coeficiente para una de las incógnitas, puedo sumarlas o restarlas para que esa incógnita desaparezca. Lo nuevo respecto a sustitución e igualación es que ahora, en lugar de despejar, transformo las ecuaciones hasta que los coeficientes coincidan.\n\nSistema:\n(1) 3x + 2y = 12\n(2) 2x + 3y = 13\n\nPaso 1. Alinea los términos: las x en una columna, las y en otra y los números a la derecha del signo igual. Si una ecuación viene desordenada, reordénala antes de operar.\n\nPaso 2. Elige la incógnita que vas a eliminar y busca el mínimo común múltiplo de sus coeficientes. Para eliminar y: coeficientes 2 y 3, mcm = 6.\n\nPaso 3. Multiplica TODA la ecuación (1) por 3: 9x + 6y = 36. Multiplica TODA la ecuación (2) por 2: 4x + 6y = 26. Multiplicar una ecuación completa por un número distinto de cero no cambia su conjunto solución.\n\nPaso 4. Como los coeficientes de y quedaron con el mismo signo (+6 y +6), RESTA las ecuaciones nuevas:\n(9x + 6y) - (4x + 6y) = 36 - 26\n5x = 10\nx = 2\nSi los coeficientes hubieran quedado con signos opuestos, SUMARÍAS en lugar de restar.\n\nPaso 5. Sustituye x = 2 en una de las ecuaciones originales, por ejemplo (1):\n3(2) + 2y = 12, luego 6 + 2y = 12, luego 2y = 6, luego y = 3.\n\nPaso 6. Verifica en las DOS ecuaciones originales, no solo en una:\n(1) 3(2) + 2(3) = 6 + 6 = 12, correcto.\n(2) 2(2) + 3(3) = 4 + 9 = 13, correcto.\n\nLa solución es el par ordenado (2, 3). En la gráfica corresponde al punto donde se cortan las dos rectas.\n\nErrores frecuentes que conviene vigilar: olvidar multiplicar también el término independiente; aplicar el signo menos solo al primer término al restar; no alinear las variables antes de sumar o restar.",
+            "hints": [
+              "Antes de operar, ordena las dos ecuaciones en columnas: x, y, número.",
+              "Si restas una ecuación completa, el signo menos afecta a TODOS los términos del paréntesis.",
+              "Comprueba siempre el par ordenado en las dos ecuaciones originales, nunca en una sola."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_04_01_a",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Recuerda que {rule}. Antes de sumar o restar, pregúntate: {guiding_question}",
+                "variables": [
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -8.0,
+              "x_max": 8.0,
+              "y_min": -8.0,
+              "y_max": 10.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "3x + 2y = 12",
+                  "slope": -1.5,
+                  "intercept": 6.0
+                },
+                {
+                  "label": "2x + 3y = 13",
+                  "slope": -0.6667,
+                  "intercept": 4.3333
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Dos rectas que se cortan en el primer cuadrante: 3x + 2y = 12 y 2x + 3y = 13.",
+                "long_description": "La recta 3x + 2y = 12 baja más rápido, con pendiente -1.5, y corta el eje y en 6; la recta 2x + 3y = 13 es menos inclinada, con pendiente aproximada -0.67, y corta el eje y en 4.33. Se cruzan en un único punto del primer cuadrante, que es el par ordenado solución del sistema: (2, 3), justo el valor obtenido al eliminar la incógnita."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "PRÁCTICA: ELIMINACIÓN CON MULTIPLICACIÓN DE LAS DOS ECUACIONES\n\nResuelve el siguiente sistema por el método de eliminación y verifica la solución en las dos ecuaciones.\n\n(1) 3x + 2y = 14\n(2) 2x + 5y = 24\n\nPasos sugeridos:\n1. Alinea las variables y los términos independientes en columnas.\n2. Elige la incógnita que vas a eliminar. Para eliminar y, los coeficientes son 2 y 5; su mcm es 10. Para eliminar x, los coeficientes son 3 y 2; su mcm es 6.\n3. Multiplica TODA la ecuación (1) por 5 y TODA la ecuación (2) por 2. Escribe las dos ecuaciones nuevas antes de operar con ellas.\n4. Decide si debes sumar o restar según el signo de los coeficientes que igualaste.\n5. Halla el valor de la incógnita que quedó y sustitúyelo en la ecuación más sencilla para encontrar la otra.\n6. Verifica el par ordenado en (1) y en (2). Si falla en alguna, revisa la multiplicación y los signos antes de continuar.\n\nEscribe tu procedimiento completo, no solo la respuesta: el objetivo es aplicar el método paso a paso.",
+            "hints": [
+              "Multiplica cada ecuación por el coeficiente que la otra tiene para la incógnita que quieres eliminar.",
+              "Si los coeficientes igualados tienen signos opuestos, suma las ecuaciones; si tienen el mismo signo, réstalas.",
+              "Sustituye el valor encontrado en la ecuación con coeficientes más pequeños y verifica en las dos ecuaciones."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el par ordenado que satisface el sistema 3x + 2y = 14 y 2x + 5y = 24?",
+              "options": [
+                {
+                  "option_id": "opt_04_02_1",
+                  "text": "(x, y) = (2, 4), porque cumple las dos ecuaciones",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: al multiplicar (1) por 5 y (2) por 2 se obtienen 15x + 10y = 70 y 4x + 10y = 48; al restar queda 11x = 22, es decir x = 2, y sustituyendo se obtiene y = 4. El par (2, 4) verifica ambas ecuaciones.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_04_02_2",
+                  "text": "(x, y) = (4, 2), porque son los mismos números en otro orden",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se invierte el orden del par ordenado: el primer valor corresponde siempre a x y el segundo a y. Al comprobar (4, 2) en la ecuación (1) se obtiene 16, no 14, así que no es solución.",
+                  "misconception_type": "CONFUSE_COORDINATE_ORDER"
+                },
+                {
+                  "option_id": "opt_04_02_3",
+                  "text": "(x, y) = (-2, 4), porque al restar cambia el signo de x",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El signo negativo aparece al restar ecuaciones sin distribuir el signo menos en todos los términos, o al despejar. El par (-2, 4) no satisface la ecuación (1): 3(-2) + 2(4) = 2, no 14.",
+                  "misconception_type": "ELIMINATION_SIGN_ERROR"
+                },
+                {
+                  "option_id": "opt_04_02_4",
+                  "text": "x = 2; no hace falta calcular y para resolver el sistema",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La solución de un sistema con dos incógnitas es un par ordenado: hay que determinar los dos valores y verificarlos en ambas ecuaciones. Quedarse en una sola incógnita deja la solución incompleta.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_04_02_a",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para aplicar {concept}, revisa si los coeficientes de la incógnita elegida ya coinciden. Si no coinciden, pregúntate: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_04_02_b",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Detectamos este error: {student_error}. Recuerda que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -6.0,
+              "x_max": 8.0,
+              "y_min": -6.0,
+              "y_max": 10.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "3x + 2y = 14",
+                  "slope": -1.5,
+                  "intercept": 7.0
+                },
+                {
+                  "label": "2x + 5y = 24",
+                  "slope": -0.4,
+                  "intercept": 4.8
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Dos rectas del sistema de práctica: 3x + 2y = 14 y 2x + 5y = 24, que se cortan en un punto del primer cuadrante.",
+                "long_description": "La primera recta tiene pendiente -1.5 y corta el eje y en 7; la segunda tiene pendiente -0.4 y corta el eje y en 4.8. Las rectas se cruzan en un solo punto del primer cuadrante. Ese punto de corte es el par ordenado solución que debes obtener algebraicamente por eliminación y luego verificar en las dos ecuaciones."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_03",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "EVALUACIÓN FORMATIVA: RESOLUCIÓN COMPLETA Y VERIFICACIÓN\n\nResuelve el sistema aplicando el método de eliminación y verifica la solución en las dos ecuaciones originales.\n\n(1) 4x + 3y = 11\n(2) 2x - 5y = -1\n\nProcedimiento esperado:\n1. Alinea los términos de las dos ecuaciones.\n2. Elige la incógnita a eliminar y calcula el mcm de sus coeficientes (para x, mcm de 4 y 2 es 4; para y, mcm de 3 y 5 es 15).\n3. Multiplica TODA la ecuación necesaria y, si corresponde, resta distribuyendo el signo menos en todos los términos.\n4. Halla el valor de una incógnita y sustitúyelo para obtener la otra.\n5. Verifica el par ordenado en (1) y en (2). Si no cumple alguna de las dos, la solución no es válida y debe revisarse el proceso.\n\nSelecciona la opción que presenta la solución completa y verificada del sistema.",
+            "hints": [
+              "Multiplica la ecuación (2) por 2 para igualar los coeficientes de x y luego decide si sumas o restas.",
+              "Al restar, coloca paréntesis y aplica el signo menos a cada término del segundo paréntesis.",
+              "Un par ordenado solo es solución si satisface las DOS ecuaciones; compruébalo antes de elegir."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el par ordenado solución del sistema 4x + 3y = 11 y 2x - 5y = -1, verificado en ambas ecuaciones?",
+              "options": [
+                {
+                  "option_id": "opt_04_03_1",
+                  "text": "(x, y) = (2, 1), porque 4(2) + 3(1) = 11 y 2(2) - 5(1) = -1",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: al multiplicar (2) por 2 se obtiene 4x - 10y = -2; al restar de (1) queda 13y = 13, es decir y = 1, y sustituyendo se obtiene x = 2. El par (2, 1) cumple las dos ecuaciones originales.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_04_03_2",
+                  "text": "(x, y) = (1, 2), porque el primer valor hallado va primero",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se confunde el orden del par ordenado o se asignan los valores hallados a la incógnita equivocada. Al comprobar (1, 2) en la ecuación (1) se obtiene 10, no 11.",
+                  "misconception_type": "CONFUSE_COORDINATE_ORDER"
+                },
+                {
+                  "option_id": "opt_04_03_3",
+                  "text": "(x, y) = (2, -1), porque al despejar la y cambia de signo",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Proviene de un error de signo al sustituir o al trasponer términos: al reemplazar x = 2 en (1) queda 3y = 3, de donde y = +1. El par (2, -1) no satisface la ecuación (2).",
+                  "misconception_type": "SIGN_ERROR_IN_SUBSTITUTION"
+                },
+                {
+                  "option_id": "opt_04_03_4",
+                  "text": "x = 2; con ese valor ya está resuelto el sistema",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se resuelve solo una de las dos incógnitas. La solución de un sistema es el par ordenado completo y debe verificarse en las dos ecuaciones originales.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_04_03_a",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Excelente: aplicaste {concept} y verificaste la solución en las dos ecuaciones. Para consolidar, pregúntate: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_04_03_b",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu respuesta muestra que {student_error}. Vuelve al paso correspondiente y recuerda que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -6.0,
+              "x_max": 8.0,
+              "y_min": -6.0,
+              "y_max": 8.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "4x + 3y = 11",
+                  "slope": -1.3333,
+                  "intercept": 3.6667
+                },
+                {
+                  "label": "2x - 5y = -1",
+                  "slope": 0.4,
+                  "intercept": 0.2
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Rectas de las ecuaciones 4x + 3y = 11 y 2x - 5y = -1, que se cortan en un punto del primer cuadrante.",
+                "long_description": "La recta 4x + 3y = 11 desciende con pendiente aproximada -1.33 y corta el eje y en 3.67; la recta 2x - 5y = -1 asciende suavemente con pendiente 0.4 y corta el eje y en 0.2. Como no son paralelas, se cortan en un único punto del primer cuadrante: ese punto de corte es el par ordenado que resuelve el sistema y que debe coincidir con el obtenido por eliminación."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_05",
+      "title": "Refuerzo del método de sustitución",
+      "node_type": "REMEDIATION",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "substitution_method",
+      "mastery_threshold": 0.5,
+      "artifacts": [
+        {
+          "artifact_id": "art_05_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "RECORDEMOS: DESPEJAR UNA INCÓGNITA Y SUSTITUIRLA\n\nPara resolver un sistema con el método de sustitución necesitamos dos habilidades básicas.\n\n1) DESPEJAR. Despejar una incógnita es dejarla sola a un lado de la igualdad usando operaciones inversas en AMBOS lados. Si la ecuación es x + y = 7, resto y en los dos miembros y obtengo y = 7 - x. La expresión (7 - x) representa exactamente la misma cantidad que y: no es un valor fijo, cambia según el valor de x.\n\n2) SUSTITUIR. Sustituir es reemplazar una incógnita por la expresión equivalente que encontraste, pero en la OTRA ecuación del sistema. Si el sistema es:\n(1) x + y = 7\n(2) 2x + y = 10\nDe (1) tengo y = 7 - x. En (2) reemplazo y por (7 - x) y escribo la expresión entre paréntesis para conservar todos sus signos:\n2x + (7 - x) = 10\n\n3) RESOLVER Y COMPLETAR. 2x + 7 - x = 10, entonces x + 7 = 10, entonces x = 3. Todavía falta la otra incógnita: sustituyo x = 3 en y = 7 - x y obtengo y = 7 - 3 = 4. El par ordenado es (3, 4).\n\n4) VERIFICAR EN LAS DOS ECUACIONES. En (1): 3 + 4 = 7 ✓. En (2): 2(3) + 4 = 10 ✓.\n\nSeñales de alerta frecuentes: quedarse solo con el valor de x y no calcular la otra incógnita; olvidar el paréntesis y cambiar signos al sustituir; o sustituir en la misma ecuación de donde se despejó, con lo que no se avanza.",
+            "hints": [
+              "Antes de sustituir, revisa que la expresión despejada esté entre paréntesis.",
+              "Al terminar, pregúntate: ¿ya tengo los dos valores del par ordenado?",
+              "Verifica el par ordenado en las dos ecuaciones originales, no en las modificadas."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_05_01_a",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Recuerda que {concept} exige reemplazar la incógnita en la otra ecuación. {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_05_01_b",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "El error que aparece es {student_error}. Vuelve a aplicar esta regla: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -2.0,
+              "x_max": 8.0,
+              "y_min": -2.0,
+              "y_max": 12.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "y = 7 - x  (de x + y = 7)",
+                  "slope": -1.0,
+                  "intercept": 7.0
+                },
+                {
+                  "label": "y = -2x + 10  (de 2x + y = 10)",
+                  "slope": -2.0,
+                  "intercept": 10.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Dos rectas que se cortan en el punto (3, 4): y = 7 - x y y = -2x + 10.",
+                "long_description": "La recta y = 7 - x baja una unidad por cada unidad que avanza en x y corta el eje y en 7. La recta y = -2x + 10 baja dos unidades por cada unidad en x y corta el eje y en 10. Ambas se cruzan en x = 3, y = 4, que es el par ordenado que se obtiene al despejar y = 7 - x y sustituirlo en 2x + y = 10."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_05_02",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "ANALOGÍA: CAMBIAR UN BILLETE POR MONEDAS\n\nImagina que en la tienda del barrio un cuaderno cuesta \"un billete de 5\". Puedes pagarlo con ese billete o con cinco monedas de 1: el valor es el mismo, solo cambia la forma de escribirlo. Nadie diría que pagaste dos cosas distintas.\n\nEn el método de sustitución pasa algo parecido. Si en una ecuación descubriste que y = 7 - x, entonces \"y\" y \"7 - x\" son dos formas de escribir la misma cantidad. Por eso puedes cambiar una por otra en cualquier otra ecuación del sistema sin alterar el valor de la igualdad: 2x + y = 10 se convierte en 2x + (7 - x) = 10.\n\nDos cuidados al hacer el cambio:\n- Guarda la expresión entre paréntesis, como cuando envuelves las monedas en una funda: así los signos viajan juntos y no se pierde ninguno.\n- Cambia la incógnita en la OTRA ecuación. Si la reemplazas en la misma ecuación de donde salió, es como cambiar el billete por monedas para pagar el mismo billete: no avanzas.\n\nY al final, igual que revisas tu vuelto, verifica el par ordenado en las dos ecuaciones originales.",
+            "hints": [
+              "Piensa qué cantidad representa la incógnita que vas a reemplazar antes de escribirla.",
+              "Encierra entre paréntesis la expresión que sustituyes para no perder signos."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_05_02_a",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Si cambias un billete por monedas de igual valor, la compra no cambia. ¿Qué significa eso para {concept}? {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_05_02_b",
+                "feedback_category": "GENERAL_ENCOURAGEMENT",
+                "raw_template_text": "Vas bien: sustituir es solo cambiar una cantidad por su forma equivalente. Sigue con {concept} paso a paso.",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -2.0,
+              "x_max": 8.0,
+              "y_min": -2.0,
+              "y_max": 12.0,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "y = 7 - x  (la forma equivalente)",
+                  "slope": -1.0,
+                  "intercept": 7.0
+                },
+                {
+                  "label": "2x + y = 10 como y = -2x + 10",
+                  "slope": -2.0,
+                  "intercept": 10.0
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Rectas y = 7 - x y y = -2x + 10, que se cruzan en (3, 4).",
+                "long_description": "La gráfica muestra las dos ecuaciones del ejemplo de la analogía. La recta y = 7 - x es la forma despejada de x + y = 7; la recta y = -2x + 10 es la forma despejada de 2x + y = 10. Se cruzan en el punto (3, 4), el mismo par ordenado que se obtiene al cambiar y por 7 - x en la segunda ecuación."
+              }
+            }
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_03",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_05",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": {
+        "operator": "LT",
+        "mastery_value": 0.6
+      }
+    },
+    {
+      "source_node_id": "node_05",
+      "target_node_id": "node_03",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    }
+  ]
+}

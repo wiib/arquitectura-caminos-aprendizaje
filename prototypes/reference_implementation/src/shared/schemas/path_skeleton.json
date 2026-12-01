@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thesis.edu/schemas/path_skeleton.json",
+  "title": "PathSkeleton",
+  "description": "Esquema canónico del esqueleto de un camino de aprendizaje: nodos, aristas y artefactos planificados sin contenido materializado.",
+  "type": "object",
+  "required": ["plan_id", "version", "curriculum_metadata", "nodes", "edges"],
+  "properties": {
+    "plan_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUID del plan asignado por el servidor."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Versión del plan; se incrementa en cada edición estructural."
+    },
+    "curriculum_metadata": { "$ref": "#/$defs/CurriculumMetadata" },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/SkeletonNode" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/LearningEdge" }
+    }
+  },
+  "$defs": {
+    "CurriculumMetadata": {
+      "type": "object",
+      "required": ["title", "subject", "target_level", "learning_objective", "bloom_target"],
+      "properties": {
+        "title": { "type": "string", "minLength": 3 },
+        "subject": { "type": "string", "enum": ["MATHEMATICS", "PHYSICS", "CHEMISTRY", "NATURAL_SCIENCES", "TECHNOLOGY"] },
+        "target_level": { "type": "string", "enum": ["EGB_SUPERIOR_8VO", "EGB_SUPERIOR_9NO", "EGB_SUPERIOR_10MO"] },
+        "learning_objective": { "type": "string", "minLength": 10 },
+        "bloom_target": { "type": "string", "enum": ["REMEMBER", "UNDERSTAND", "APPLY", "ANALYZE", "EVALUATE", "CREATE"] },
+        "rag_source_references": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+    "PlannedArtifact": {
+      "type": "object",
+      "required": ["artifact_id", "artifact_type", "purpose"],
+      "properties": {
+        "artifact_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "artifact_type": {
+          "type": "string",
+          "enum": [
+            "THEORETICAL_EXPLANATION",
+            "CONTEXTUAL_ANALOGY",
+            "WORKED_EXAMPLE",
+            "PRACTICE_EXERCISE",
+            "FORMATIVE_ASSESSMENT",
+            "VIDEO_LESSON"
+          ]
+        },
+        "purpose": { "type": "string", "minLength": 10 }
+      }
+    },
+    "SkeletonNode": {
+      "type": "object",
+      "required": ["node_id", "title", "node_type", "bloom_level", "concept_key", "rationale", "planned_artifacts"],
+      "properties": {
+        "node_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "title": { "type": "string", "minLength": 3 },
+        "node_type": { "type": "string", "enum": ["STANDARD", "REMEDIATION", "ACCELERATION", "CHECKPOINT"] },
+        "bloom_level": { "type": "string", "enum": ["REMEMBER", "UNDERSTAND", "APPLY", "ANALYZE", "EVALUATE", "CREATE"] },
+        "concept_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$" },
+        "mastery_threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0, "default": 0.7 },
+        "rationale": { "type": "string", "minLength": 10 },
+        "planned_artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/PlannedArtifact" }
+        }
+      }
+    },
+    "LearningEdge": {
+      "type": "object",
+      "required": ["source_node_id", "target_node_id", "edge_type"],
+      "properties": {
+        "source_node_id": { "type": "string" },
+        "target_node_id": { "type": "string" },
+        "edge_type": {
+          "type": "string",
+          "enum": ["PREREQUISITE", "REMEDIATION_BRANCH", "ACCELERATION_SHORTCUT"]
+        },
+        "trigger_condition": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "required": ["operator", "mastery_value"],
+              "properties": {
+                "operator": { "type": "string", "enum": ["LT", "LTE", "GT", "GTE", "EQ"] },
+                "mastery_value": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+              }
+            },
+            { "type": "null" }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "bundle_id": "conteo-probabilidad-egb9-2026",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Conteo y probabilidad en experimentos aleatorios sencillos",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_9NO",
+    "learning_objective": "Aplicar el principio de multiplicación, las permutaciones y las combinaciones para contar los resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.3.10, Currículo Nacional de Educación General Básica Superior, Matemática, MINEDUC, 2019, p. 395"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "n1_principio_multiplicacion",
+      "title": "Contar resultados por etapas",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "principio_multiplicacion",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "a1_theoretical_explanation",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Cuando un experimento se realiza en etapas sucesivas y cada opción de una etapa puede combinarse con cada opción de la siguiente, se cuentan los resultados posibles multiplicando la cantidad de opciones de cada etapa. Por ejemplo, si hay 3 opciones en la primera etapa y 2 en la segunda, hay 3 × 2 = 6 resultados posibles.",
+            "hints": [
+              "Identifica las etapas del experimento.",
+              "Cuenta las opciones disponibles en cada etapa y multiplica esas cantidades."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "a1_contextual_analogy",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Elegir un almuerzo con una bebida y un sándwich se parece a recorrer un camino con dos etapas: primero se elige una bebida y luego un sándwich. Si hay 2 bebidas y 3 sándwiches, cada bebida se puede emparejar con cada sándwich: 2 × 3 = 6 almuerzos distintos.",
+            "hints": [
+              "Cada bebida puede combinarse con todas las opciones de sándwich."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "a1_practice_exercise",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Una cafetería ofrece 4 tipos de fruta y 2 tipos de yogur. Se elige una fruta y un yogur. Calcula cuántas meriendas distintas se pueden formar.",
+            "hints": [
+              "Hay dos etapas de elección.",
+              "Multiplica las opciones de fruta por las opciones de yogur."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "n2_orden_y_seleccion",
+      "title": "Decidir si el orden importa",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "permutaciones_y_combinaciones",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "a2_theoretical_explanation",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Si se eligen elementos y el orden cambia el resultado, se cuentan permutaciones. Para ordenar r elementos distintos elegidos de n, se puede usar nPr = n!/(n-r)!. Si el orden no cambia el grupo elegido, se cuentan combinaciones: C(n,r) = n!/[r!(n-r)!]. El factorial n! es el producto de los enteros positivos desde 1 hasta n.",
+            "hints": [
+              "Pregunta si intercambiar los elementos elegidos produce un resultado distinto.",
+              "Usa permutaciones cuando el orden importa y combinaciones cuando no importa."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "a2_worked_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "De 5 estudiantes se asignan los cargos de representante y suplente, sin que una persona ocupe ambos. Como intercambiar los cargos cambia el resultado, el orden importa. Hay 5 opciones para representante y 4 para suplente: 5 × 4 = 20 asignaciones. Equivalentemente, 5P2 = 5!/(5-2)! = 20.",
+            "hints": [
+              "Los cargos no son intercambiables.",
+              "Después de asignar el primer cargo, quedan 4 estudiantes."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "a2_formative_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "De 5 estudiantes se eligen una capitana y una subcapitana. Ninguna persona puede ocupar ambos cargos. ¿Cuántas asignaciones distintas hay?",
+            "hints": [
+              "Los cargos son diferentes, así que comprueba si el orden importa.",
+              "Cuenta las opciones para el primer cargo y luego para el segundo."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuántas asignaciones distintas hay?",
+              "options": [
+                {
+                  "option_id": "n2_correct",
+                  "text": "20",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Hay 5 opciones para capitana y, sin repetir estudiante, 4 para subcapitana: 5 × 4 = 20.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "n2_order_error",
+                  "text": "10",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se contó como combinación y se dividió entre 2, pero capitana y subcapitana son cargos distintos. Intercambiar a las dos estudiantes produce otra asignación.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "n2_repetition_error",
+                  "text": "25",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se usaron 5 opciones para cada cargo como si una estudiante pudiera ocupar ambos. El problema indica que no se puede repetir, así que para el segundo cargo quedan 4 opciones.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "n3_combinaciones_probabilidad",
+      "title": "Contar selecciones para calcular probabilidades",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "combinaciones_y_probabilidad",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "a3_contextual_analogy",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Al formar un equipo, cambiar el orden en que se nombran sus integrantes no crea otro equipo. Por eso se usan combinaciones para contar los grupos. En un experimento con resultados igualmente posibles, la probabilidad de un evento se calcula como la cantidad de resultados favorables dividida para la cantidad total de resultados posibles.",
+            "hints": [
+              "En un equipo importa quiénes lo integran, no el orden en que se nombran.",
+              "Cuenta los resultados favorables y los resultados posibles con el mismo criterio."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "a3_worked_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Se eligen al azar 2 números distintos del conjunto {1, 2, 3, 4}, y cada pareja no ordenada tiene la misma posibilidad. Hay C(4,2) = 4!/[2!2!] = 6 parejas posibles. Para que la suma sea 5, las parejas favorables son {1,4} y {2,3}; hay 2. Entonces la probabilidad es 2/6 = 1/3.",
+            "hints": [
+              "Una pareja como {1,4} es la misma que {4,1}.",
+              "La probabilidad es el número de casos favorables dividido para el número total de casos posibles."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "n4_aplicacion_integrada",
+      "title": "Aplicar conteo y probabilidad en un experimento",
+      "node_type": "CHECKPOINT",
+      "bloom_level": "APPLY",
+      "concept_key": "conteo_aplicado_a_probabilidad",
+      "mastery_threshold": 0.8,
+      "artifacts": [
+        {
+          "artifact_id": "a4_practice_exercise",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Un sistema forma una clave de dos cifras usando los dígitos 1, 2 y 3. Se permite repetir los dígitos y todas las claves son igualmente posibles. Cuenta las claves posibles y calcula la probabilidad de que las dos cifras sean iguales.",
+            "hints": [
+              "La clave tiene dos posiciones y se permite repetir cada dígito.",
+              "Enumera los resultados favorables después de contar el total."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "a4_formative_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Se forma al azar una clave de dos cifras con los dígitos 1, 2 y 3. Se permite repetir cifras y todas las claves son igualmente posibles. ¿Cuál es la probabilidad de que las dos cifras sean iguales?",
+            "hints": [
+              "Cuenta las claves ordenadas posibles para las dos posiciones.",
+              "Incluye todas las claves permitidas con cifras iguales."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es la probabilidad de que las dos cifras sean iguales?",
+              "options": [
+                {
+                  "option_id": "n4_correct",
+                  "text": "1/3",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Hay 3 × 3 = 9 claves posibles y 3 favorables: 11, 22 y 33. La probabilidad es 3/9 = 1/3.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "n4_order_error",
+                  "text": "1/2",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se contó el total como si el orden no importara. En una clave, 12 y 21 son resultados distintos porque ocupan posiciones diferentes; hay 9 claves ordenadas.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "n4_repetition_error",
+                  "text": "2/9",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se omitió una de las claves iguales, aunque el enunciado permite repetir dígitos. Los resultados favorables son 11, 22 y 33.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "n5_refuerzo_adaptativo",
+      "title": "Refuerzo: orden y repetición en el conteo",
+      "node_type": "REMEDIATION",
+      "bloom_level": "APPLY",
+      "concept_key": "refuerzo_orden_repeticion",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "a5_remediation_explanation",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Antes de contar, revisa dos condiciones: si intercambiar los elementos cambia el resultado, el orden importa; si se permite reutilizar un elemento, la repetición está permitida. Para una clave, las posiciones suelen distinguir resultados como 12 y 21. Si se permite repetir, cada posición conserva todas las opciones disponibles. En cambio, al elegir cargos sin repetir personas, las opciones para el siguiente cargo disminuyen.",
+            "hints": [
+              "Pregunta si el orden de los elementos produce un resultado distinto.",
+              "Comprueba en el enunciado si se permite repetir elementos."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "n1_principio_multiplicacion",
+      "target_node_id": "n2_orden_y_seleccion",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "n2_orden_y_seleccion",
+      "target_node_id": "n3_combinaciones_probabilidad",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "n3_combinaciones_probabilidad",
+      "target_node_id": "n4_aplicacion_integrada",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "n2_orden_y_seleccion",
+      "target_node_id": "n5_refuerzo_adaptativo",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "n4_aplicacion_integrada",
+      "target_node_id": "n5_refuerzo_adaptativo",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": null
+    }
+  ]
+}

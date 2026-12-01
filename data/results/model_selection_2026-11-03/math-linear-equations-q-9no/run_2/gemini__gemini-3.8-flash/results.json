@@ -1,0 +1,1025 @@
+{
+  "run_id": "gemini__gemini-3.8-flash",
+  "started_at": "2026-11-04T04:49:55.926966+00:00",
+  "config": {
+    "objective_id": "math-linear-equations-q-9no",
+    "objective": "Resolver ecuaciones de primer grado con una incógnita en el conjunto de los números racionales, incluyendo denominadores, y comprobar la solución.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_9NO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 2,
+    "cache_state": "warm_expected",
+    "arm_order": "skeleton_first",
+    "arms": "skeleton_first",
+    "code": {
+      "commit": "cba0de4a39d1e9db0bf40ca207aa9daedebd8633",
+      "dirty": true
+    },
+    "python": "3.14.8",
+    "platform": "Linux-7.2.11-1-cachyos-x86_64-with-glibc2.44",
+    "model": "gemini:gemini-3.8-flash",
+    "provider": "gemini",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [
+      "temperature",
+      "top_p",
+      "top_k"
+    ],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": null,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.75,
+    "output_cost_per_million_usd": 3.75,
+    "cached_input_cost_per_million_usd": 0.075,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v3",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v3",
+        "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v2",
+        "prompt_sha256": "98d80eea92712bf51f087085c9dbe9e8dbfce49dc4edcb8491182ecf87660a1e"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.75/M tokens de entrada y $3.75/M de salida."
+  },
+  "rag": {
+    "fragment_count": 3,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.1.20",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.5294,
+        "documented_misconceptions": [
+          {
+            "type": "FRACTION_OPERATION_ERROR",
+            "description": "Combinar numerador y denominador o eliminar un denominador sumando en lugar de multiplicar toda la ecuación.",
+            "source": "Booth et al. (2014), Table 3 (fraction errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "NEGATIVE_SIGN_ERROR",
+            "description": "Perder o añadir un signo negativo al operar con términos negativos o al distribuir un signo menos.",
+            "source": "Booth et al. (2014), Table 3 (negative sign errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "DISTRIBUTIVE_OMISSION_ERROR",
+            "description": "Aplicar la propiedad distributiva solo al primer término: 2(x + 3) se convierte en 2x + 3.",
+            "source": "Booth et al. (2014), Table 4 ('Does not distribute entire binomial'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.20: Resolver ecuaciones de primer grado con una incógnita en Q en la solución de problemas sencillos. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de c"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.21",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.4578,
+        "documented_misconceptions": [
+          {
+            "type": "INEQUALITY_SIGN_NOT_REVERSED",
+            "description": "No invertir el sentido de la desigualdad al multiplicar o dividir ambos lados por un número negativo (por ejemplo, resolver -2y > 0 como y > 0 en lugar de y < 0).",
+            "source": "Bicer, Capraro & Capraro (2014), Pre-service Teachers' Linear and Quadratic Inequalities Understandings, pp. 2-8. https://www.cimt.org.uk/journal/bicer.pdf"
+          },
+          {
+            "type": "INEQUALITY_AS_EQUATION",
+            "description": "Resolver la inecuación con el mismo procedimiento de una ecuación y devolver un único valor, sin interpretar el conjunto solución.",
+            "source": "Bicer, Capraro & Capraro (2014), pp. 1-2. https://www.cimt.org.uk/journal/bicer.pdf"
+          },
+          {
+            "type": "SINGLE_VALUE_SOLUTION",
+            "description": "Creer que solo un valor hace verdadera la inecuación, en lugar de un intervalo o un conjunto infinito de valores.",
+            "source": "Bicer, Capraro & Capraro (2014), pp. 2-3. https://www.cimt.org.uk/journal/bicer.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.21: Resolver inecuaciones de primer grado con una incógnita en Q de manera algebraica. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apropiad"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.10",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 388. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.4832,
+        "documented_misconceptions": [
+          {
+            "type": "SIGN_CHANGE_TRANSPOSITION_ERROR",
+            "description": "Mover un término al otro lado de la igualdad sin cambiar su signo (por ejemplo, 9z = -18 se convierte en 9z = 18).",
+            "source": "Booth et al. (2014), Tables 3-4 ('9z is moved without changing the sign'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "INVERSE_OPERATION_ERROR",
+            "description": "Aplicar la operación equivocada al despejar: por ejemplo, en 3x = 12 restar 3 en lugar de dividir para 3.",
+            "source": "Booth et al. (2014), Table 3 (operation errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.10: Resolver ecuaciones de primer grado con una incógnita en Z en la solución de problemas. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apr"
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 17801,
+    "prompt": {
+      "message_count": 4,
+      "characters": 11362,
+      "sha256": "5d4f9ab1e7a57ea14fb4db8b7cc5e344eb481c1b0ac9e99da0a28539bcb53bca"
+    },
+    "metrics": {
+      "total_tokens_consumed": 5311,
+      "prompt_tokens": 3116,
+      "completion_tokens": 2195,
+      "reasoning_tokens": 1330,
+      "text_completion_tokens": 865,
+      "estimated_cost_usd": 0.010568,
+      "total_generation_time_ms": 17756,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 3116,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gemini-3.8-flash",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "application/json",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gemini-3.8-flash",
+      "max_tokens_param": "maxOutputTokens",
+      "finish_reasons": [
+        "STOP"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 2195,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 17761
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "aae6d029-e896-47e6-b705-1b1976a52faa",
+      "title": "Ecuaciones de primer grado con denominadores en los números racionales",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 7,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Propiedades de la igualdad y coeficientes racionales",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "propiedades_igualdad_coeficientes_racionales",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Comparar la ecuación con una balanza equilibrada donde repartir fracciones equitativamente preserva el balance."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar el procedimiento formal del mcm y la propiedad uniforme para neutralizar denominadores en Q."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Resolución de ecuaciones lineales con denominadores",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "resolucion_ecuaciones_lineales_con_denominadores",
+          "mastery_threshold": 0.75,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar paso a paso la multiplicación de toda la ecuación por el mcm y el control de signos negativos en numeradores compuestos."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Ejercitar la resolución con retroalimentación inmediata enfocada en evitar errores de transposición y distributiva."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Refuerzo: Eliminación de denominadores y distribución de signos",
+          "node_type": "REMEDIATION",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "resolucion_ecuaciones_lineales_con_denominadores",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Desglosar visualmente por qué el signo menos delante de una fracción afecta a todo el binomio del numerador."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Comprobación de la solución y resolución de problemas",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "comprobacion_y_modelacion_en_q",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Resolver situaciones cotidianas que requieren plantear una ecuación con números racionales y comprobar su validez."
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Evaluar la destreza M.4.1.20 identificando la solución correcta y justificando su verificación numérica en Q."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_02",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.1.20",
+        "M.4.1.21",
+        "M.4.1.10"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 17801,
+      "prompt": {
+        "message_count": 4,
+        "characters": 11362,
+        "sha256": "5d4f9ab1e7a57ea14fb4db8b7cc5e344eb481c1b0ac9e99da0a28539bcb53bca"
+      },
+      "metrics": {
+        "total_tokens_consumed": 5311,
+        "prompt_tokens": 3116,
+        "completion_tokens": 2195,
+        "reasoning_tokens": 1330,
+        "text_completion_tokens": 865,
+        "estimated_cost_usd": 0.010568,
+        "total_generation_time_ms": 17756,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 3116,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gemini-3.8-flash",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "application/json",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gemini-3.8-flash",
+        "max_tokens_param": "maxOutputTokens",
+        "finish_reasons": [
+          "STOP"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 2195,
+        "validation_warnings": [],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 17761
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "aae6d029-e896-47e6-b705-1b1976a52faa",
+        "title": "Ecuaciones de primer grado con denominadores en los números racionales",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 7,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Propiedades de la igualdad y coeficientes racionales",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "propiedades_igualdad_coeficientes_racionales",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Comparar la ecuación con una balanza equilibrada donde repartir fracciones equitativamente preserva el balance."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar el procedimiento formal del mcm y la propiedad uniforme para neutralizar denominadores en Q."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Resolución de ecuaciones lineales con denominadores",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "resolucion_ecuaciones_lineales_con_denominadores",
+            "mastery_threshold": 0.75,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar paso a paso la multiplicación de toda la ecuación por el mcm y el control de signos negativos en numeradores compuestos."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Ejercitar la resolución con retroalimentación inmediata enfocada en evitar errores de transposición y distributiva."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Refuerzo: Eliminación de denominadores y distribución de signos",
+            "node_type": "REMEDIATION",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "resolucion_ecuaciones_lineales_con_denominadores",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Desglosar visualmente por qué el signo menos delante de una fracción afecta a todo el binomio del numerador."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Comprobación de la solución y resolución de problemas",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "comprobacion_y_modelacion_en_q",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Resolver situaciones cotidianas que requieren plantear una ecuación con números racionales y comprobar su validez."
+              },
+              {
+                "artifact_id": "art_04_02",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Evaluar la destreza M.4.1.20 identificando la solución correcta y justificando su verificación numérica en Q."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "REMEDIATION_BRANCH"
+          },
+          {
+            "source": "node_02",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.1.20",
+          "M.4.1.21",
+          "M.4.1.10"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 141843,
+      "job_id": "2e04d7a9-c545-4cbd-a94b-f1e68cc93a2e",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 35716,
+        "completion_tokens": 19548,
+        "reasoning_tokens": 12731,
+        "text_completion_tokens": 6817,
+        "total_tokens": 55264,
+        "total_generation_time_ms": 141757,
+        "estimated_cost_usd": 0.085425,
+        "cache_hit_tokens": 21728,
+        "cache_miss_tokens": 13988
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 33774,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23002,
+            "sha256": "63bdd1f13caec025bf45ed1a56ceda56940c20836488c12835b16f31ca95fbf3"
+          },
+          "metrics": {
+            "total_tokens_consumed": 10893,
+            "prompt_tokens": 6548,
+            "completion_tokens": 4345,
+            "reasoning_tokens": 3100,
+            "text_completion_tokens": 1245,
+            "estimated_cost_usd": 0.019259,
+            "total_generation_time_ms": 33764,
+            "cache_hit_tokens": 2882,
+            "cache_miss_tokens": 3666,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gemini-3.8-flash",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "application/json",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gemini-3.8-flash",
+            "max_tokens_param": "maxOutputTokens",
+            "finish_reasons": [
+              "STOP"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 4345,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 33765
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 49252,
+          "prompt": {
+            "message_count": 4,
+            "characters": 24000,
+            "sha256": "8836971524767614ecb90408f9a0741332a3129ebaf650bbc1715e3cb9367555"
+          },
+          "metrics": {
+            "total_tokens_consumed": 22490,
+            "prompt_tokens": 15525,
+            "completion_tokens": 6965,
+            "reasoning_tokens": 3875,
+            "text_completion_tokens": 3090,
+            "estimated_cost_usd": 0.031475,
+            "total_generation_time_ms": 49240,
+            "cache_hit_tokens": 9314,
+            "cache_miss_tokens": 6211,
+            "regeneration_attempts": 2,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gemini-3.8-flash",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "application/json",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gemini-3.8-flash",
+            "max_tokens_param": "maxOutputTokens",
+            "finish_reasons": [
+              "STOP",
+              "STOP"
+            ],
+            "price_periods": [
+              null,
+              null
+            ],
+            "max_call_completion_tokens": 4023,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 49243
+              }
+            ],
+            "failed_attempts": [
+              {
+                "attempt": 1,
+                "errors": [
+                  "Artefacto 'art_02_02': la secuencia de bloques [0:TEXT:PROBLEM] no cumple la regla de PRACTICE_EXERCISE: TEXT(PROBLEM) → VISUAL? → QUESTION."
+                ],
+                "total_tokens": 10806,
+                "generation_time_ms": 29888,
+                "completion_tokens": 4023,
+                "finish_reason": "STOP",
+                "truncated": false
+              }
+            ]
+          },
+          "continuity": {
+            "concept_keys": [
+              "propiedades_igualdad_coeficientes_racionales"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01"
+          ],
+          "wall_ms": 23857,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23934,
+            "sha256": "98ee4430a98f70e78312effe4e2a0fb10875bf1a4d2a2998584af9f1d53a0155"
+          },
+          "metrics": {
+            "total_tokens_consumed": 9925,
+            "prompt_tokens": 6841,
+            "completion_tokens": 3084,
+            "reasoning_tokens": 2306,
+            "text_completion_tokens": 778,
+            "estimated_cost_usd": 0.013479,
+            "total_generation_time_ms": 23847,
+            "cache_hit_tokens": 4766,
+            "cache_miss_tokens": 2075,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gemini-3.8-flash",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "application/json",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gemini-3.8-flash",
+            "max_tokens_param": "maxOutputTokens",
+            "finish_reasons": [
+              "STOP"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 3084,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 23848
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "propiedades_igualdad_coeficientes_racionales",
+              "resolucion_ecuaciones_lineales_con_denominadores"
+            ],
+            "misconceptions": [
+              "NEGATIVE_SIGN_ERROR",
+              "FRACTION_OPERATION_ERROR",
+              "DISTRIBUTIVE_OMISSION_ERROR"
+            ],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01",
+            "art_04_02"
+          ],
+          "wall_ms": 34916,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23926,
+            "sha256": "950881d3c27c2a526a55227a583232ea0089f76dfc65eb31334587834694908a"
+          },
+          "metrics": {
+            "total_tokens_consumed": 11956,
+            "prompt_tokens": 6802,
+            "completion_tokens": 5154,
+            "reasoning_tokens": 3450,
+            "text_completion_tokens": 1704,
+            "estimated_cost_usd": 0.021212,
+            "total_generation_time_ms": 34906,
+            "cache_hit_tokens": 4766,
+            "cache_miss_tokens": 2036,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gemini-3.8-flash",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "application/json",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gemini-3.8-flash",
+            "max_tokens_param": "maxOutputTokens",
+            "finish_reasons": [
+              "STOP"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 5154,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 34907
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "propiedades_igualdad_coeficientes_racionales",
+              "resolucion_ecuaciones_lineales_con_denominadores"
+            ],
+            "misconceptions": [
+              "NEGATIVE_SIGN_ERROR",
+              "FRACTION_OPERATION_ERROR",
+              "DISTRIBUTIVE_OMISSION_ERROR"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "df3afa2f-2d47-47ca-a94c-bd8b30a87cab",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "aae6d029-e896-47e6-b705-1b1976a52faa",
+        "bundle": {
+          "bundle_id": "765cfd65-f86e-4b2f-9799-b53529ce2c8d",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 7,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 1047,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Propiedades de la igualdad y coeficientes racionales",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "propiedades_igualdad_coeficientes_racionales",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 989
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 1579
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Resolución de ecuaciones lineales con denominadores",
+              "bloom_level": "APPLY",
+              "concept_key": "resolucion_ecuaciones_lineales_con_denominadores",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 1368
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 170
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Refuerzo: Eliminación de denominadores y distribución de signos",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "resolucion_ecuaciones_lineales_con_denominadores",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 1259
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Comprobación de la solución y resolución de problemas",
+              "bloom_level": "APPLY",
+              "concept_key": "comprobacion_y_modelacion_en_q",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 493
+                },
+                {
+                  "artifact_id": "art_04_02",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 340
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "REMEDIATION_BRANCH"
+            },
+            {
+              "source": "node_02",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 21,
+          "mean_jaccard": 0.1559,
+          "max_jaccard": 0.3161,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina una balanza clásica de dos platillos que se encuentra en perfecto equilibrio horizontal. En el platillo de la izquierda colocas una masa desconocida junto con media libra de azúcar, mientras que en el platillo de la derecha hay exactamente dos libras completas. Si decides duplicar o triplicar simultáneamente el contenido de ambos platillos, la balanza no se inclinará hacia ningún lado: aunque la cantidad total cambie, el equilibrio exacto se conserva intacto.\n\nEn matemática, una ecuación con números racionales funciona exactamente igual que esa balanza. El signo de igualdad representa el punto de equilibrio entre el miembro izquierdo y el miembro derecho. La propiedad uniforme nos en"
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "En el conjunto de los números racionales (Q), las ecuaciones lineales frecuentemente incluyen coeficientes fraccionarios. Para facilitar su resolución, transformamos la ecuación original en una ecuación equivalente que trabaje únicamente con números enteros.\n\nLa propiedad uniforme de la multiplicación establece que si a = b y c es un número racional distinto de cero, entonces a * c = b * c. Por su parte, el mínimo común múltiplo (mcm) de dos o más denominadores es el menor número entero positivo que es divisible de forma exacta entre cada uno de ellos.\n\nEl diagrama presenta tres pasos lineales: primero, identificar los denominadores y hallar el mcm; segundo, multiplicar cada término de ambos"
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Resuelve paso a paso en el conjunto de los números racionales la siguiente ecuación lineal con denominadores: (x - 1)/2 - (x - 3)/4 = 3.\n\nEl diagrama muestra una secuencia lineal: primero hallar el mcm de los denominadores, segundo multiplicar toda la ecuación por ese mcm, tercero distribuir signos con paréntesis y cuarto reducir términos semejantes para despejar la incógnita.\n\nCalcular el mínimo común múltiplo: Hallamos el mcm de los denominadores 2 y 4 para eliminar las fracciones de una sola vez.\nmcm(2, 4) = 4\nMultiplicar ambos miembros por el mcm: Multiplicamos cada término de la igualdad por 4: 4 * ((x - 1)/2) - 4 * ((x - 3)/4) = 4 * 3. Simplificamos cada fracción antes de multiplicar.\n"
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 41,
+        "status": "APPROVED",
+        "published_sha256": "866c1cae8f528ec719061757a90d116099286014ee0db3041163e691656d18a4"
+      }
+    }
+  },
+  "baseline": {
+    "ok": null,
+    "skipped": true
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 60575,
+      "prompt_tokens": 38832,
+      "completion_tokens": 21743,
+      "reasoning_tokens": 14061,
+      "cost_usd": 0.095993,
+      "cost_breakdown": {
+        "prompt_usd": 0.014458,
+        "completion_usd": 0.081536,
+        "total_usd": 0.095994,
+        "output_share": 0.8494
+      },
+      "generation_ms": 159513,
+      "wall_ms": 159644,
+      "attempts": 5,
+      "path_first_pass": false,
+      "cache_hit_tokens": 21728,
+      "cache_miss_tokens": 17104,
+      "node_count": 4,
+      "artifact_count": 7,
+      "words": 1047,
+      "words_per_artifact": 149.6,
+      "cost_per_artifact": 0.013713,
+      "cost_per_1k_words": 0.091684,
+      "avg_node_ms": 35439.2,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 17801,
+      "slowest_node_ms": 49252
+    },
+    "one_shot": null,
+    "ratios": null
+  },
+  "finished_at": "2026-11-04T04:52:35.655139+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "10aff398f1fd8327b1681c88858fe7013d56ea8f8af832d4e45f197295dfc679"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "969967008e2b8d0e2b930b9a9588b922c9235e3cf73581409cda6dec55cb0aac"
+    }
+  }
+}

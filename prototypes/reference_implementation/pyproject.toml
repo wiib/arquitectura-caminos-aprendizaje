@@ -1,0 +1,29 @@
+[project]
+name = "arquitectura-caminos-aprendizaje"
+version = "0.1.0"
+description = "Arquitectura de software para generacion automatica de artefactos educativos y caminos de aprendizaje STEM con LLMs y funcionamiento offline."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.5.0",
+    "jsonschema>=4.20.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "openai>=1.12.0",
+    "pypdf>=4.0.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+    "python-multipart>=0.0.9"
+]
+
+[project.optional-dependencies]
+# Solo para el juez de la selección de modelos (scripts/judge); el servicio no lo importa.
+eval = ["anthropic>=2.3,<3"]
+# Solo para análisis estadísticos de la evidencia (modelo mixto de la sensibilidad del A/B, `V-01`).
+analysis = ["statsmodels>=0.14,<1"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q"
+testpaths = ["tests"]
+pythonpath = ["."]

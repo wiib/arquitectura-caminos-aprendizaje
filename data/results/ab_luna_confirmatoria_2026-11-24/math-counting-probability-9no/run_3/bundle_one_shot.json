@@ -1,0 +1,319 @@
+{
+  "bundle_id": "conteo-probabilidad-9no-egb-apply-001",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Conteo y probabilidad en experimentos aleatorios sencillos",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_9NO",
+    "learning_objective": "Aplicar el principio de multiplicación, las permutaciones y las combinaciones para contar los resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 395, M.4.3.10 y CE.M.4.8."
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "n1_fundamentos",
+      "title": "Contar resultados posibles",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "counting_multiplication_principle",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "a1_theory",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "El principio de multiplicación permite contar resultados de un proceso formado por decisiones sucesivas: si una primera decisión tiene m opciones y, para cada una, una segunda tiene n opciones, hay m × n resultados posibles. Para contar selecciones, identifica si importa el orden. Una permutación cuenta selecciones en las que cambiar el orden produce un resultado distinto. Una combinación cuenta selecciones en las que el orden no cambia el resultado. Para n elementos distintos tomados de r en r, sin repetición: P(n,r) = n!/(n-r)! y C(n,r) = n!/[r!(n-r)!]. El factorial n! es el producto de los enteros positivos desde 1 hasta n. En un experimento con resultados igualmente probables, la probabilidad de un evento es el número de resultados favorables dividido para el número total de resultados posibles.",
+            "hints": [
+              "Antes de elegir una técnica, pregúntate si cambiar el orden crea un resultado diferente.",
+              "Revisa si los elementos pueden repetirse; no supongas que la repetición está permitida."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "t1_theory_feedback",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para resolver {concept}, identifica primero {guiding_question}. Luego elige la regla adecuada: {rule}.",
+                "variables": [
+                  "concept",
+                  "guiding_question",
+                  "rule"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "a2_analogy",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Imagina que preparas un atuendo con una camiseta y un pantalón. Si tienes 3 camisetas y 2 pantalones, hay 3 × 2 = 6 atuendos posibles: se combinan las opciones de cada elección sucesiva. Si eliges dos estudiantes para formar un equipo sin cargos, cambiar el orden en que los nombras no crea otro equipo; ahí interesa una combinación. Si asignas a esos estudiantes los cargos distintos de representante y secretario, el orden de asignación sí importa; ahí interesa una permutación.",
+            "hints": [
+              "En el atuendo, cada camiseta puede acompañarse de cada pantalón.",
+              "Compara un equipo sin cargos con una asignación de cargos para decidir si importa el orden."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "t2_analogy_feedback",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Elegiste {student_error}. En la situación de {concept}, ¿cambia el resultado si cambia el orden? Usa esta pregunta: {guiding_question}.",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "n2_elegir_metodo",
+      "title": "Aplicar el método de conteo adecuado",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "select_counting_method",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "a3_worked_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Ejemplo 1: una clave tiene dos caracteres sucesivos. El primero puede ser A, B o C y el segundo puede ser 1, 2, 3 o 4. Por el principio de multiplicación hay 3 × 4 = 12 claves. Ejemplo 2: se eligen 2 estudiantes de un grupo de 5 para un equipo sin cargos. El orden no importa, así que C(5,2) = 5!/[2!3!] = 10 equipos. Si se asignan los cargos distintos de coordinador y secretario a 2 de esos 5 estudiantes, el orden sí importa: P(5,2) = 5!/3! = 20 asignaciones.",
+            "hints": [
+              "La clave se forma mediante dos elecciones sucesivas.",
+              "Un equipo sin cargos es el mismo aunque se nombren sus integrantes en otro orden.",
+              "Los cargos distintos hacen que cambiar a las personas de cargo produzca otra asignación."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "t3_example_feedback",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "En tu procedimiento aparece {student_error}. Identifica si el orden importa y si se permite repetir; después aplica {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "n3_probabilidad",
+      "title": "Calcular probabilidades usando conteo",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "probability_using_counting",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "a4_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Resuelve y explica tus decisiones. 1) Un menú permite elegir 1 bebida entre 3 y 1 sándwich entre 4. ¿Cuántos pedidos distintos se pueden formar? 2) De 6 estudiantes se eligen 2 para un equipo sin cargos. ¿Cuántos equipos distintos se pueden formar? 3) Se lanza una moneda equilibrada dos veces. Usa el principio de multiplicación para contar los resultados ordenados y calcula la probabilidad de obtener dos caras.",
+            "hints": [
+              "En el ejercicio 1 se elige una opción de cada categoría.",
+              "En el ejercicio 2, cambiar el orden de los dos nombres no cambia el equipo.",
+              "En el ejercicio 3, enumera los resultados ordenados: cara-cara, cara-sello, sello-cara y sello-sello."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "t4_practice_feedback",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Tu respuesta fue {student_error}. Para revisar {concept}, pregúntate: {guiding_question}. Luego comprueba si aplicaste {rule}.",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "guiding_question",
+                  "rule"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "n4_evaluacion",
+      "title": "Comprobar la aplicación de permutaciones",
+      "node_type": "CHECKPOINT",
+      "bloom_level": "APPLY",
+      "concept_key": "formative_counting_probability",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "a5_formative_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "De 5 estudiantes se asignarán los cargos distintos de presidente y secretario. ¿Cuántas asignaciones diferentes se pueden hacer?",
+            "hints": [
+              "Los cargos son distintos; considera si cambiar a los estudiantes de cargo produce otra asignación.",
+              "Cuenta primero las opciones para presidente y luego las opciones restantes para secretario."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuántas asignaciones diferentes de presidente y secretario se pueden hacer entre 5 estudiantes?",
+              "options": [
+                {
+                  "option_id": "q1_correct",
+                  "text": "20",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: los cargos son distintos, así que el orden importa. Hay 5 opciones para presidente y 4 para secretario: P(5,2) = 5 × 4 = 20.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "q1_order_error",
+                  "text": "10",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta usa una combinación y no distingue qué estudiante ocupa cada cargo. Como presidente y secretario son cargos diferentes, cambiar a las personas de cargo produce otra asignación.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "q1_repetition_error",
+                  "text": "25",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta permite elegir al mismo estudiante para ambos cargos (5 × 5). En una asignación de dos cargos a estudiantes distintos, después de elegir al primero quedan solo 4 estudiantes disponibles.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "t5_assessment_remediation",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu respuesta {student_error} muestra una posible confusión. Revisa {concept}: {rule}. Pregúntate: {guiding_question}.",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "rule",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "t6_assessment_success",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "¡Bien aplicado! Identificaste {concept} y usaste {rule} para contar los resultados.",
+                "variables": [
+                  "concept",
+                  "rule"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "n5_remediacion",
+      "title": "Revisar el orden y la repetición",
+      "node_type": "REMEDIATION",
+      "bloom_level": "APPLY",
+      "concept_key": "remediate_order_and_repetition",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "a6_remediation_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "En una caja hay 3 tarjetas distintas. Se extraen 2 sin devolver la primera. Cuenta los pares ordenados posibles y explica por qué el número de opciones para la segunda extracción cambia. Después compara tu procedimiento con la asignación de cargos distintos del ejercicio anterior.",
+            "hints": [
+              "Escribe cada resultado como (primera tarjeta, segunda tarjeta).",
+              "Al no devolver la primera tarjeta, esta no puede aparecer de nuevo en el segundo lugar."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "t7_remediation_feedback",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Para revisar {student_error}, representa los resultados de {concept}. Aplica {rule} y verifica: {guiding_question}.",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "n1_fundamentos",
+      "target_node_id": "n2_elegir_metodo",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "n2_elegir_metodo",
+      "target_node_id": "n3_probabilidad",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "n3_probabilidad",
+      "target_node_id": "n4_evaluacion",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "n4_evaluacion",
+      "target_node_id": "n5_remediacion",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": null
+    }
+  ]
+}

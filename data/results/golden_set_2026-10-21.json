@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-21",
+  "protocol": "thesis/EVALUATION_PROTOCOL.md (v1.0, frozen 2026-10-20)",
+  "curriculum_source": "Currículo de los Niveles de Educación Obligatoria — Subnivel Superior (MINEDUC, 2019). https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+  "seed_files": [
+    "prototypes/reference_implementation/src/cloud_generation_service/rag/curriculum_data/seed_math_egb.json",
+    "prototypes/reference_implementation/src/cloud_generation_service/rag/curriculum_data/seed_science_egb.json"
+  ],
+  "design": {
+    "objectives": 12,
+    "mathematics_objectives": 6,
+    "natural_sciences_objectives": 6,
+    "repetitions_per_objective": 3,
+    "arms": ["ONE_SHOT", "SKELETON_FIRST"],
+    "pair_count": 36,
+    "generation_count": 72,
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "randomization": "Objective order and arm order are counterbalanced with a fixed seed by scripts/run_ab_evaluation.py. The first repetition of each objective is labelled cold_expected; the others warm_expected.",
+    "grade_placement_note": "The MINEDUC matrix covers the Básica Superior subnivel (8.º–10.º). The per-grade placement below is the prototype's sequencing, not an official per-grade mandate."
+  },
+  "objectives": [
+    {
+      "objective_id": "math-algebraic-language-8no",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_8VO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.1.8",
+      "learning_objective": "Traducir enunciados cotidianos a expresiones algebraicas y usarlas para plantear y resolver problemas sencillos.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["M.4.1.8"],
+        "allowed_codes": ["M.4.1.8", "M.4.1.10", "M.4.1.18", "M.4.1.20", "M.4.1.21", "M.4.1.55", "M.4.1.56"],
+        "source_page": "p. 388"
+      }
+    },
+    {
+      "objective_id": "math-linear-equations-z-8no",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_8VO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.1.10",
+      "learning_objective": "Resolver ecuaciones de primer grado con una incógnita en el conjunto de los números enteros en situaciones cotidianas y verificar la solución.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["M.4.1.10"],
+        "allowed_codes": ["M.4.1.8", "M.4.1.10", "M.4.1.18", "M.4.1.20", "M.4.1.21", "M.4.1.55", "M.4.1.56"],
+        "source_page": "p. 388"
+      }
+    },
+    {
+      "objective_id": "math-linear-equations-q-9no",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_9NO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.1.20",
+      "learning_objective": "Resolver ecuaciones de primer grado con una incógnita en el conjunto de los números racionales, incluyendo denominadores, y comprobar la solución.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["M.4.1.20"],
+        "allowed_codes": ["M.4.1.8", "M.4.1.10", "M.4.1.18", "M.4.1.20", "M.4.1.21", "M.4.1.55", "M.4.1.56"],
+        "source_page": "p. 389"
+      }
+    },
+    {
+      "objective_id": "math-inequalities-q-9no",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_9NO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.1.21",
+      "learning_objective": "Resolver inecuaciones de primer grado con una incógnita en el conjunto de los números racionales y representar su conjunto solución en la recta numérica.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["M.4.1.21"],
+        "allowed_codes": ["M.4.1.8", "M.4.1.10", "M.4.1.18", "M.4.1.20", "M.4.1.21", "M.4.1.55", "M.4.1.56"],
+        "source_page": "p. 389"
+      }
+    },
+    {
+      "objective_id": "math-systems-algebraic-10mo",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_10MO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.1.55",
+      "learning_objective": "Resolver sistemas de dos ecuaciones lineales con dos incógnitas mediante sustitución, igualación y eliminación, verificando la solución en ambas ecuaciones.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["M.4.1.55"],
+        "allowed_codes": ["M.4.1.8", "M.4.1.10", "M.4.1.18", "M.4.1.20", "M.4.1.21", "M.4.1.55", "M.4.1.56"],
+        "source_page": "p. 391"
+      }
+    },
+    {
+      "objective_id": "math-systems-modeling-10mo",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_10MO",
+      "bloom_target": "ANALYZE",
+      "curriculum_standard_code": "M.4.1.56",
+      "learning_objective": "Plantear y resolver problemas de texto mediante sistemas de dos ecuaciones lineales con dos incógnitas, interpretando y juzgando la validez de la solución en contexto.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["M.4.1.56"],
+        "allowed_codes": ["M.4.1.8", "M.4.1.10", "M.4.1.18", "M.4.1.20", "M.4.1.21", "M.4.1.55", "M.4.1.56"],
+        "source_page": "p. 391"
+      }
+    },
+    {
+      "objective_id": "science-cells-8no",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_8VO",
+      "bloom_target": "UNDERSTAND",
+      "curriculum_standard_code": "CN.4.1.3",
+      "learning_objective": "Describir la estructura y función de las células y clasificarlas según su complejidad, nutrición, tamaño y forma.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["CN.4.1.3"],
+        "allowed_codes": ["CN.4.1.3", "CN.4.2.3", "CN.4.3.8", "CN.4.3.9", "CN.4.4.7", "CN.4.4.10"],
+        "source_page": "p. 204"
+      }
+    },
+    {
+      "objective_id": "science-density-8no",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_8VO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "CN.4.3.9",
+      "learning_objective": "Explicar la densidad como propiedad intensiva a partir de mediciones de masa y volumen en sólidos, líquidos y gases.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["CN.4.3.9"],
+        "allowed_codes": ["CN.4.1.3", "CN.4.2.3", "CN.4.3.8", "CN.4.3.9", "CN.4.4.7", "CN.4.4.10"],
+        "source_page": "p. 207"
+      }
+    },
+    {
+      "objective_id": "science-immune-9no",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_9NO",
+      "bloom_target": "UNDERSTAND",
+      "curriculum_standard_code": "CN.4.2.3",
+      "learning_objective": "Explicar el sistema inmunitario, las barreras de defensa y la importancia de la vacunación para la inmunidad activa.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["CN.4.2.3"],
+        "allowed_codes": ["CN.4.1.3", "CN.4.2.3", "CN.4.3.8", "CN.4.3.9", "CN.4.4.7", "CN.4.4.10"],
+        "source_page": "p. 205"
+      }
+    },
+    {
+      "objective_id": "science-force-acceleration-9no",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_9NO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "CN.4.3.8",
+      "learning_objective": "Explicar experimentalmente la relación entre masa, fuerza y aceleración, distinguiendo fuerza neta de fuerza aplicada.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["CN.4.3.8"],
+        "allowed_codes": ["CN.4.1.3", "CN.4.2.3", "CN.4.3.8", "CN.4.3.9", "CN.4.4.7", "CN.4.4.10"],
+        "source_page": "p. 207"
+      }
+    },
+    {
+      "objective_id": "science-carbon-cycle-10mo",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_10MO",
+      "bloom_target": "ANALYZE",
+      "curriculum_standard_code": "CN.4.4.7",
+      "learning_objective": "Modelar los ciclos del carbono y del oxígeno y explicar su importancia para el reciclaje de materia y el mantenimiento de la vida.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["CN.4.4.7"],
+        "allowed_codes": ["CN.4.1.3", "CN.4.2.3", "CN.4.3.8", "CN.4.3.9", "CN.4.4.7", "CN.4.4.10"],
+        "source_page": "pp. 208-209"
+      }
+    },
+    {
+      "objective_id": "science-climate-10mo",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_10MO",
+      "bloom_target": "ANALYZE",
+      "curriculum_standard_code": "CN.4.4.10",
+      "learning_objective": "Investigar las causas y evidencias del cambio climático y sus efectos en los casquetes polares, nevados y capas de hielo.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": ["CN.4.4.10"],
+        "allowed_codes": ["CN.4.1.3", "CN.4.2.3", "CN.4.3.8", "CN.4.3.9", "CN.4.4.7", "CN.4.4.10"],
+        "source_page": "p. 209"
+      }
+    }
+  ]
+}

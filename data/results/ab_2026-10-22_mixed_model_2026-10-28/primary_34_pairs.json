@@ -1,0 +1,53 @@
+{
+  "first_pass_definition": "esqueleto-primero: regeneration_attempts == 1 en el esqueleto y en cada nodo, attempts == 1 en cada nodo y materialización completa; one-shot: regeneration_attempts == 1 y validation_passed",
+  "n_pairs": 34,
+  "n_objectives": 12,
+  "objectives": [
+    "math-algebraic-language-8no",
+    "math-inequalities-q-9no",
+    "math-linear-equations-q-9no",
+    "math-linear-equations-z-8no",
+    "math-systems-algebraic-10mo",
+    "math-systems-modeling-10mo",
+    "science-carbon-cycle-10mo",
+    "science-cells-8no",
+    "science-climate-10mo",
+    "science-density-8no",
+    "science-force-acceleration-9no",
+    "science-immune-9no"
+  ],
+  "first_pass_counts": {
+    "one_shot": 7,
+    "skeleton_first": 22
+  },
+  "statsmodels_version": "0.15.0",
+  "primary": {
+    "model": "MixedLM first_pass ~ arm, intercepto aleatorio por objetivo, REML",
+    "estimate": 0.4411764705882353,
+    "ci95_low": 0.2439581523171094,
+    "ci95_high": 0.6383947888593612,
+    "scale": "diferencia en la probabilidad de primera pasada (esqueleto-primero − one-shot)",
+    "random_intercept_variance": 0.030815675308350308,
+    "residual_variance": 0.17212630329049616,
+    "converged": true,
+    "warnings": [],
+    "includes_zero": false
+  },
+  "secondary": {
+    "model": "BinomialBayesMixedGLM first_pass ~ arm, intercepto aleatorio por objetivo, Bayes variacional",
+    "log_odds_mean": 2.103447890880927,
+    "log_odds_sd": 0.3854786973957105,
+    "ci95_low": 1.3479235271779204,
+    "ci95_high": 2.858972254583933,
+    "odds_ratio": 8.19437457069177,
+    "odds_ratio_ci95": [
+      3.8494240017730013,
+      17.443590151116737
+    ],
+    "random_intercept_log_sd_mean": 0.00034617323471933595,
+    "warnings": [],
+    "includes_zero": false
+  },
+  "selection": "data/results/ab_2026-10-22_paired_selection.json",
+  "excluded_objectives": []
+}

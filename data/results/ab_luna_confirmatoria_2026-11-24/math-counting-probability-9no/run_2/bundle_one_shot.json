@@ -1,0 +1,361 @@
+{
+  "bundle_id": "conteo-probabilidad-9no-egb-apply",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Conteo y probabilidad con permutaciones y combinaciones",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_9NO",
+    "learning_objective": "Aplicar el principio de multiplicación, las permutaciones y las combinaciones para contar los resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.3.10",
+      "CE.M.4.8"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01_counting_foundations",
+      "title": "Contar resultados por etapas",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "counting_multiplication_principle",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_theoretical_explanation",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Cuando un resultado se construye mediante varias etapas sucesivas, se puede contar el total multiplicando la cantidad de opciones de cada etapa. Por ejemplo, si hay 2 opciones para una primera etapa y 3 para una segunda, hay 2 × 3 = 6 resultados posibles. Para contar arreglos de elementos distintos en los que el orden importa, se usan permutaciones; el factorial n! representa el producto n × (n − 1) × … × 1. Cuando se seleccionan elementos y el orden no importa, se usan combinaciones; el coeficiente binomial C(n,k) cuenta las formas de elegir k elementos de un grupo de n. Estos métodos permiten determinar resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+            "hints": [
+              "Identifica si el resultado se construye por etapas.",
+              "Antes de contar, decide si cambiar el orden produce un resultado diferente.",
+              "Comprueba si se permite repetir un elemento."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_contextual_analogy",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Imagina que para una actividad eliges una de 2 camisetas y uno de 3 distintivos. Cada camiseta puede combinarse con cada distintivo: hay 2 × 3 = 6 atuendos posibles. Si en cambio se eligen dos estudiantes para representar al curso, intercambiar sus nombres no crea una selección diferente; allí el orden no importa y se cuentan combinaciones.",
+            "hints": [
+              "En los atuendos, cada elección de camiseta se combina con todas las opciones de distintivo.",
+              "En la selección de representantes, pregúntate si cambiar el orden cambia el grupo elegido."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02_permutations",
+      "title": "Permutaciones: cuando el orden importa",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "permutations_factorial",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_worked_permutation",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Tres libros distintos se colocan en fila en tres espacios. Para el primer espacio hay 3 opciones; después quedan 2 para el segundo y 1 para el tercero. Por el principio de multiplicación, 3 × 2 × 1 = 6. También se escribe 3! = 6. El orden importa porque cambiar la posición de los libros produce un arreglo distinto.",
+            "hints": [
+              "Una vez usado un libro, no vuelve a estar disponible para otra posición.",
+              "Usa el factorial para expresar el producto descendente."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_permutation_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Tres libros distintos se colocan en fila. ¿Cuántos órdenes diferentes pueden formarse?",
+            "hints": [
+              "El orden sí cambia el arreglo.",
+              "Después de ubicar un libro, no puedes volver a usarlo."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Selecciona el número de órdenes posibles.",
+              "options": [
+                {
+                  "option_id": "perm_correct",
+                  "text": "6",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Hay 3 opciones para el primer lugar, 2 para el segundo y 1 para el tercero: 3 × 2 × 1 = 3! = 6.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "perm_order_error",
+                  "text": "3",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta cuenta los tres libros, pero no distingue sus distintos órdenes. Como los libros se colocan en fila, intercambiar dos posiciones produce un arreglo diferente.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "perm_repetition_error",
+                  "text": "9",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta puede resultar de contar 3 opciones en cada una de dos elecciones, como si un libro pudiera volver a elegirse. En este arreglo cada libro se usa una sola vez y las opciones disminuyen: 3, luego 2 y luego 1.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03_permutation_remediation",
+      "title": "Práctica guiada: opciones que disminuyen",
+      "node_type": "REMEDIATION",
+      "bloom_level": "APPLY",
+      "concept_key": "permutation_no_repetition_practice",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_05_permutation_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Cuatro tarjetas distintas se colocan en fila, usando cada tarjeta una sola vez. Completa el conteo de opciones por posición y calcula el total de órdenes posibles.",
+            "hints": [
+              "Representa las opciones disponibles en cada posición.",
+              "Como no se repiten tarjetas, la cantidad de opciones disminuye."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04_combinations",
+      "title": "Combinaciones: cuando el orden no importa",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "combinations_binomial_coefficient",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "art_06_combination_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "De un grupo de 5 estudiantes se eligen 2 representantes, sin asignar cargos distintos. ¿Cuántos grupos diferentes de representantes se pueden formar?",
+            "hints": [
+              "Elegir a Ana y luego a Luis forma el mismo grupo que elegir a Luis y luego a Ana.",
+              "Usa C(5,2) para contar selecciones de 2 elementos entre 5 cuando el orden no importa."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuántos grupos diferentes de 2 representantes se pueden elegir entre 5 estudiantes?",
+              "options": [
+                {
+                  "option_id": "comb_correct",
+                  "text": "10",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. C(5,2) = 5! / (2! × 3!) = 10. Cada grupo se cuenta una sola vez porque el orden de selección no importa.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "comb_order_error",
+                  "text": "20",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta cuenta las selecciones ordenadas (5 × 4). Así, cada grupo aparece dos veces, una por cada orden de sus integrantes, aunque el problema no asigna cargos distintos.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "comb_repetition_error",
+                  "text": "15",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta corresponde a permitir que un estudiante se elija más de una vez en una selección de dos. El grupo debe incluir dos estudiantes distintos, por lo que no se permiten repeticiones.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_05_probability",
+      "title": "Aplicar el conteo al cálculo de probabilidades",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "probability_using_combinations",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "art_07_probability_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "En una bolsa hay 2 tarjetas rojas y 2 azules. Se extraen 2 tarjetas al azar, sin reemplazo. ¿Cuál es la probabilidad de que ambas sean rojas? Cuenta las selecciones sin importar el orden.",
+            "hints": [
+              "El total de formas de elegir 2 tarjetas entre 4 es C(4,2) = 6.",
+              "Solo hay una forma de elegir las 2 tarjetas rojas: C(2,2) = 1.",
+              "La probabilidad se obtiene dividiendo los casos favorables para los casos posibles."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Selecciona la probabilidad de extraer dos tarjetas rojas sin reemplazo.",
+              "options": [
+                {
+                  "option_id": "prob_correct",
+                  "text": "1/6",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Hay 6 selecciones posibles de 2 tarjetas entre 4 y 1 selección favorable formada por las dos rojas. La probabilidad es 1/6.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "prob_order_error",
+                  "text": "1/3",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta mezcla conteos: cuenta las dos secuencias favorables (roja-roja) como ordenadas, pero usa las 6 selecciones no ordenadas como total. Numerador y denominador deben contar los resultados con el mismo criterio de orden.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "prob_repetition_error",
+                  "text": "1/4",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta trata las extracciones como si hubiera reemplazo y se pudiera volver a obtener una tarjeta roja ya extraída. El enunciado indica sin reemplazo: después de sacar una tarjeta, esta no vuelve a la bolsa.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_06_combination_remediation",
+      "title": "Práctica guiada: seleccionar sin importar el orden",
+      "node_type": "REMEDIATION",
+      "bloom_level": "APPLY",
+      "concept_key": "combination_order_independent_practice",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_08_combination_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "De un grupo de 4 estudiantes se eligen 2 para una actividad, sin asignar cargos. Escribe cuántas parejas distintas pueden formarse y explica por qué no cuentas por separado el orden de selección.",
+            "hints": [
+              "Compara la pareja formada al elegir a Ana y luego a Luis con la formada al elegir a Luis y luego a Ana.",
+              "Usa combinaciones cuando las dos elecciones describen el mismo grupo."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01_counting_foundations",
+      "target_node_id": "node_02_permutations",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02_permutations",
+      "target_node_id": "node_03_permutation_remediation",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02_permutations",
+      "target_node_id": "node_04_combinations",
+      "edge_type": "ACCELERATION_SHORTCUT",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_03_permutation_remediation",
+      "target_node_id": "node_04_combinations",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_04_combinations",
+      "target_node_id": "node_05_probability",
+      "edge_type": "ACCELERATION_SHORTCUT",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_04_combinations",
+      "target_node_id": "node_06_combination_remediation",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": null
+    }
+  ]
+}

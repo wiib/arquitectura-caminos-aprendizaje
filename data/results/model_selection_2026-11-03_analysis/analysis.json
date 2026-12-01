@@ -1,0 +1,823 @@
+{
+  "path_count": 108,
+  "models": [
+    "deepseek:deepseek-flash",
+    "gemini:gemini-3.8-flash",
+    "openai:gpt-6-luna"
+  ],
+  "baseline": "deepseek:deepseek-flash",
+  "objective_count": 12,
+  "confirmatory_ready": true,
+  "seed": 20261025,
+  "iterations": 10000,
+  "descriptive": {
+    "deepseek:deepseek-flash": {
+      "paths": 36,
+      "path_valid": 36,
+      "path_first_pass": 13,
+      "path_valid_rate": 1.0,
+      "path_first_pass_rate": 0.361111,
+      "gate_sm_g1": true,
+      "truncated_calls": 0,
+      "paths_with_truncation": 0,
+      "medians": {
+        "cost_usd": 0.024111,
+        "wall_ms": 165799.0,
+        "tokens": 72521.5,
+        "reasoning_tokens": 18956.0,
+        "skeleton_wall_ms": 16616.0,
+        "slowest_node_ms": 51638.0,
+        "words": 2008.0,
+        "artifact_count": 10.0,
+        "cost_per_1k_words": 0.014077,
+        "cost_per_artifact": 0.002763,
+        "cache_hit_rate": 0.797087
+      }
+    },
+    "gemini:gemini-3.8-flash": {
+      "paths": 36,
+      "path_valid": 36,
+      "path_first_pass": 26,
+      "path_valid_rate": 1.0,
+      "path_first_pass_rate": 0.722222,
+      "gate_sm_g1": true,
+      "truncated_calls": 0,
+      "paths_with_truncation": 0,
+      "medians": {
+        "cost_usd": 0.081296,
+        "wall_ms": 159033.0,
+        "tokens": 47925.5,
+        "reasoning_tokens": 12264.5,
+        "skeleton_wall_ms": 21258.0,
+        "slowest_node_ms": 42397.0,
+        "words": 1231.5,
+        "artifact_count": 7.0,
+        "cost_per_1k_words": 0.069887,
+        "cost_per_artifact": 0.012615,
+        "cache_hit_rate": 0.549823
+      }
+    },
+    "openai:gpt-6-luna": {
+      "paths": 36,
+      "path_valid": 36,
+      "path_first_pass": 36,
+      "path_valid_rate": 1.0,
+      "path_first_pass_rate": 1.0,
+      "gate_sm_g1": true,
+      "truncated_calls": 0,
+      "paths_with_truncation": 0,
+      "medians": {
+        "cost_usd": 0.005007,
+        "wall_ms": 62375.0,
+        "tokens": 32618.5,
+        "reasoning_tokens": 2576.5,
+        "skeleton_wall_ms": 12243.5,
+        "slowest_node_ms": 17650.0,
+        "words": 771.5,
+        "artifact_count": 8.0,
+        "cost_per_1k_words": 0.006627,
+        "cost_per_artifact": 0.000633,
+        "cache_hit_rate": 0.433616
+      }
+    }
+  },
+  "paired_vs_baseline": {
+    "gemini:gemini-3.8-flash": {
+      "path_first_pass": {
+        "available": true,
+        "statistic": "mean",
+        "objective_count": 12,
+        "estimate": 0.361111,
+        "ci95_low": 0.055556,
+        "ci95_high": 0.638889,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": 0.666667,
+          "math-inequalities-q-9no": 1.0,
+          "math-linear-equations-q-9no": -0.333333,
+          "math-linear-equations-z-8no": 0.666667,
+          "math-systems-algebraic-10mo": 0.333333,
+          "math-systems-modeling-10mo": -0.666667,
+          "science-carbon-cycle-10mo": 0.333333,
+          "science-cells-8no": 1.0,
+          "science-climate-10mo": 0.0,
+          "science-density-8no": 0.0,
+          "science-force-acceleration-9no": 0.333333,
+          "science-immune-9no": 1.0
+        }
+      },
+      "path_valid": {
+        "available": true,
+        "statistic": "mean",
+        "objective_count": 12,
+        "estimate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "ci_excludes_zero": false,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": 0.0,
+          "math-inequalities-q-9no": 0.0,
+          "math-linear-equations-q-9no": 0.0,
+          "math-linear-equations-z-8no": 0.0,
+          "math-systems-algebraic-10mo": 0.0,
+          "math-systems-modeling-10mo": 0.0,
+          "science-carbon-cycle-10mo": 0.0,
+          "science-cells-8no": 0.0,
+          "science-climate-10mo": 0.0,
+          "science-density-8no": 0.0,
+          "science-force-acceleration-9no": 0.0,
+          "science-immune-9no": 0.0
+        }
+      },
+      "cost_usd": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": 0.056314,
+        "ci95_low": 0.046033,
+        "ci95_high": 0.062499,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": 0.05865,
+          "math-inequalities-q-9no": 0.061034,
+          "math-linear-equations-q-9no": 0.054043,
+          "math-linear-equations-z-8no": 0.063965,
+          "math-systems-algebraic-10mo": 0.032766,
+          "math-systems-modeling-10mo": 0.095814,
+          "science-carbon-cycle-10mo": 0.05182,
+          "science-cells-8no": 0.044898,
+          "science-climate-10mo": 0.058585,
+          "science-density-8no": 0.0703,
+          "science-force-acceleration-9no": 0.047167,
+          "science-immune-9no": 0.035792
+        }
+      },
+      "wall_ms": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -13969.0,
+        "ci95_low": -30558.0,
+        "ci95_high": 10321.5,
+        "ci_excludes_zero": false,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -26938.0,
+          "math-inequalities-q-9no": 8556.0,
+          "math-linear-equations-q-9no": 10591.0,
+          "math-linear-equations-z-8no": 41535.0,
+          "math-systems-algebraic-10mo": -32044.0,
+          "math-systems-modeling-10mo": 57513.0,
+          "science-carbon-cycle-10mo": -39140.0,
+          "science-cells-8no": -51318.0,
+          "science-climate-10mo": -22587.0,
+          "science-density-8no": 10052.0,
+          "science-force-acceleration-9no": -29072.0,
+          "science-immune-9no": -5351.0
+        }
+      },
+      "tokens": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -26534.5,
+        "ci95_low": -33485.0,
+        "ci95_high": -15149.5,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -33206.0,
+          "math-inequalities-q-9no": -33764.0,
+          "math-linear-equations-q-9no": -14097.0,
+          "math-linear-equations-z-8no": -16202.0,
+          "math-systems-algebraic-10mo": -35975.0,
+          "math-systems-modeling-10mo": -2979.0,
+          "science-carbon-cycle-10mo": -16874.0,
+          "science-cells-8no": -40396.0,
+          "science-climate-10mo": -26639.0,
+          "science-density-8no": -8847.0,
+          "science-force-acceleration-9no": -26430.0,
+          "science-immune-9no": -28813.0
+        }
+      },
+      "reasoning_tokens": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -6440.0,
+        "ci95_low": -9337.5,
+        "ci95_high": -4667.0,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -5971.0,
+          "math-inequalities-q-9no": -4513.0,
+          "math-linear-equations-q-9no": -6232.0,
+          "math-linear-equations-z-8no": -1387.0,
+          "math-systems-algebraic-10mo": -10625.0,
+          "math-systems-modeling-10mo": -2175.0,
+          "science-carbon-cycle-10mo": -12822.0,
+          "science-cells-8no": -8050.0,
+          "science-climate-10mo": -6648.0,
+          "science-density-8no": -7413.0,
+          "science-force-acceleration-9no": -13552.0,
+          "science-immune-9no": -4821.0
+        }
+      },
+      "skeleton_wall_ms": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": 4702.0,
+        "ci95_low": 2082.0,
+        "ci95_high": 6055.5,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": 6186.0,
+          "math-inequalities-q-9no": 2787.0,
+          "math-linear-equations-q-9no": -3494.0,
+          "math-linear-equations-z-8no": 5925.0,
+          "math-systems-algebraic-10mo": 4036.0,
+          "math-systems-modeling-10mo": 1377.0,
+          "science-carbon-cycle-10mo": 5851.0,
+          "science-cells-8no": 4626.0,
+          "science-climate-10mo": -3043.0,
+          "science-density-8no": 10719.0,
+          "science-force-acceleration-9no": 4778.0,
+          "science-immune-9no": 10782.0
+        }
+      },
+      "slowest_node_ms": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -12705.0,
+        "ci95_low": -17765.0,
+        "ci95_high": 6671.5,
+        "ci_excludes_zero": false,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -15636.0,
+          "math-inequalities-q-9no": 1356.0,
+          "math-linear-equations-q-9no": 17920.0,
+          "math-linear-equations-z-8no": 11987.0,
+          "math-systems-algebraic-10mo": -13582.0,
+          "math-systems-modeling-10mo": 31765.0,
+          "science-carbon-cycle-10mo": -16427.0,
+          "science-cells-8no": -19103.0,
+          "science-climate-10mo": -28853.0,
+          "science-density-8no": -10487.0,
+          "science-force-acceleration-9no": -23426.0,
+          "science-immune-9no": -11828.0
+        }
+      },
+      "words": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -979.5,
+        "ci95_low": -1145.0,
+        "ci95_high": -666.0,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -961.0,
+          "math-inequalities-q-9no": -920.0,
+          "math-linear-equations-q-9no": -1333.0,
+          "math-linear-equations-z-8no": -84.0,
+          "math-systems-algebraic-10mo": -1867.0,
+          "math-systems-modeling-10mo": -394.0,
+          "science-carbon-cycle-10mo": -622.0,
+          "science-cells-8no": -1055.0,
+          "science-climate-10mo": -1235.0,
+          "science-density-8no": -710.0,
+          "science-force-acceleration-9no": -1039.0,
+          "science-immune-9no": -998.0
+        }
+      },
+      "artifact_count": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -3.5,
+        "ci95_low": -5.5,
+        "ci95_high": -3.0,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -5.0,
+          "math-inequalities-q-9no": -4.0,
+          "math-linear-equations-q-9no": -6.0,
+          "math-linear-equations-z-8no": 0.0,
+          "math-systems-algebraic-10mo": -8.0,
+          "math-systems-modeling-10mo": -2.0,
+          "science-carbon-cycle-10mo": -3.0,
+          "science-cells-8no": -3.0,
+          "science-climate-10mo": -4.0,
+          "science-density-8no": -3.0,
+          "science-force-acceleration-9no": -6.0,
+          "science-immune-9no": -3.0
+        }
+      },
+      "cost_per_1k_words": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": 0.056373,
+        "ci95_low": 0.046158,
+        "ci95_high": 0.065145,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": 0.071974,
+          "math-inequalities-q-9no": 0.063365,
+          "math-linear-equations-q-9no": 0.065108,
+          "math-linear-equations-z-8no": 0.043532,
+          "math-systems-algebraic-10mo": 0.043124,
+          "math-systems-modeling-10mo": 0.065183,
+          "science-carbon-cycle-10mo": 0.047448,
+          "science-cells-8no": 0.060276,
+          "science-climate-10mo": 0.052469,
+          "science-density-8no": 0.067047,
+          "science-force-acceleration-9no": 0.046278,
+          "science-immune-9no": 0.046039
+        }
+      },
+      "cost_per_artifact": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": 0.009614,
+        "ci95_low": 0.008465,
+        "ci95_high": 0.010769,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": 0.011605,
+          "math-inequalities-q-9no": 0.010981,
+          "math-linear-equations-q-9no": 0.009404,
+          "math-linear-equations-z-8no": 0.009138,
+          "math-systems-algebraic-10mo": 0.007792,
+          "math-systems-modeling-10mo": 0.013049,
+          "science-carbon-cycle-10mo": 0.010371,
+          "science-cells-8no": 0.009464,
+          "science-climate-10mo": 0.009764,
+          "science-density-8no": 0.010557,
+          "science-force-acceleration-9no": 0.006741,
+          "science-immune-9no": 0.00757
+        }
+      },
+      "cache_hit_rate": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -0.260193,
+        "ci95_low": -0.273338,
+        "ci95_high": -0.236854,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -0.240634,
+          "math-inequalities-q-9no": -0.233075,
+          "math-linear-equations-q-9no": -0.263539,
+          "math-linear-equations-z-8no": -0.256846,
+          "math-systems-algebraic-10mo": -0.377872,
+          "math-systems-modeling-10mo": -0.222186,
+          "science-carbon-cycle-10mo": -0.275807,
+          "science-cells-8no": -0.251657,
+          "science-climate-10mo": -0.35821,
+          "science-density-8no": -0.270868,
+          "science-force-acceleration-9no": -0.219266,
+          "science-immune-9no": -0.265575
+        }
+      }
+    },
+    "openai:gpt-6-luna": {
+      "path_first_pass": {
+        "available": true,
+        "statistic": "mean",
+        "objective_count": 12,
+        "estimate": 0.638889,
+        "ci95_low": 0.472222,
+        "ci95_high": 0.805556,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": 0.666667,
+          "math-inequalities-q-9no": 1.0,
+          "math-linear-equations-q-9no": 0.333333,
+          "math-linear-equations-z-8no": 1.0,
+          "math-systems-algebraic-10mo": 0.333333,
+          "math-systems-modeling-10mo": 0.333333,
+          "science-carbon-cycle-10mo": 0.666667,
+          "science-cells-8no": 1.0,
+          "science-climate-10mo": 0.333333,
+          "science-density-8no": 0.333333,
+          "science-force-acceleration-9no": 0.666667,
+          "science-immune-9no": 1.0
+        }
+      },
+      "path_valid": {
+        "available": true,
+        "statistic": "mean",
+        "objective_count": 12,
+        "estimate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "ci_excludes_zero": false,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": 0.0,
+          "math-inequalities-q-9no": 0.0,
+          "math-linear-equations-q-9no": 0.0,
+          "math-linear-equations-z-8no": 0.0,
+          "math-systems-algebraic-10mo": 0.0,
+          "math-systems-modeling-10mo": 0.0,
+          "science-carbon-cycle-10mo": 0.0,
+          "science-cells-8no": 0.0,
+          "science-climate-10mo": 0.0,
+          "science-density-8no": 0.0,
+          "science-force-acceleration-9no": 0.0,
+          "science-immune-9no": 0.0
+        }
+      },
+      "cost_usd": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -0.019828,
+        "ci95_low": -0.032664,
+        "ci95_high": -0.014589,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -0.017965,
+          "math-inequalities-q-9no": -0.015442,
+          "math-linear-equations-q-9no": -0.036625,
+          "math-linear-equations-z-8no": -0.02142,
+          "math-systems-algebraic-10mo": -0.041243,
+          "math-systems-modeling-10mo": -0.01284,
+          "science-carbon-cycle-10mo": -0.022202,
+          "science-cells-8no": -0.018236,
+          "science-climate-10mo": -0.012942,
+          "science-density-8no": -0.013736,
+          "science-force-acceleration-9no": -0.033799,
+          "science-immune-9no": -0.03153
+        }
+      },
+      "wall_ms": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -97518.5,
+        "ci95_low": -111128.5,
+        "ci95_high": -87745.0,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -122094.0,
+          "math-inequalities-q-9no": -91837.0,
+          "math-linear-equations-q-9no": -106848.0,
+          "math-linear-equations-z-8no": -68167.0,
+          "math-systems-algebraic-10mo": -113900.0,
+          "math-systems-modeling-10mo": -73989.0,
+          "science-carbon-cycle-10mo": -102377.0,
+          "science-cells-8no": -108357.0,
+          "science-climate-10mo": -92660.0,
+          "science-density-8no": -88380.0,
+          "science-force-acceleration-9no": -140588.0,
+          "science-immune-9no": -87110.0
+        }
+      },
+      "tokens": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -39406.0,
+        "ci95_low": -47791.0,
+        "ci95_high": -33329.0,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -54372.0,
+          "math-inequalities-q-9no": -47478.0,
+          "math-linear-equations-q-9no": -39063.0,
+          "math-linear-equations-z-8no": -33678.0,
+          "math-systems-algebraic-10mo": -40586.0,
+          "math-systems-modeling-10mo": -32980.0,
+          "science-carbon-cycle-10mo": -28377.0,
+          "science-cells-8no": -50585.0,
+          "science-climate-10mo": -39129.0,
+          "science-density-8no": -31588.0,
+          "science-force-acceleration-9no": -48104.0,
+          "science-immune-9no": -39683.0
+        }
+      },
+      "reasoning_tokens": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -16217.5,
+        "ci95_low": -17990.0,
+        "ci95_high": -14761.5,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -16638.0,
+          "math-inequalities-q-9no": -14789.0,
+          "math-linear-equations-q-9no": -17414.0,
+          "math-linear-equations-z-8no": -12640.0,
+          "math-systems-algebraic-10mo": -18566.0,
+          "math-systems-modeling-10mo": -15135.0,
+          "science-carbon-cycle-10mo": -20584.0,
+          "science-cells-8no": -15797.0,
+          "science-climate-10mo": -14734.0,
+          "science-density-8no": -17136.0,
+          "science-force-acceleration-9no": -24406.0,
+          "science-immune-9no": -12685.0
+        }
+      },
+      "skeleton_wall_ms": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -3705.5,
+        "ci95_low": -7744.0,
+        "ci95_high": -2463.5,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -4380.0,
+          "math-inequalities-q-9no": -2583.0,
+          "math-linear-equations-q-9no": -8439.0,
+          "math-linear-equations-z-8no": -2998.0,
+          "math-systems-algebraic-10mo": -1697.0,
+          "math-systems-modeling-10mo": -5404.0,
+          "science-carbon-cycle-10mo": -7049.0,
+          "science-cells-8no": -3031.0,
+          "science-climate-10mo": -9556.0,
+          "science-density-8no": -381.0,
+          "science-force-acceleration-9no": -9022.0,
+          "science-immune-9no": -2344.0
+        }
+      },
+      "slowest_node_ms": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -33958.5,
+        "ci95_low": -39359.5,
+        "ci95_high": -27769.0,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -38505.0,
+          "math-inequalities-q-9no": -35735.0,
+          "math-linear-equations-q-9no": -27239.0,
+          "math-linear-equations-z-8no": -26522.0,
+          "math-systems-algebraic-10mo": -40214.0,
+          "math-systems-modeling-10mo": -19555.0,
+          "science-carbon-cycle-10mo": -28299.0,
+          "science-cells-8no": -38226.0,
+          "science-climate-10mo": -47241.0,
+          "science-density-8no": -32182.0,
+          "science-force-acceleration-9no": -46289.0,
+          "science-immune-9no": -28482.0
+        }
+      },
+      "words": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -1385.5,
+        "ci95_low": -1628.0,
+        "ci95_high": -1012.0,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -1483.0,
+          "math-inequalities-q-9no": -1439.0,
+          "math-linear-equations-q-9no": -1750.0,
+          "math-linear-equations-z-8no": -838.0,
+          "math-systems-algebraic-10mo": -2467.0,
+          "math-systems-modeling-10mo": -877.0,
+          "science-carbon-cycle-10mo": -911.0,
+          "science-cells-8no": -1208.0,
+          "science-climate-10mo": -1690.0,
+          "science-density-8no": -1113.0,
+          "science-force-acceleration-9no": -1566.0,
+          "science-immune-9no": -1332.0
+        }
+      },
+      "artifact_count": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -3.0,
+        "ci95_low": -4.5,
+        "ci95_high": -1.0,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -5.0,
+          "math-inequalities-q-9no": -3.0,
+          "math-linear-equations-q-9no": -4.0,
+          "math-linear-equations-z-8no": -1.0,
+          "math-systems-algebraic-10mo": -5.0,
+          "math-systems-modeling-10mo": -1.0,
+          "science-carbon-cycle-10mo": 0.0,
+          "science-cells-8no": 0.0,
+          "science-climate-10mo": -4.0,
+          "science-density-8no": -3.0,
+          "science-force-acceleration-9no": -8.0,
+          "science-immune-9no": -1.0
+        }
+      },
+      "cost_per_1k_words": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -0.008026,
+        "ci95_low": -0.009666,
+        "ci95_high": -0.003432,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -0.002446,
+          "math-inequalities-q-9no": -0.003122,
+          "math-linear-equations-q-9no": -0.008209,
+          "math-linear-equations-z-8no": -0.011187,
+          "math-systems-algebraic-10mo": -0.008585,
+          "math-systems-modeling-10mo": -0.003691,
+          "science-carbon-cycle-10mo": -0.008572,
+          "science-cells-8no": -0.003173,
+          "science-climate-10mo": -0.003932,
+          "science-density-8no": -0.007844,
+          "science-force-acceleration-9no": -0.019173,
+          "science-immune-9no": -0.010746
+        }
+      },
+      "cost_per_artifact": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -0.002219,
+        "ci95_low": -0.002879,
+        "ci95_high": -0.001339,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -0.001164,
+          "math-inequalities-q-9no": -0.00169,
+          "math-linear-equations-q-9no": -0.002583,
+          "math-linear-equations-z-8no": -0.003024,
+          "math-systems-algebraic-10mo": -0.002947,
+          "math-systems-modeling-10mo": -0.001178,
+          "science-carbon-cycle-10mo": -0.002281,
+          "science-cells-8no": -0.001304,
+          "science-climate-10mo": -0.002157,
+          "science-density-8no": -0.001374,
+          "science-force-acceleration-9no": -0.003513,
+          "science-immune-9no": -0.002811
+        }
+      },
+      "cache_hit_rate": {
+        "available": true,
+        "statistic": "median",
+        "objective_count": 12,
+        "estimate": -0.375288,
+        "ci95_low": -0.410398,
+        "ci95_high": -0.357121,
+        "ci_excludes_zero": true,
+        "deltas_by_objective": {
+          "math-algebraic-language-8no": -0.405492,
+          "math-inequalities-q-9no": -0.410973,
+          "math-linear-equations-q-9no": -0.446896,
+          "math-linear-equations-z-8no": -0.409823,
+          "math-systems-algebraic-10mo": -0.357061,
+          "math-systems-modeling-10mo": -0.431215,
+          "science-carbon-cycle-10mo": -0.37757,
+          "science-cells-8no": -0.28501,
+          "science-climate-10mo": -0.373006,
+          "science-density-8no": -0.36676,
+          "science-force-acceleration-9no": -0.351396,
+          "science-immune-9no": -0.35718
+        }
+      }
+    }
+  },
+  "friedman": {
+    "cost_usd": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 24.0,
+      "df": 2,
+      "p_value": 6e-06,
+      "rank_sums": [
+        24.0,
+        36.0,
+        12.0
+      ]
+    },
+    "wall_ms": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 18.166667,
+      "df": 2,
+      "p_value": 0.000114,
+      "rank_sums": [
+        31.0,
+        29.0,
+        12.0
+      ]
+    },
+    "tokens": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 24.0,
+      "df": 2,
+      "p_value": 6e-06,
+      "rank_sums": [
+        36.0,
+        24.0,
+        12.0
+      ]
+    },
+    "reasoning_tokens": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 24.0,
+      "df": 2,
+      "p_value": 6e-06,
+      "rank_sums": [
+        36.0,
+        24.0,
+        12.0
+      ]
+    },
+    "skeleton_wall_ms": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 20.666667,
+      "df": 2,
+      "p_value": 3.3e-05,
+      "rank_sums": [
+        26.0,
+        34.0,
+        12.0
+      ]
+    },
+    "slowest_node_ms": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 18.666667,
+      "df": 2,
+      "p_value": 8.8e-05,
+      "rank_sums": [
+        32.0,
+        28.0,
+        12.0
+      ]
+    },
+    "words": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 24.0,
+      "df": 2,
+      "p_value": 6e-06,
+      "rank_sums": [
+        36.0,
+        24.0,
+        12.0
+      ]
+    },
+    "artifact_count": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 17.190476,
+      "df": 2,
+      "p_value": 0.000185,
+      "rank_sums": [
+        34.5,
+        16.0,
+        21.5
+      ]
+    },
+    "cost_per_1k_words": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 24.0,
+      "df": 2,
+      "p_value": 6e-06,
+      "rank_sums": [
+        24.0,
+        36.0,
+        12.0
+      ]
+    },
+    "cost_per_artifact": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 24.0,
+      "df": 2,
+      "p_value": 6e-06,
+      "rank_sums": [
+        24.0,
+        36.0,
+        12.0
+      ]
+    },
+    "cache_hit_rate": {
+      "n_blocks": 12,
+      "k": 3,
+      "statistic": 22.166667,
+      "df": 2,
+      "p_value": 1.5e-05,
+      "rank_sums": [
+        36.0,
+        23.0,
+        13.0
+      ]
+    }
+  },
+  "pending": "SM-P5, SM-P6, SM-G2 y SM-G3 dependen del juez calibrado (R3, R4)."
+}

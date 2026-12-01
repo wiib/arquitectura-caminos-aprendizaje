@@ -1,0 +1,834 @@
+{
+  "run_id": "openai__gpt-6-luna",
+  "started_at": "2026-11-04T05:56:03.405543+00:00",
+  "config": {
+    "objective_id": "science-density-8no",
+    "objective": "Explicar la densidad como propiedad intensiva a partir de mediciones de masa y volumen en sólidos, líquidos y gases.",
+    "subject": "NATURAL_SCIENCES",
+    "grade_level": "EGB_SUPERIOR_8VO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 2,
+    "cache_state": "warm_expected",
+    "arm_order": "skeleton_first",
+    "arms": "skeleton_first",
+    "code": {
+      "commit": "cba0de4a39d1e9db0bf40ca207aa9daedebd8633",
+      "dirty": true
+    },
+    "python": "3.14.8",
+    "platform": "Linux-7.2.11-1-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": null,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v3",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v3",
+        "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v2",
+        "prompt_sha256": "98d80eea92712bf51f087085c9dbe9e8dbfce49dc4edcb8491182ecf87660a1e"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 1,
+    "fragments": [
+      {
+        "curriculum_standard_code": "CN.4.3.9",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 207. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.6154,
+        "documented_misconceptions": [
+          {
+            "type": "DENSITY_EXTENSIVE",
+            "description": "Creer que la densidad depende del tamaño o de la cantidad de material, en lugar de ser una propiedad intensiva característica de la sustancia.",
+            "source": "Panagou et al. (2024), pp. 2-3 and 9 (density misunderstood as an extensive property). https://doi.org/10.33902/JPR.202426211"
+          },
+          {
+            "type": "MASS_VOLUME_CONFUSION",
+            "description": "Confundir masa con volumen y concluir que un objeto de mayor volumen siempre tiene mayor masa.",
+            "source": "Panagou et al. (2024), p. 2 ('tendency to conflate mass with volume'). https://doi.org/10.33902/JPR.202426211"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.3.9: Experimentar con la densidad de objetos sólidos, líquidos y gaseosos, al pesar, medir y registrar los datos de masa y volumen, y comunicar los resultados."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 9591,
+    "prompt": {
+      "message_count": 4,
+      "characters": 7325,
+      "sha256": "b5005454fdb29dff6733350dabc392a638f180d7f4fa249405eb3126a07eeaab"
+    },
+    "metrics": {
+      "total_tokens_consumed": 2942,
+      "prompt_tokens": 1920,
+      "completion_tokens": 1022,
+      "reasoning_tokens": 311,
+      "text_completion_tokens": 711,
+      "estimated_cost_usd": 0.000703,
+      "total_generation_time_ms": 9567,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 1920,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1022,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 9569
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "09d60e4a-39a1-45c8-b403-12f495dc197f",
+      "title": "Densidad: medición y propiedad intensiva",
+      "node_count": 3,
+      "edge_count": 2,
+      "artifact_count": 7,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Medir masa y volumen",
+          "node_type": "STANDARD",
+          "bloom_level": "REMEMBER",
+          "concept_key": "medicion_masa_volumen",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar qué se mide como masa y qué se mide como volumen en una investigación."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Relacionar la medición de masa y volumen con objetos y materiales cotidianos."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Relacionar masa, volumen y densidad",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "relacion_masa_volumen_densidad",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar cómo se relacionan masa y volumen al describir la densidad de una sustancia."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la comprensión de la relación entre masa, volumen y propiedad intensiva."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Aplicar mediciones a sólidos, líquidos y gases",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "densidad_en_estados_de_la_materia",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar el uso de mediciones registradas para determinar y comparar densidades."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la aplicación de mediciones de masa y volumen en distintos estados de la materia."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Valorar la aplicación de mediciones y la interpretación de resultados sobre densidad."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "CN.4.3.9"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 9591,
+      "prompt": {
+        "message_count": 4,
+        "characters": 7325,
+        "sha256": "b5005454fdb29dff6733350dabc392a638f180d7f4fa249405eb3126a07eeaab"
+      },
+      "metrics": {
+        "total_tokens_consumed": 2942,
+        "prompt_tokens": 1920,
+        "completion_tokens": 1022,
+        "reasoning_tokens": 311,
+        "text_completion_tokens": 711,
+        "estimated_cost_usd": 0.000703,
+        "total_generation_time_ms": 9567,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 1920,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1022,
+        "validation_warnings": [],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 9569
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "09d60e4a-39a1-45c8-b403-12f495dc197f",
+        "title": "Densidad: medición y propiedad intensiva",
+        "node_count": 3,
+        "edge_count": 2,
+        "artifact_count": 7,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Medir masa y volumen",
+            "node_type": "STANDARD",
+            "bloom_level": "REMEMBER",
+            "concept_key": "medicion_masa_volumen",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar qué se mide como masa y qué se mide como volumen en una investigación."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Relacionar la medición de masa y volumen con objetos y materiales cotidianos."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Relacionar masa, volumen y densidad",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "relacion_masa_volumen_densidad",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar cómo se relacionan masa y volumen al describir la densidad de una sustancia."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la comprensión de la relación entre masa, volumen y propiedad intensiva."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Aplicar mediciones a sólidos, líquidos y gases",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "densidad_en_estados_de_la_materia",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar el uso de mediciones registradas para determinar y comparar densidades."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la aplicación de mediciones de masa y volumen en distintos estados de la materia."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Valorar la aplicación de mediciones y la interpretación de resultados sobre densidad."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "CN.4.3.9"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 47129,
+      "job_id": "c4422682-5271-4e3f-b531-8359ff254ba9",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 3,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 3,
+        "prompt_tokens": 16675,
+        "completion_tokens": 5029,
+        "reasoning_tokens": 2123,
+        "text_completion_tokens": 2906,
+        "total_tokens": 21704,
+        "total_generation_time_ms": 47109,
+        "estimated_cost_usd": 0.003454,
+        "cache_hit_tokens": 8088,
+        "cache_miss_tokens": 8587
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 14391,
+          "prompt": {
+            "message_count": 4,
+            "characters": 19697,
+            "sha256": "adcdac1480c6a7483d012987c40b6f4621c1d9eda1671264a0188de670e55b0c"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6712,
+            "prompt_tokens": 5376,
+            "completion_tokens": 1336,
+            "reasoning_tokens": 729,
+            "text_completion_tokens": 607,
+            "estimated_cost_usd": 0.000963,
+            "total_generation_time_ms": 14390,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 2680,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1336,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 14390
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 12082,
+          "prompt": {
+            "message_count": 4,
+            "characters": 20727,
+            "sha256": "10a369a09c3c665e83bf3b9320b2360d181c6b6d4d9d6da8ab675bb723997532"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6954,
+            "prompt_tokens": 5636,
+            "completion_tokens": 1318,
+            "reasoning_tokens": 481,
+            "text_completion_tokens": 837,
+            "estimated_cost_usd": 0.00098,
+            "total_generation_time_ms": 12081,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 2940,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1318,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 12081
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "medicion_masa_volumen"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 20639,
+          "prompt": {
+            "message_count": 4,
+            "characters": 20817,
+            "sha256": "d3cdb72ae370beff3344bf11d30d7bf44a01b213d254c3ddb3da7adc2e3b024e"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8038,
+            "prompt_tokens": 5663,
+            "completion_tokens": 2375,
+            "reasoning_tokens": 913,
+            "text_completion_tokens": 1462,
+            "estimated_cost_usd": 0.001511,
+            "total_generation_time_ms": 20638,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 2967,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 2375,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 20639
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "medicion_masa_volumen",
+              "relacion_masa_volumen_densidad"
+            ],
+            "misconceptions": [
+              "DENSITY_EXTENSIVE",
+              "MASS_VOLUME_RELATION_ERROR"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "28c46b30-75ab-4399-b46a-c7cb99632a6e",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "09d60e4a-39a1-45c8-b403-12f495dc197f",
+        "bundle": {
+          "bundle_id": "545d1f05-fae5-482d-b890-ea1a9e431b8e",
+          "version": 1,
+          "node_count": 3,
+          "edge_count": 2,
+          "artifact_count": 7,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 696,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Medir masa y volumen",
+              "bloom_level": "REMEMBER",
+              "concept_key": "medicion_masa_volumen",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 837
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 467
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Relacionar masa, volumen y densidad",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "relacion_masa_volumen_densidad",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 830
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 192
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Aplicar mediciones a sólidos, líquidos y gases",
+              "bloom_level": "APPLY",
+              "concept_key": "densidad_en_estados_de_la_materia",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 1217
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 199
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 218
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 21,
+          "mean_jaccard": 0.1903,
+          "max_jaccard": 0.3265,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Para investigar materiales, primero se registran dos mediciones: masa y volumen. Son magnitudes distintas y cada una responde una pregunta diferente.\n\nLa masa indica cuánta materia tiene un objeto o una muestra. Se mide con una balanza y se registra, por ejemplo, en gramos (g) o kilogramos (kg).\n\nEl volumen indica cuánto espacio ocupa un objeto o una muestra. En los líquidos puede medirse con un recipiente graduado y registrarse, por ejemplo, en mililitros (mL) o litros (L).\n\nAl medir, anota el valor y su unidad: la masa se obtiene pesando la muestra y el volumen se mide por separado. Mantener estos registros claros permite comparar los datos de una investigación.\n\nMasa y volumen no son lo m"
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Al preparar una bebida para una excursión, puedes usar una balanza para medir la masa de una fruta y un recipiente graduado para medir el volumen de agua. Son dos mediciones diferentes de los materiales.\n\nEs como hacer dos preguntas sobre una muestra: «¿cuánta materia tiene?» corresponde a la masa, que se mide con una balanza; «¿cuánto espacio ocupa?» corresponde al volumen. Medir y registrar ambos datos por separado ayuda a describir los materiales con claridad."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Las mediciones de masa y volumen se pueden relacionar para describir una característica de los materiales: la densidad.\n\nLa densidad expresa cuánta masa hay en un determinado volumen. Se calcula dividiendo la masa para el volumen: densidad = masa / volumen, o ρ = m / V. Por ejemplo, puede expresarse en gramos por centímetro cúbico (g/cm³) o gramos por mililitro (g/mL).\n\nLa densidad es una propiedad intensiva: para una misma sustancia, no depende de cuánta cantidad se mida. Si se toma una porción mayor de esa sustancia, aumentan tanto su masa como su volumen, pero la relación entre ambos se mantiene. Por eso, la densidad no es lo mismo que la masa ni que el volumen.\n\nLa densidad relaciona la "
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 16,
+        "status": "APPROVED",
+        "published_sha256": "1c53e44710b4e56c088b7335148c385f55a0aa06a1a9b63778ce96e6bc5b1cc0"
+      }
+    }
+  },
+  "baseline": {
+    "ok": null,
+    "skipped": true
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 24646,
+      "prompt_tokens": 18595,
+      "completion_tokens": 6051,
+      "reasoning_tokens": 2434,
+      "cost_usd": 0.004157,
+      "cost_breakdown": {
+        "prompt_usd": 0.001132,
+        "completion_usd": 0.003025,
+        "total_usd": 0.004157,
+        "output_share": 0.7278
+      },
+      "generation_ms": 56676,
+      "wall_ms": 56720,
+      "attempts": 4,
+      "path_first_pass": true,
+      "cache_hit_tokens": 8088,
+      "cache_miss_tokens": 10507,
+      "node_count": 3,
+      "artifact_count": 7,
+      "words": 696,
+      "words_per_artifact": 99.4,
+      "cost_per_artifact": 0.000594,
+      "cost_per_1k_words": 0.005973,
+      "avg_node_ms": 15703.0,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 9591,
+      "slowest_node_ms": 20639
+    },
+    "one_shot": null,
+    "ratios": null
+  },
+  "finished_at": "2026-11-04T05:57:00.169446+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "2d6f6db7d9c1d5b22c18138b4dd48583ba2e357080563511c154b30f546e5ec1"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "7a590a8f15b44ebfad3113d5071e38d6e173b03f9a451bcd7aaacb724739618b"
+    }
+  }
+}

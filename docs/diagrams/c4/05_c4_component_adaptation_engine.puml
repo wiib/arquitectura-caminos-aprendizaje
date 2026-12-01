@@ -1,0 +1,28 @@
+@startuml 05_c4_component_adaptation_engine
+!include <C4/C4_Component>
+
+LAYOUT_WITH_LEGEND()
+skinparam linetype polyline
+skinparam ranksep 50
+skinparam nodesep 35
+
+title Componentes Internos del Motor de Adaptación (C4 - Nivel 3)
+
+Container_Boundary(adaptation_engine, "Motor de Adaptación Local (Mobile Edge)") {
+    Component(coord, "AdaptationCoordinator", "Kotlin", "Orquesta la evaluación de tareas, actualización de estado y retroalimentación formativa.")
+    Component(evaluator, "IAssessmentEvaluator", "Interface / Kotlin", "Evalúa respuestas contra la rúbrica y extrae errores conceptuales.")
+    Component(kt_service, "IKnowledgeTracingService", "Interface / Kotlin", "Calcula la nueva maestría conceptual mediante suavizado adaptativo.")
+    Component(traversal, "IGraphTraversalService", "Interface / Kotlin", "Determina el siguiente nodo del DAG pedagógico (avance, remediación o salto).")
+    Component(remediation_mgr, "IRemediationManager", "Interface / Kotlin", "Gestiona la pila de nodos de remediación (profundidad máxima <= 2).")
+    Component(state_repo, "IAdaptationStateRepository", "Interface / SQLite", "Custodia transaccionalmente intentos, estados y recurrencia de errores.")
+    Component(arbiter, "IDegradationArbiter", "Interface / Kotlin", "Aplica máquina de estados para resolver la variante de retroalimentación.")
+}
+
+Rel(coord, evaluator, "Delega calificación", "Kotlin Call")
+Rel(coord, kt_service, "Calcula nuevo dominio", "Kotlin Call")
+Rel(coord, traversal, "Determina ruta pedagógica", "Kotlin Call")
+Rel(coord, remediation_mgr, "Administra pila remedial", "Kotlin Call")
+Rel(coord, state_repo, "Persiste transaccionalmente", "Kotlin Call")
+Rel(coord, arbiter, "Solicita texto de feedback", "Kotlin Call")
+
+@enduml

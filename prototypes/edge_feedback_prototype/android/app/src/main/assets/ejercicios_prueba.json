@@ -1,0 +1,586 @@
+{
+  "descripcion": "Ejercicios de prueba resolubles por el estudiante. Cada uno deriva del ítem homónimo de banco_prompts_retroalimentacion.json (Banco_Prompts_Retroalimentacion_v5.xlsx): el procedimiento erróneo del Excel aparece como distractor con su concepción errónea. Contenido redactado para el prototipo (origin PROTOTYPE_AUTHORED): debe validarlo un docente antes de usarlo con estudiantes.",
+  "plantillas_comunes": [
+    {
+      "template_id": "tpl_ok",
+      "feedback_category": "CORRECT_REINFORCEMENT",
+      "raw_template_text": "¡Muy bien! Aplicaste correctamente que {rule}. Dominar {concept} te abre la puerta a problemas más interesantes.",
+      "variables": ["rule", "concept"]
+    },
+    {
+      "template_id": "tpl_mis",
+      "feedback_category": "MISCONCEPTION_REMEDIATION",
+      "raw_template_text": "Revisemos algo: {student_error}. Recuerda que {rule}. ¿Qué obtienes si intentas {guiding_question}?",
+      "variables": ["student_error", "rule", "guiding_question"]
+    },
+    {
+      "template_id": "tpl_hint",
+      "feedback_category": "SOCRATIC_HINT",
+      "raw_template_text": "Vamos paso a paso. Recuerda que {rule}. ¿Qué pasaría si intentas {guiding_question}?",
+      "variables": ["rule", "guiding_question"]
+    },
+    {
+      "template_id": "tpl_enc",
+      "feedback_category": "GENERAL_ENCOURAGEMENT",
+      "raw_template_text": "Vas avanzando en {concept}. Recuerda que {rule}. Cada intento te acerca a la respuesta, inténtalo de nuevo con calma.",
+      "variables": ["concept", "rule"]
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "corta_racionales_decimal",
+      "titulo": "Fracción a decimal",
+      "concept_key": "C005",
+      "artifact": {
+        "artifact_id": "ej_corta_racionales_decimal",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Convierte la fracción a número decimal.",
+          "hints": [
+            "Una fracción es una división: numerador ÷ denominador.",
+            "Como 7 es menor que 8, el resultado es menor que 1."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuál es la expresión decimal de 7/8?",
+            "options": [
+              {"option_id": "opt_correct", "text": "0.875", "is_correct": true,
+               "pedagogical_explanation": "Correcto: 7 ÷ 8 = 0.875."},
+              {"option_id": "opt_digits", "text": "0.78", "is_correct": false,
+               "pedagogical_explanation": "Juntaste las cifras 7 y 8 después del punto; una fracción se convierte dividiendo 7 ÷ 8.",
+               "misconception_type": "FRACTION_AS_DIGITS",
+               "error_summary": "escribiste juntas las cifras del numerador y del denominador en lugar de dividir"},
+              {"option_id": "opt_inverted", "text": "1.14", "is_correct": false,
+               "pedagogical_explanation": "Dividiste 8 ÷ 7; el numerador va primero: 7 ÷ 8.",
+               "misconception_type": "INVERTED_DIVISION",
+               "error_summary": "dividiste el denominador para el numerador"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "una fracción a/b equivale a la división de a entre b",
+            "guiding_question": "dividir 7 entre 8 paso a paso",
+            "concept": "la conversión de fracciones a decimales"
+          }
+        }
+      }
+    },
+    {
+      "id": "corta_propiedad_distributiva",
+      "titulo": "Propiedad distributiva en Q",
+      "concept_key": "C022",
+      "artifact": {
+        "artifact_id": "ej_corta_propiedad_distributiva",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Aplica la propiedad distributiva.",
+          "hints": [
+            "La propiedad distributiva dice que a × (b + c) = a×b + a×c.",
+            "Multiplica 3 por 2/5 y también 3 por 1/4."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿A qué es igual 3 × (2/5 + 1/4) al aplicar la propiedad distributiva?",
+            "options": [
+              {"option_id": "opt_correct", "text": "6/5 + 3/4", "is_correct": true,
+               "pedagogical_explanation": "Correcto: 3 × 2/5 = 6/5 y 3 × 1/4 = 3/4."},
+              {"option_id": "opt_partial", "text": "6/5 + 1/4", "is_correct": false,
+               "pedagogical_explanation": "Multiplicaste por 3 solo el primer término; también debes multiplicar 3 × 1/4 = 3/4.",
+               "misconception_type": "PARTIAL_DISTRIBUTION",
+               "error_summary": "multiplicaste por 3 solo el primer término del paréntesis"},
+              {"option_id": "opt_both", "text": "6/15 + 3/12", "is_correct": false,
+               "pedagogical_explanation": "Multiplicaste numerador y denominador por 3, así cada fracción conserva su valor; al multiplicar un entero por una fracción solo se multiplica el numerador.",
+               "misconception_type": "NUMERATOR_AND_DENOMINATOR_SCALED",
+               "error_summary": "multiplicaste por 3 tanto el numerador como el denominador de cada fracción"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "en a × (b + c) el factor multiplica a cada término del paréntesis",
+            "guiding_question": "multiplicar 3 por cada término del paréntesis",
+            "concept": "la propiedad distributiva"
+          }
+        }
+      }
+    },
+    {
+      "id": "corta_notacion_cientifica",
+      "titulo": "Notación científica",
+      "concept_key": "C015",
+      "artifact": {
+        "artifact_id": "ej_corta_notacion_cientifica",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Escribe el número en notación científica.",
+          "hints": [
+            "Mueve la coma hasta dejar una sola cifra distinta de cero a su izquierda: 4.52.",
+            "Cuenta cuántos lugares moviste la coma hacia la derecha."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cómo se escribe 0.000452 en notación científica?",
+            "options": [
+              {"option_id": "opt_correct", "text": "4.52 × 10⁻⁴", "is_correct": true,
+               "pedagogical_explanation": "Correcto: la coma se mueve 4 lugares a la derecha, por eso el exponente es −4."},
+              {"option_id": "opt_count", "text": "4.52 × 10⁻³", "is_correct": false,
+               "pedagogical_explanation": "La coma se mueve 4 lugares, no 3; 4.52 × 10⁻³ equivale a 0.00452.",
+               "misconception_type": "EXPONENT_COUNT_ERROR",
+               "error_summary": "contaste mal los lugares que se movió la coma"},
+              {"option_id": "opt_sign", "text": "4.52 × 10⁴", "is_correct": false,
+               "pedagogical_explanation": "Un número menor que 1 lleva exponente negativo; 4.52 × 10⁴ es 45 200.",
+               "misconception_type": "EXPONENT_SIGN_ERROR",
+               "error_summary": "usaste un exponente positivo para un número menor que 1"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "en un número menor que 1 el exponente es negativo e igual a los lugares que se mueve la coma",
+            "guiding_question": "contar los lugares desde la coma hasta la primera cifra distinta de cero",
+            "concept": "la notación científica"
+          }
+        }
+      }
+    },
+    {
+      "id": "media_funcion_lineal",
+      "titulo": "Recta por dos puntos",
+      "concept_key": "C002",
+      "artifact": {
+        "artifact_id": "ej_media_funcion_lineal",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Encuentra la ecuación de la recta.",
+          "hints": [
+            "La pendiente es m = (y₂ − y₁) / (x₂ − x₁).",
+            "Usa y − y₁ = m(x − x₁) con el punto (1, 3) y despeja y."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuál es la ecuación de la recta que pasa por (1, 3) y (3, 7)?",
+            "options": [
+              {"option_id": "opt_correct", "text": "y = 2x + 1", "is_correct": true,
+               "pedagogical_explanation": "Correcto: m = (7 − 3)/(3 − 1) = 2 y y − 3 = 2(x − 1), así y = 2x + 1. Con x = 3 se obtiene 7."},
+              {"option_id": "opt_intercept", "text": "y = 2x + 3", "is_correct": false,
+               "pedagogical_explanation": "La pendiente es correcta, pero 3 no es el corte con el eje y: con x = 1 la recta daría 5, no 3.",
+               "misconception_type": "INTERCEPT_FROM_POINT",
+               "error_summary": "usaste la coordenada y del punto (1, 3) como si fuera el corte con el eje y"},
+              {"option_id": "opt_slope", "text": "y = x/2 + 5/2", "is_correct": false,
+               "pedagogical_explanation": "Calculaste la pendiente al revés (cambio en x sobre cambio en y); la pendiente es cambio en y sobre cambio en x.",
+               "misconception_type": "SLOPE_INVERTED",
+               "error_summary": "calculaste la pendiente como cambio en x sobre cambio en y"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "la pendiente es m = (y₂ − y₁)/(x₂ − x₁) y la recta cumple y − y₁ = m(x − x₁)",
+            "guiding_question": "verificar que ambos puntos cumplan tu ecuación",
+            "concept": "la función lineal"
+          }
+        }
+      }
+    },
+    {
+      "id": "media_semejanza_thales",
+      "titulo": "Triángulos semejantes",
+      "concept_key": "C007",
+      "artifact": {
+        "artifact_id": "ej_media_semejanza_thales",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Dos triángulos son semejantes. El primero tiene lados de 5, 7 y 9 cm; en el segundo, el lado correspondiente al de 5 cm mide 8 cm.",
+          "hints": [
+            "La razón de semejanza es 8/5 = 1.6.",
+            "Multiplica cada lado del primer triángulo por 1.6."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuánto miden los otros dos lados del segundo triángulo?",
+            "options": [
+              {"option_id": "opt_correct", "text": "11.2 cm y 14.4 cm", "is_correct": true,
+               "pedagogical_explanation": "Correcto: 7 × 1.6 = 11.2 cm y 9 × 1.6 = 14.4 cm."},
+              {"option_id": "opt_arith", "text": "10.2 cm y 14.4 cm", "is_correct": false,
+               "pedagogical_explanation": "La razón y el lado de 14.4 cm están bien, pero 7 × 1.6 = 11.2, no 10.2.",
+               "misconception_type": "MULTIPLICATION_ERROR",
+               "error_summary": "multiplicaste mal 7 por la razón 1.6"},
+              {"option_id": "opt_additive", "text": "10 cm y 12 cm", "is_correct": false,
+               "pedagogical_explanation": "Sumaste 3 cm a cada lado; en figuras semejantes los lados se multiplican por la razón, no se les suma una cantidad.",
+               "misconception_type": "ADDITIVE_REASONING",
+               "error_summary": "sumaste la misma cantidad a cada lado en lugar de multiplicar por la razón"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "en triángulos semejantes los lados correspondientes son proporcionales y se multiplican por la misma razón",
+            "guiding_question": "multiplicar 7 y 9 por la razón 8/5",
+            "concept": "la semejanza de triángulos"
+          }
+        }
+      }
+    },
+    {
+      "id": "media_inecuaciones",
+      "titulo": "Inecuación de primer grado",
+      "concept_key": "C019",
+      "artifact": {
+        "artifact_id": "ej_media_inecuaciones",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Resuelve la inecuación.",
+          "hints": [
+            "Primero resta 5 a ambos lados: −2x > 6.",
+            "Al dividir para un número negativo, ¿qué le pasa al signo de la desigualdad?"
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuál es la solución de −2x + 5 > 11?",
+            "options": [
+              {"option_id": "opt_correct", "text": "x < −3", "is_correct": true,
+               "pedagogical_explanation": "Correcto: −2x > 6 y, al dividir para −2, el signo se invierte: x < −3."},
+              {"option_id": "opt_sign", "text": "x > −3", "is_correct": false,
+               "pedagogical_explanation": "Dividiste para −2 sin invertir el signo de la desigualdad.",
+               "misconception_type": "INEQUALITY_NOT_REVERSED",
+               "error_summary": "dividiste para un número negativo sin invertir el signo de la desigualdad"},
+              {"option_id": "opt_transpose", "text": "x < −8", "is_correct": false,
+               "pedagogical_explanation": "Sumaste 5 en lugar de restarlo: el paso correcto es −2x > 11 − 5 = 6.",
+               "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR",
+               "error_summary": "al pasar el 5 al otro lado lo sumaste en lugar de restarlo"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "al multiplicar o dividir una inecuación por un número negativo el signo de la desigualdad se invierte",
+            "guiding_question": "restar 5 a ambos lados y luego dividir para −2 invirtiendo el signo",
+            "concept": "las inecuaciones de primer grado"
+          }
+        }
+      }
+    },
+    {
+      "id": "extensa_medidas_tendencia_central",
+      "titulo": "Medidas de tendencia central",
+      "concept_key": "C004",
+      "artifact": {
+        "artifact_id": "ej_extensa_medidas_tendencia_central",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Notas de 10 estudiantes: 7, 8, 6, 9, 7, 5, 8, 7, 10, 6.",
+          "hints": [
+            "Ordena los datos: 5, 6, 6, 7, 7, 7, 8, 8, 9, 10.",
+            "Con 10 datos, la mediana es el promedio de los datos 5.º y 6.º ya ordenados."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuáles son la media, la mediana y la moda?",
+            "options": [
+              {"option_id": "opt_correct", "text": "Media 7.3, mediana 7, moda 7", "is_correct": true,
+               "pedagogical_explanation": "Correcto: la suma es 73 y 73 ÷ 10 = 7.3; ordenados, los datos 5.º y 6.º son 7 y 7; el 7 se repite 3 veces."},
+              {"option_id": "opt_unsorted", "text": "Media 7.3, mediana 6, moda 7", "is_correct": false,
+               "pedagogical_explanation": "Tomaste los datos 5.º y 6.º sin ordenar (7 y 5); la mediana se busca con los datos ordenados.",
+               "misconception_type": "MEDIAN_UNSORTED",
+               "error_summary": "buscaste los valores centrales sin ordenar los datos"},
+              {"option_id": "opt_divisor", "text": "Media 8.1, mediana 7, moda 7", "is_correct": false,
+               "pedagogical_explanation": "Dividiste la suma para 9; hay 10 datos, así que la media es 73 ÷ 10 = 7.3.",
+               "misconception_type": "MEAN_WRONG_COUNT",
+               "error_summary": "dividiste la suma para una cantidad de datos equivocada"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "la mediana se calcula con los datos ordenados y la media divide la suma para la cantidad de datos",
+            "guiding_question": "ordenar los datos y contar cuántos son",
+            "concept": "las medidas de tendencia central"
+          }
+        }
+      }
+    },
+    {
+      "id": "extensa_volumen_solidos",
+      "titulo": "Volumen de un sólido compuesto",
+      "concept_key": "C012",
+      "artifact": {
+        "artifact_id": "ej_extensa_volumen_solidos",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Una figura está formada por un prisma de 10 × 6 × 4 cm y un cilindro de radio 3 cm y altura 5 cm.",
+          "hints": [
+            "Volumen del prisma = largo × ancho × alto.",
+            "Volumen del cilindro = π × r² × h. Luego suma ambos volúmenes."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuál es el volumen total de la figura?",
+            "options": [
+              {"option_id": "opt_correct", "text": "≈ 381.37 cm³", "is_correct": true,
+               "pedagogical_explanation": "Correcto: prisma 240 cm³ y cilindro π × 3² × 5 ≈ 141.37 cm³; total ≈ 381.37 cm³."},
+              {"option_id": "opt_square", "text": "≈ 287.12 cm³", "is_correct": false,
+               "pedagogical_explanation": "Calculaste el cilindro como π × 3 × 5; el radio debe elevarse al cuadrado: π × 3² × 5.",
+               "misconception_type": "RADIUS_NOT_SQUARED",
+               "error_summary": "no elevaste el radio al cuadrado en el volumen del cilindro"},
+              {"option_id": "opt_diameter", "text": "≈ 805.49 cm³", "is_correct": false,
+               "pedagogical_explanation": "Usaste 6 cm (el diámetro) como radio; el radio es 3 cm.",
+               "misconception_type": "DIAMETER_AS_RADIUS",
+               "error_summary": "usaste el diámetro en lugar del radio"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "el volumen de un prisma es largo × ancho × alto y el de un cilindro es π × r² × h",
+            "guiding_question": "calcular cada volumen por separado y luego sumarlos",
+            "concept": "el volumen de prismas y cilindros"
+          }
+        }
+      }
+    },
+    {
+      "id": "extensa_probabilidad_combinatoria",
+      "titulo": "Probabilidad con combinaciones",
+      "concept_key": "C008",
+      "artifact": {
+        "artifact_id": "ej_extensa_probabilidad_combinatoria",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Una caja tiene 5 bolas rojas y 3 azules. Se extraen 3 bolas sin reemplazo.",
+          "hints": [
+            "¿Importa el orden en que salen las bolas?",
+            "Casos favorables: C(5,3). Casos posibles: C(8,3)."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuál es la probabilidad de que las 3 bolas sean rojas?",
+            "options": [
+              {"option_id": "opt_correct", "text": "10/56 ≈ 17.86 %", "is_correct": true,
+               "pedagogical_explanation": "Correcto: el orden no importa, así que P = C(5,3)/C(8,3) = 10/56 ≈ 17.86 %."},
+              {"option_id": "opt_perm", "text": "10/336 ≈ 2.98 %", "is_correct": false,
+               "pedagogical_explanation": "Usaste permutaciones P(8,3) en el denominador y combinaciones en el numerador; como el orden no importa, ambos deben ser combinaciones.",
+               "misconception_type": "ORDER_CONFUSION",
+               "error_summary": "usaste permutaciones para los casos posibles aunque el orden no importa"},
+              {"option_id": "opt_replacement", "text": "(5/8)³ ≈ 24.41 %", "is_correct": false,
+               "pedagogical_explanation": "Calculaste como si cada bola se devolviera a la caja; sin reemplazo, quedan menos bolas en cada extracción.",
+               "misconception_type": "WITH_REPLACEMENT_ASSUMED",
+               "error_summary": "calculaste como si hubiera reemplazo"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "cuando el orden no importa se cuentan combinaciones tanto en los casos favorables como en los posibles",
+            "guiding_question": "contar con combinaciones los casos favorables y los casos posibles",
+            "concept": "la probabilidad con combinaciones"
+          }
+        }
+      }
+    },
+    {
+      "id": "razonamiento_pitagoras",
+      "titulo": "Teorema de Pitágoras",
+      "concept_key": "C003",
+      "artifact": {
+        "artifact_id": "ej_razonamiento_pitagoras",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Una escalera de 13 m está apoyada en una pared y su base está a 5 m de la pared.",
+          "hints": [
+            "La escalera es la hipotenusa del triángulo rectángulo.",
+            "altura² = 13² − 5²."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿A qué altura de la pared llega la escalera?",
+            "options": [
+              {"option_id": "opt_correct", "text": "12 m", "is_correct": true,
+               "pedagogical_explanation": "Correcto: altura² = 169 − 25 = 144, así que la altura es 12 m."},
+              {"option_id": "opt_hyp", "text": "≈ 13.93 m", "is_correct": false,
+               "pedagogical_explanation": "Sumaste los cuadrados como si la altura fuera la hipotenusa; la hipotenusa es la escalera.",
+               "misconception_type": "HYPOTENUSE_MISIDENTIFIED",
+               "error_summary": "sumaste los cuadrados como si la altura fuera la hipotenusa"},
+              {"option_id": "opt_subtract", "text": "8 m", "is_correct": false,
+               "pedagogical_explanation": "Restaste las longitudes sin elevarlas al cuadrado; el teorema relaciona los cuadrados de los lados.",
+               "misconception_type": "SIDES_NOT_SQUARED",
+               "error_summary": "restaste las longitudes sin elevarlas al cuadrado"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "en un triángulo rectángulo el cuadrado de la hipotenusa es la suma de los cuadrados de los catetos",
+            "guiding_question": "identificar qué lado es la hipotenusa antes de calcular",
+            "concept": "el teorema de Pitágoras"
+          }
+        }
+      }
+    },
+    {
+      "id": "razonamiento_sistema_ecuaciones",
+      "titulo": "Sistema de dos ecuaciones",
+      "concept_key": "C016",
+      "artifact": {
+        "artifact_id": "ej_razonamiento_sistema_ecuaciones",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "En un parqueadero hay 25 vehículos entre carros y motos, y 80 llantas en total (cada carro tiene 4 y cada moto 2).",
+          "hints": [
+            "Plantea x + y = 25 y 4x + 2y = 80, con x = carros e y = motos.",
+            "Sustituye y = 25 − x y reduce los términos semejantes con cuidado."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuántos carros y cuántas motos hay?",
+            "options": [
+              {"option_id": "opt_correct", "text": "15 carros y 10 motos", "is_correct": true,
+               "pedagogical_explanation": "Correcto: 4x + 50 − 2x = 80, así 2x = 30 y x = 15; y = 10. Comprobación: 15×4 + 10×2 = 80."},
+              {"option_id": "opt_terms", "text": "5 carros y 20 motos", "is_correct": false,
+               "pedagogical_explanation": "Al reducir 4x − 2x obtuviste 6x; lo correcto es 2x.",
+               "misconception_type": "LIKE_TERMS_ERROR",
+               "error_summary": "al reducir 4x − 2x sumaste los coeficientes en lugar de restarlos"},
+              {"option_id": "opt_swap", "text": "10 carros y 15 motos", "is_correct": false,
+               "pedagogical_explanation": "Intercambiaste las incógnitas: con 10 carros y 15 motos habría 70 llantas, no 80.",
+               "misconception_type": "VARIABLE_SWAP",
+               "error_summary": "intercambiaste qué incógnita representa a los carros y cuál a las motos"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "al reducir términos semejantes solo se operan los coeficientes con su signo",
+            "guiding_question": "sustituir y = 25 − x y comprobar el resultado contando las llantas",
+            "concept": "los sistemas de ecuaciones lineales"
+          }
+        }
+      }
+    },
+    {
+      "id": "razonamiento_presupuesto",
+      "titulo": "Reparto proporcional del presupuesto",
+      "concept_key": "C027",
+      "artifact": {
+        "artifact_id": "ej_razonamiento_presupuesto",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Un presupuesto mensual de $120 se reparte entre transporte, comida y ahorro en proporción 2:5:3.",
+          "hints": [
+            "Suma las partes de la proporción: 2 + 5 + 3.",
+            "Cada parte vale 120 ÷ 10; multiplícala por 2, 5 y 3."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuánto dinero corresponde a transporte, comida y ahorro?",
+            "options": [
+              {"option_id": "opt_correct", "text": "$24, $60 y $36", "is_correct": true,
+               "pedagogical_explanation": "Correcto: hay 10 partes de $12 cada una: 2×12 = 24, 5×12 = 60 y 3×12 = 36; la suma es $120."},
+              {"option_id": "opt_equal", "text": "$40, $40 y $40", "is_correct": false,
+               "pedagogical_explanation": "Repartiste en partes iguales; la proporción 2:5:3 indica partes distintas.",
+               "misconception_type": "EQUAL_SPLIT",
+               "error_summary": "repartiste el total en partes iguales sin usar la proporción"},
+              {"option_id": "opt_parts", "text": "$12, $30 y $18", "is_correct": false,
+               "pedagogical_explanation": "Dividiste para 20 partes; la suma de las partes es 2 + 5 + 3 = 10. Por eso tu reparto suma $60 y no $120.",
+               "misconception_type": "WRONG_TOTAL_PARTS",
+               "error_summary": "dividiste el total para una cantidad de partes que no es la suma de la proporción"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "en un reparto proporcional se divide el total para la suma de las partes y se multiplica por cada parte",
+            "guiding_question": "calcular cuánto vale una parte y verificar que la suma dé el total",
+            "concept": "la elaboración de presupuestos"
+          }
+        }
+      }
+    },
+    {
+      "id": "multiturno_funcion_cuadratica",
+      "titulo": "Recorrido de una función cuadrática",
+      "concept_key": "C009",
+      "artifact": {
+        "artifact_id": "ej_multiturno_funcion_cuadratica",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Analiza la función f(x) = x² − 4.",
+          "hints": [
+            "El vértice de f(x) = x² − 4 está en (0, −4).",
+            "Como el coeficiente de x² es positivo, la parábola abre hacia arriba."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuál es el recorrido de f(x) = x² − 4?",
+            "options": [
+              {"option_id": "opt_correct", "text": "[−4, +∞)", "is_correct": true,
+               "pedagogical_explanation": "Correcto: el vértice es (0, −4) y la parábola abre hacia arriba, así que toma valores desde −4 en adelante."},
+              {"option_id": "opt_domain", "text": "Todos los números reales", "is_correct": false,
+               "pedagogical_explanation": "Ese es el dominio; el recorrido son los valores que toma f(x), que nunca bajan de −4.",
+               "misconception_type": "RANGE_DOMAIN_CONFUSION",
+               "error_summary": "confundiste el recorrido con el dominio"},
+              {"option_id": "opt_direction", "text": "(−∞, −4]", "is_correct": false,
+               "pedagogical_explanation": "Supusiste que la parábola abre hacia abajo; como el coeficiente de x² es positivo, abre hacia arriba.",
+               "misconception_type": "PARABOLA_DIRECTION",
+               "error_summary": "tomaste la parábola como si abriera hacia abajo"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "si la parábola abre hacia arriba el recorrido va desde la coordenada y del vértice hacia arriba",
+            "guiding_question": "ubicar el vértice y ver hacia dónde abre la parábola",
+            "concept": "el recorrido de la función cuadrática"
+          }
+        }
+      }
+    },
+    {
+      "id": "multiturno_razones_trigonometricas",
+      "titulo": "Coseno en un triángulo rectángulo",
+      "concept_key": "C013",
+      "artifact": {
+        "artifact_id": "ej_multiturno_razones_trigonometricas",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "En un triángulo rectángulo, el cateto opuesto al ángulo θ mide 9 y la hipotenusa mide 15.",
+          "hints": [
+            "Primero halla el cateto adyacente: √(15² − 9²).",
+            "cos θ = cateto adyacente ÷ hipotenusa."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿Cuánto vale cos θ?",
+            "options": [
+              {"option_id": "opt_correct", "text": "0.8", "is_correct": true,
+               "pedagogical_explanation": "Correcto: el adyacente mide √(225 − 81) = 12 y cos θ = 12/15 = 0.8."},
+              {"option_id": "opt_inverted", "text": "1.25", "is_correct": false,
+               "pedagogical_explanation": "Dividiste hipotenusa ÷ adyacente (15/12); el coseno es adyacente ÷ hipotenusa y nunca supera 1.",
+               "misconception_type": "RATIO_INVERTED",
+               "error_summary": "dividiste la hipotenusa para el cateto adyacente"},
+              {"option_id": "opt_sine", "text": "0.6", "is_correct": false,
+               "pedagogical_explanation": "Calculaste el seno (opuesto ÷ hipotenusa = 9/15); el coseno usa el cateto adyacente.",
+               "misconception_type": "SINE_COSINE_CONFUSION",
+               "error_summary": "calculaste el seno en lugar del coseno"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "el coseno es el cateto adyacente dividido para la hipotenusa y por eso nunca supera 1",
+            "guiding_question": "hallar el cateto adyacente y dividirlo para la hipotenusa",
+            "concept": "las razones trigonométricas"
+          }
+        }
+      }
+    },
+    {
+      "id": "multiturno_racionalizacion",
+      "titulo": "Racionalización con conjugado",
+      "concept_key": "C020",
+      "artifact": {
+        "artifact_id": "ej_multiturno_racionalizacion",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "origin": "PROTOTYPE_AUTHORED",
+        "content_payload": {
+          "text_content": "Racionaliza el denominador.",
+          "hints": [
+            "Multiplica numerador y denominador por el conjugado de 2 + √5, que es 2 − √5.",
+            "Recuerda que (a + b)(a − b) = a² − b²."
+          ],
+          "assessment_rubric": {
+            "question_prompt": "¿A qué es igual 4/(2 + √5) con el denominador racionalizado?",
+            "options": [
+              {"option_id": "opt_correct", "text": "4√5 − 8", "is_correct": true,
+               "pedagogical_explanation": "Correcto: [4(2 − √5)] / [(2 + √5)(2 − √5)] = (8 − 4√5)/(4 − 5) = 4√5 − 8."},
+              {"option_id": "opt_same", "text": "(8 + 4√5)/(9 + 4√5)", "is_correct": false,
+               "pedagogical_explanation": "Multiplicaste por el mismo binomio (2 + √5); el denominador sigue teniendo √5. Debes usar el conjugado (2 − √5).",
+               "misconception_type": "CONJUGATE_NOT_USED",
+               "error_summary": "multiplicaste por el mismo binomio en lugar de su conjugado"},
+              {"option_id": "opt_diff", "text": "(8 − 4√5)/9", "is_correct": false,
+               "pedagogical_explanation": "Usaste el conjugado, pero (2 + √5)(2 − √5) = 4 − 5 = −1, no 4 + 5.",
+               "misconception_type": "DIFFERENCE_OF_SQUARES_ERROR",
+               "error_summary": "al multiplicar por el conjugado sumaste los cuadrados en lugar de restarlos"}
+            ]
+          },
+          "feedback_variables": {
+            "rule": "para racionalizar un denominador a + √b se multiplica por su conjugado a − √b, porque su producto es a² − b",
+            "guiding_question": "multiplicar por el conjugado y simplificar el denominador",
+            "concept": "la racionalización"
+          }
+        }
+      }
+    }
+  ]
+}

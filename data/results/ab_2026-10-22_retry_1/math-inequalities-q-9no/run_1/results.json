@@ -1,0 +1,1280 @@
+{
+  "run_id": "run_1",
+  "started_at": "2026-10-22T14:31:15.493859+00:00",
+  "config": {
+    "objective_id": "math-inequalities-q-9no",
+    "objective": "Resolver inecuaciones de primer grado con una incógnita en el conjunto de los números racionales y representar su conjunto solución en la recta numérica.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_9NO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 1,
+    "cache_state": "cold_expected",
+    "arm_order": "skeleton_first",
+    "code": {
+      "commit": "cec8273196db980116d6bb3c6fc28b83358de027",
+      "dirty": true
+    },
+    "python": "3.14.8",
+    "platform": "Linux-7.2.11-1-cachyos-x86_64-with-glibc2.44",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 0.2,
+    "max_regeneration_retries": 3,
+    "llm_max_tokens": null,
+    "back_tier_configured": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v1 (prompt_templates)"
+    },
+    "pricing_note": "Costo orientativo del cliente: $0,14/M tokens de entrada y $0,28/M de salida."
+  },
+  "rag": {
+    "fragment_count": 3,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.1.21",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.535,
+        "documented_misconceptions": [
+          {
+            "type": "INEQUALITY_SIGN_NOT_REVERSED",
+            "description": "No invertir el sentido de la desigualdad al multiplicar o dividir ambos lados por un número negativo (por ejemplo, resolver -2y > 0 como y > 0 en lugar de y < 0).",
+            "source": "Bicer, Capraro & Capraro (2014), Pre-service Teachers' Linear and Quadratic Inequalities Understandings, pp. 2-8. https://www.cimt.org.uk/journal/bicer.pdf"
+          },
+          {
+            "type": "INEQUALITY_AS_EQUATION",
+            "description": "Resolver la inecuación con el mismo procedimiento de una ecuación y devolver un único valor, sin interpretar el conjunto solución.",
+            "source": "Bicer, Capraro & Capraro (2014), pp. 1-2. https://www.cimt.org.uk/journal/bicer.pdf"
+          },
+          {
+            "type": "SINGLE_VALUE_SOLUTION",
+            "description": "Creer que solo un valor hace verdadera la inecuación, en lugar de un intervalo o un conjunto infinito de valores.",
+            "source": "Bicer, Capraro & Capraro (2014), pp. 2-3. https://www.cimt.org.uk/journal/bicer.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.21: Resolver inecuaciones de primer grado con una incógnita en Q de manera algebraica. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apropiad"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.20",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.4081,
+        "documented_misconceptions": [
+          {
+            "type": "FRACTION_OPERATION_ERROR",
+            "description": "Combinar numerador y denominador o eliminar un denominador sumando en lugar de multiplicar toda la ecuación.",
+            "source": "Booth et al. (2014), Table 3 (fraction errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "NEGATIVE_SIGN_ERROR",
+            "description": "Perder o añadir un signo negativo al operar con términos negativos o al distribuir un signo menos.",
+            "source": "Booth et al. (2014), Table 3 (negative sign errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "DISTRIBUTIVE_OMISSION_ERROR",
+            "description": "Aplicar la propiedad distributiva solo al primer término: 2(x + 3) se convierte en 2x + 3.",
+            "source": "Booth et al. (2014), Table 4 ('Does not distribute entire binomial'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.20: Resolver ecuaciones de primer grado con una incógnita en Q en la solución de problemas sencillos. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de c"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.10",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 388. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.438,
+        "documented_misconceptions": [
+          {
+            "type": "SIGN_CHANGE_TRANSPOSITION_ERROR",
+            "description": "Mover un término al otro lado de la igualdad sin cambiar su signo (por ejemplo, 9z = -18 se convierte en 9z = 18).",
+            "source": "Booth et al. (2014), Tables 3-4 ('9z is moved without changing the sign'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "INVERSE_OPERATION_ERROR",
+            "description": "Aplicar la operación equivocada al despejar: por ejemplo, en 3x = 12 restar 3 en lugar de dividir para 3.",
+            "source": "Booth et al. (2014), Table 3 (operation errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.10: Resolver ecuaciones de primer grado con una incógnita en Z en la solución de problemas. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apr"
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 14576,
+    "prompt": {
+      "message_count": 4,
+      "characters": 11369,
+      "sha256": "89a2af48eeeb0be1add66f74e53a27494c1e0be2dc19858c0cfb46320829ea8d"
+    },
+    "metrics": {
+      "total_tokens_consumed": 6570,
+      "prompt_tokens": 3284,
+      "completion_tokens": 3286,
+      "reasoning_tokens": 2212,
+      "text_completion_tokens": 1074,
+      "estimated_cost_usd": 0.00138,
+      "total_generation_time_ms": 14512,
+      "cache_hit_tokens": 3072,
+      "cache_miss_tokens": 212,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "deepseek-flash",
+      "validation_warnings": [
+        "No existe un camino de prerrequisitos desde el primer nodo hasta el último."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 14523
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "4972e583-f5c0-4f35-9f8e-d2a2ef282561",
+      "title": "Inecuaciones de primer grado en Q: resolución y representación en la recta numérica",
+      "node_count": 5,
+      "edge_count": 5,
+      "artifact_count": 13,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Relaciones de orden y propiedades de las desigualdades en Q",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "order_properties_inequalities",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar las propiedades de las desigualdades y su validez en los números racionales."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Vincular el orden y los límites con situaciones cotidianas de comparación."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Resolución algebraica de inecuaciones lineales en Q",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "solve_linear_inequalities",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la resolución paso a paso, incluido el cambio de sentido al multiplicar o dividir por un negativo."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Aplicar el procedimiento a inecuaciones con coeficientes racionales y signos negativos."
+            },
+            {
+              "artifact_id": "art_02_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Detectar errores frecuentes como no invertir la desigualdad o tratar la inecuación como ecuación."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Representación del conjunto solución en la recta numérica",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "solution_set_number_line",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar la correspondencia entre desigualdades, intervalos y representación gráfica."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Ubicar conjuntos solución en la recta numérica y seleccionar la notación adecuada."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar la interpretación del conjunto solución como intervalo y no como valor único."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Aplicación de inecuaciones a problemas sencillos",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "model_inequalities_context",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la traducción de un enunciado a una inecuación y su validación en contexto."
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Resolver problemas contextualizados y representar la solución en la recta numérica."
+            },
+            {
+              "artifact_id": "art_04_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la modelación, resolución e interpretación del resultado dentro del contexto."
+            }
+          ]
+        },
+        {
+          "node_id": "node_05",
+          "title": "Refuerzo: resolución de inecuaciones y regla del signo negativo",
+          "node_type": "REMEDIATION",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "solve_linear_inequalities",
+          "mastery_threshold": 0.5,
+          "artifacts": [
+            {
+              "artifact_id": "art_05_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Reexplicar la propiedad de multiplicación por negativos con ejemplos numéricos."
+            },
+            {
+              "artifact_id": "art_05_02",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Mostrar paso a paso por qué cambia el sentido de la desigualdad."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_05",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_05",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.1.21",
+        "M.4.1.20",
+        "M.4.1.10"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 14576,
+      "prompt": {
+        "message_count": 4,
+        "characters": 11369,
+        "sha256": "89a2af48eeeb0be1add66f74e53a27494c1e0be2dc19858c0cfb46320829ea8d"
+      },
+      "metrics": {
+        "total_tokens_consumed": 6570,
+        "prompt_tokens": 3284,
+        "completion_tokens": 3286,
+        "reasoning_tokens": 2212,
+        "text_completion_tokens": 1074,
+        "estimated_cost_usd": 0.00138,
+        "total_generation_time_ms": 14512,
+        "cache_hit_tokens": 3072,
+        "cache_miss_tokens": 212,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "deepseek-flash",
+        "validation_warnings": [
+          "No existe un camino de prerrequisitos desde el primer nodo hasta el último."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 14523
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "4972e583-f5c0-4f35-9f8e-d2a2ef282561",
+        "title": "Inecuaciones de primer grado en Q: resolución y representación en la recta numérica",
+        "node_count": 5,
+        "edge_count": 5,
+        "artifact_count": 13,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Relaciones de orden y propiedades de las desigualdades en Q",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "order_properties_inequalities",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar las propiedades de las desigualdades y su validez en los números racionales."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Vincular el orden y los límites con situaciones cotidianas de comparación."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Resolución algebraica de inecuaciones lineales en Q",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "solve_linear_inequalities",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la resolución paso a paso, incluido el cambio de sentido al multiplicar o dividir por un negativo."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Aplicar el procedimiento a inecuaciones con coeficientes racionales y signos negativos."
+              },
+              {
+                "artifact_id": "art_02_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Detectar errores frecuentes como no invertir la desigualdad o tratar la inecuación como ecuación."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Representación del conjunto solución en la recta numérica",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "solution_set_number_line",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar la correspondencia entre desigualdades, intervalos y representación gráfica."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Ubicar conjuntos solución en la recta numérica y seleccionar la notación adecuada."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar la interpretación del conjunto solución como intervalo y no como valor único."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Aplicación de inecuaciones a problemas sencillos",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "model_inequalities_context",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la traducción de un enunciado a una inecuación y su validación en contexto."
+              },
+              {
+                "artifact_id": "art_04_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Resolver problemas contextualizados y representar la solución en la recta numérica."
+              },
+              {
+                "artifact_id": "art_04_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la modelación, resolución e interpretación del resultado dentro del contexto."
+              }
+            ]
+          },
+          {
+            "node_id": "node_05",
+            "title": "Refuerzo: resolución de inecuaciones y regla del signo negativo",
+            "node_type": "REMEDIATION",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "solve_linear_inequalities",
+            "mastery_threshold": 0.5,
+            "artifacts": [
+              {
+                "artifact_id": "art_05_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Reexplicar la propiedad de multiplicación por negativos con ejemplos numéricos."
+              },
+              {
+                "artifact_id": "art_05_02",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Mostrar paso a paso por qué cambia el sentido de la desigualdad."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_05",
+            "type": "REMEDIATION_BRANCH"
+          },
+          {
+            "source": "node_05",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.1.21",
+          "M.4.1.20",
+          "M.4.1.10"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 116986,
+      "job_id": "5a24cc49-3c4a-43dc-9876-bd39fb80dedd",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 5,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 5,
+        "prompt_tokens": 21577,
+        "completion_tokens": 26602,
+        "reasoning_tokens": 15892,
+        "text_completion_tokens": 10710,
+        "total_tokens": 48179,
+        "total_generation_time_ms": 116927,
+        "estimated_cost_usd": 0.01047,
+        "cache_hit_tokens": 15104,
+        "cache_miss_tokens": 6473
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 41747,
+          "prompt": {
+            "message_count": 4,
+            "characters": 14127,
+            "sha256": "28c088e62e70601fd6b5deb6034c654d8624a3b9cf992dc8ac8e394b2a32f6b1"
+          },
+          "metrics": {
+            "total_tokens_consumed": 14744,
+            "prompt_tokens": 3991,
+            "completion_tokens": 10753,
+            "reasoning_tokens": 9376,
+            "text_completion_tokens": 1377,
+            "estimated_cost_usd": 0.00357,
+            "total_generation_time_ms": 41743,
+            "cache_hit_tokens": 1664,
+            "cache_miss_tokens": 2327,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 41744
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02",
+            "art_02_03"
+          ],
+          "wall_ms": 19389,
+          "prompt": {
+            "message_count": 4,
+            "characters": 15289,
+            "sha256": "c09e7535f2b139141f3537cfc39c62c7c99bcc86d6d53dabce6e47b73d98123d"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8938,
+            "prompt_tokens": 4327,
+            "completion_tokens": 4611,
+            "reasoning_tokens": 1942,
+            "text_completion_tokens": 2669,
+            "estimated_cost_usd": 0.001897,
+            "total_generation_time_ms": 19385,
+            "cache_hit_tokens": 3328,
+            "cache_miss_tokens": 999,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 19386
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "order_properties_inequalities"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_05",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_05_01",
+            "art_05_02"
+          ],
+          "wall_ms": 12558,
+          "prompt": {
+            "message_count": 4,
+            "characters": 15233,
+            "sha256": "a22ad106f13a6391607f6888bea6148afbce6fa19f5abfe9b0fef29f06611439"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6933,
+            "prompt_tokens": 4393,
+            "completion_tokens": 2540,
+            "reasoning_tokens": 882,
+            "text_completion_tokens": 1658,
+            "estimated_cost_usd": 0.001326,
+            "total_generation_time_ms": 12554,
+            "cache_hit_tokens": 3328,
+            "cache_miss_tokens": 1065,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 12555
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "order_properties_inequalities",
+              "solve_linear_inequalities"
+            ],
+            "misconceptions": [
+              "INEQUALITY_SIGN_NOT_REVERSED",
+              "INEQUALITY_AS_EQUATION",
+              "NEGATIVE_SIGN_ERROR",
+              "SINGLE_VALUE_SOLUTION"
+            ],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 24469,
+          "prompt": {
+            "message_count": 4,
+            "characters": 15562,
+            "sha256": "ebee2f0b7529475d15fba651909bfe583dee7202c6fe80f1ea1b7ee8ff4470ab"
+          },
+          "metrics": {
+            "total_tokens_consumed": 9155,
+            "prompt_tokens": 4475,
+            "completion_tokens": 4680,
+            "reasoning_tokens": 2025,
+            "text_completion_tokens": 2655,
+            "estimated_cost_usd": 0.001937,
+            "total_generation_time_ms": 24466,
+            "cache_hit_tokens": 3456,
+            "cache_miss_tokens": 1019,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 24467
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "order_properties_inequalities",
+              "solve_linear_inequalities"
+            ],
+            "misconceptions": [
+              "INEQUALITY_SIGN_NOT_REVERSED",
+              "INEQUALITY_AS_EQUATION",
+              "NEGATIVE_SIGN_ERROR",
+              "SINGLE_VALUE_SOLUTION"
+            ],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_05",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01",
+            "art_04_02",
+            "art_04_03"
+          ],
+          "wall_ms": 18783,
+          "prompt": {
+            "message_count": 4,
+            "characters": 15436,
+            "sha256": "aaa42d897c1f1e931b0ac2cdd667f9d8add1838b6f4c69151e4ec6ec3aafdc8a"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8409,
+            "prompt_tokens": 4391,
+            "completion_tokens": 4018,
+            "reasoning_tokens": 1667,
+            "text_completion_tokens": 2351,
+            "estimated_cost_usd": 0.00174,
+            "total_generation_time_ms": 18779,
+            "cache_hit_tokens": 3328,
+            "cache_miss_tokens": 1063,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 18780
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "order_properties_inequalities",
+              "solve_linear_inequalities",
+              "solution_set_number_line"
+            ],
+            "misconceptions": [
+              "INEQUALITY_SIGN_NOT_REVERSED",
+              "INEQUALITY_AS_EQUATION",
+              "NEGATIVE_SIGN_ERROR",
+              "SINGLE_VALUE_SOLUTION",
+              "ENDPOINT_INCLUSION_ERROR"
+            ],
+            "prerequisite_edge_count": 4,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "a199dfca-ee27-4955-a1fa-a2d5fe5116bf",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "4972e583-f5c0-4f35-9f8e-d2a2ef282561",
+        "bundle": {
+          "bundle_id": "9816258f-18fe-423b-b994-bf126d9c433b",
+          "version": 1,
+          "node_count": 5,
+          "edge_count": 5,
+          "artifact_count": 13,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 2815,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Relaciones de orden y propiedades de las desigualdades en Q",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "order_properties_inequalities",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 1264
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 1193
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Resolución algebraica de inecuaciones lineales en Q",
+              "bloom_level": "APPLY",
+              "concept_key": "solve_linear_inequalities",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 1965
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 424
+                },
+                {
+                  "artifact_id": "art_02_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 156
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Representación del conjunto solución en la recta numérica",
+              "bloom_level": "APPLY",
+              "concept_key": "solution_set_number_line",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 2439
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 1050
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 182
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Aplicación de inecuaciones a problemas sencillos",
+              "bloom_level": "APPLY",
+              "concept_key": "model_inequalities_context",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 2048
+                },
+                {
+                  "artifact_id": "art_04_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 949
+                },
+                {
+                  "artifact_id": "art_04_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 326
+                }
+              ]
+            },
+            {
+              "node_id": "node_05",
+              "title": "Refuerzo: resolución de inecuaciones y regla del signo negativo",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "solve_linear_inequalities",
+              "artifacts": [
+                {
+                  "artifact_id": "art_05_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 1337
+                },
+                {
+                  "artifact_id": "art_05_02",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 1478
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_05",
+              "type": "REMEDIATION_BRANCH"
+            },
+            {
+              "source": "node_05",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 78,
+          "mean_jaccard": 0.18,
+          "max_jaccard": 0.4459,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "En el conjunto de los números racionales (Q) podemos establecer relaciones de orden entre dos números usando los símbolos < (menor que), > (mayor que), ≤ (menor o igual que) y ≥ (mayor o igual que). Decir que a < b significa que a se encuentra a la izquierda de b en la recta numérica.\n\nPropiedades fundamentales de las desigualdades (válidas en Q):\n\n1) Propiedad de la adición: si a < b, entonces a + c < b + c para todo racional c. Sumar o restar la misma cantidad en ambos lados conserva el sentido de la desigualdad.\n\n2) Propiedad de la multiplicación por un número positivo: si a < b y c > 0, entonces a·c < b·c. Multiplicar por un positivo conserva el sentido.\n\n3) Propiedad de la multiplicació"
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina que organizas un paseo al parque de diversiones. En la entrada de la montaña rusa hay un letrero: «Debes medir al menos 1,40 m para subir». Si tu amiga mide 1,45 m, puede subir porque 1,45 ≥ 1,40. Si tu primo mide 1,32 m, no puede subir porque 1,32 < 1,40. Aquí usamos una desigualdad para comparar medidas reales.\n\nOtro ejemplo: el tanque de agua de tu casa tiene una capacidad máxima de 500 litros. Si hay 320 litros, sabemos que 320 < 500 porque aún queda espacio. Si una bomba añade 150 litros, el nuevo nivel es 320 + 150 = 470, y como 470 < 500, el tanque sigue sin rebosar. Eso es la propiedad de la adición: sumar la misma cantidad en ambos lados conserva la comparación.\n\nUn tercer c"
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Resolución algebraica de inecuaciones lineales en Q (paso a paso).\n\nIdea clave: una inecuación se resuelve despejando la incógnita con las mismas propiedades de las desigualdades que ya estudiaste (adición y multiplicación), pero el resultado NO es un número: es un conjunto de valores.\n\nEjemplo 1 (coeficiente positivo): 3x − 5 > 7\nPaso 1. Sumamos 5 en ambos lados (propiedad de la adición, el sentido no cambia): 3x − 5 + 5 > 7 + 5 → 3x > 12.\nPaso 2. Dividimos ambos lados para 3, que es positivo (el sentido no cambia): 3x ÷ 3 > 12 ÷ 3 → x > 4.\nConjunto solución: todos los racionales mayores que 4, es decir x ∈ (4, +∞).\nVerificación: x = 5 cumple (3·5 − 5 = 10 > 7); x = 0 no cumple (−5 > 7 es f"
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 9,
+        "status": "APPROVED",
+        "published_sha256": "655dd787d42a350684a413c6383127b979ac1e15b47aa1f1b8a9088d34696487"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 54344,
+    "prompt": {
+      "message_count": 4,
+      "characters": 11820,
+      "sha256": "a6beaa95a0a44467b5e79c4c56724cb31dbce394333215cd1b7b57efaf9c8de4"
+    },
+    "metrics": {
+      "total_tokens_consumed": 27968,
+      "prompt_tokens": 11192,
+      "completion_tokens": 16776,
+      "reasoning_tokens": 10036,
+      "text_completion_tokens": 6740,
+      "estimated_cost_usd": 0.006264,
+      "total_generation_time_ms": 54329,
+      "cache_hit_tokens": 6784,
+      "cache_miss_tokens": 4408,
+      "regeneration_attempts": 2,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "deepseek-flash",
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 54341
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'nodes.1.artifacts.0.content_payload.static_templates.0.feedback_category': 'CONCEPTUAL_UNDERSTANDING' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.1.artifacts.1.content_payload.static_templates.0.feedback_category': 'CONCEPTUAL_UNDERSTANDING' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.3.artifacts.1.content_payload.static_templates.0.feedback_category': 'CONCEPTUAL_UNDERSTANDING' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']"
+          ],
+          "total_tokens": 16439,
+          "generation_time_ms": 42080
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "b1e2d3c4-a5f6-4b7c-8d9e-0f1a2b3c4d5e",
+      "version": 1,
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 9,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 495,
+      "nodes": [
+        {
+          "node_id": "node_01_review_equations",
+          "title": "Repaso: Ecuaciones Lineales en Q",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "linear_equations_review",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_theory_eq",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 347
+            },
+            {
+              "artifact_id": "art_02_worked_eq",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 218
+            }
+          ]
+        },
+        {
+          "node_id": "node_02_inequality_intro",
+          "title": "Introducción a las Inecuaciones y su Conjunto Solución",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "inequality_concept_solution_set",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_analogy_ineq",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 552
+            },
+            {
+              "artifact_id": "art_04_theory_ineq",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 465
+            }
+          ]
+        },
+        {
+          "node_id": "node_03_properties",
+          "title": "Propiedades de las Desigualdades y el Cambio de Signo",
+          "bloom_level": "APPLY",
+          "concept_key": "inequality_properties_sign_change",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_worked_ineq",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 353
+            },
+            {
+              "artifact_id": "art_06_formative_ineq_prop",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 63
+            }
+          ]
+        },
+        {
+          "node_id": "node_04_solve_and_represent",
+          "title": "Resolución y Representación de Inecuaciones en la Recta Numérica",
+          "bloom_level": "APPLY",
+          "concept_key": "solve_inequality_number_line",
+          "artifacts": [
+            {
+              "artifact_id": "art_07_worked_ineq_complex",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 312
+            },
+            {
+              "artifact_id": "art_08_practice_ineq",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 96
+            },
+            {
+              "artifact_id": "art_09_formative_ineq",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 84
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01_review_equations",
+          "target": "node_02_inequality_intro",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02_inequality_intro",
+          "target": "node_03_properties",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03_properties",
+          "target": "node_04_solve_and_represent",
+          "type": "PREREQUISITE"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 36,
+      "mean_jaccard": 0.1875,
+      "max_jaccard": 0.6,
+      "pairs_over_0_5": 1,
+      "pairs_over_0_5_rate": 0.0278,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01_review_equations",
+        "artifact_id": "art_01_theory_eq",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Una ecuación de primer grado con una incógnita en Q es una igualdad que contiene una variable (como x) cuyo exponente es 1. Por ejemplo, 2x + 3 = 7. Para resolverla, aplicamos propiedades de la igualdad: sumar, restar, multiplicar o dividir ambos lados por el mismo número (excepto cero) mantiene la igualdad. El objetivo es despejar la incógnita."
+      },
+      {
+        "node_id": "node_01_review_equations",
+        "artifact_id": "art_02_worked_eq",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Ejemplo resuelto: Resuelve 3x - 5 = 16. \n Paso 1: Sumamos 5 a ambos lados: 3x - 5 + 5 = 16 + 5 → 3x = 21. \n Paso 2: Dividimos ambos lados para 3: (3x)/3 = 21/3 → x = 7. \n Verificación: 3(7) - 5 = 21 - 5 = 16. Correcto."
+      },
+      {
+        "node_id": "node_02_inequality_intro",
+        "artifact_id": "art_03_analogy_ineq",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina que tienes un presupuesto de $20 para comprar cuadernos que cuestan $3 cada uno. Si compras x cuadernos, el costo es 3x. Para no exceder el presupuesto, debes cumplir 3x ≤ 20. A diferencia de una ecuación que tiene una solución única (como x = 5), una inecuación tiene un conjunto de soluciones: todos los valores de x que hacen verdadera la desigualdad. En este caso, x puede ser 0, 1, 2, 3, 4, 5 o 6 (pues 3*6=18 ≤ 20), pero no 7 (3*7=21 > 20). El conjunto solución se puede representar en la recta numérica sombreando los valores permitidos."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 54749,
+      "prompt_tokens": 24861,
+      "completion_tokens": 29888,
+      "reasoning_tokens": 18104,
+      "cost_usd": 0.01185,
+      "cost_breakdown": {
+        "prompt_usd": 0.003481,
+        "completion_usd": 0.008369,
+        "total_usd": 0.011849,
+        "output_share": 0.7063
+      },
+      "generation_ms": 131439,
+      "wall_ms": 131562,
+      "attempts": 6,
+      "path_first_pass": true,
+      "cache_hit_tokens": 18176,
+      "cache_miss_tokens": 6685,
+      "node_count": 5,
+      "artifact_count": 13,
+      "words": 2815,
+      "words_per_artifact": 216.5,
+      "cost_per_artifact": 0.000912,
+      "cost_per_1k_words": 0.00421,
+      "avg_node_ms": 23385.4
+    },
+    "one_shot": {
+      "tokens": 27968,
+      "prompt_tokens": 11192,
+      "completion_tokens": 16776,
+      "reasoning_tokens": 10036,
+      "cost_usd": 0.006264,
+      "cost_breakdown": {
+        "prompt_usd": 0.001567,
+        "completion_usd": 0.004697,
+        "total_usd": 0.006264,
+        "output_share": 0.7499
+      },
+      "generation_ms": 54329,
+      "wall_ms": 54344,
+      "attempts": 2,
+      "path_first_pass": false,
+      "cache_hit_tokens": 6784,
+      "cache_miss_tokens": 4408,
+      "node_count": 4,
+      "artifact_count": 9,
+      "words": 495,
+      "words_per_artifact": 55.0,
+      "cost_per_artifact": 0.000696,
+      "cost_per_1k_words": 0.012655
+    },
+    "ratios": {
+      "tokens": 1.9576,
+      "cost_usd": 1.8918,
+      "generation_ms": 2.4193,
+      "wall_ms": 2.4209,
+      "cost_per_1k_words": 0.3327,
+      "cost_per_artifact": 1.3103
+    }
+  },
+  "finished_at": "2026-10-22T14:34:21.484256+00:00"
+}

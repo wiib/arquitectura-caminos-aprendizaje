@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "description": "Manifiesto de prompts: versión y huella SHA-256 vigentes de cada prompt, y versiones históricas usadas como evidencia. Ver 07_prompt_registry.md, PLAN-prompt-registry.md y ADR-012.",
+  "fingerprint": {
+    "definition": "SHA-256 del JSON canónico (UTF-8, claves ordenadas, sin espacios) de la lista de mensajes que produce el constructor con entradas canónicas fijas, en una variante completa y una mínima.",
+    "implementation": "prototypes/reference_implementation/src/cloud_generation_service/llm/prompt_registry.py",
+    "test": "prototypes/reference_implementation/tests/unit/test_prompt_registry.py"
+  },
+  "prompts": [
+    {
+      "prompt_id": "cloud.skeleton",
+      "version": "skeleton-v2",
+      "sha256": "de0371d51f9c9777d1d79d36aff8c0cfdcdd28fb1f9dae920fdd84853d40cf3d",
+      "source": "prototypes/reference_implementation/src/cloud_generation_service/llm/skeleton_prompt.py",
+      "consumers": ["POST /api/v1/plans", "scripts/run_ab_evaluation.py"],
+      "evidence": ["E-13"],
+      "changelog": [
+        {"version": "skeleton-v1", "date": "2026-10-20", "commit": "ab0f49c", "note": "Diseño del esqueleto (ADR-009)."},
+        {"version": "skeleton-v2", "date": "2026-11-18", "commit": null, "note": "Regla 9 de nodos de apoyo (un refuerzo por cada nodo APPLY o superior y por cada concepto con errores documentados; aceleración opcional), ejemplo con dos refuerzos y recordatorio final (FINDINGS-nodos-de-apoyo.md, RF-16)."}
+      ]
+    },
+    {
+      "prompt_id": "cloud.node",
+      "version": "node-v5",
+      "sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+      "source": "prototypes/reference_implementation/src/cloud_generation_service/llm/node_prompt.py",
+      "consumers": ["POST /api/v1/plans/{plan_id}/generate-artifacts", "POST /api/v1/plans/{plan_id}/materialization/retry", "scripts/run_ab_evaluation.py"],
+      "evidence": [],
+      "changelog": [
+        {"version": "node-v1", "date": "2026-10-20", "commit": "0f291fc", "note": "Materialización por nodo (ADR-009)."},
+        {"version": "node-v2", "date": "2026-10-22", "commit": "129d903", "note": "Contrato rich_content (CARTESIAN_PLOT, ADR-011)."},
+        {"version": "node-v3", "date": "2026-10-29", "commit": null, "note": "Cuerpo por bloques (ADR-014): secuencia por tipo de artefacto, el modelo no escribe text_content, assessment_rubric, block_id ni asset; few-shot con analogía, ejemplo resuelto y evaluación. node-v2 se conserva seleccionable con NODE_PROMPT_VERSION. Fase 5 (2026-10-31): ofrece también NUMBER_LINE, SIMULATION y BLOCK_DIAGRAM en VISUAL; sin evidencia que use node-v3 todavía, se edita en su lugar."},
+        {"version": "node-v4", "date": "2026-11-07", "commit": null, "note": "Intervalos sin cota en NUMBER_LINE (B-D16): la regla de la clase y el catálogo describen unbounded_start y unbounded_end. Mismo few-shot y mismas reglas que node-v3 en todo lo demás. node-v3, la versión del banco de la selección de modelos, se conserva seleccionable con NODE_PROMPT_VERSION=node-v3."},
+        {"version": "node-v5", "date": "2026-11-07", "commit": null, "note": "Valores de los marcadores de las plantillas (ADR-018): la regla de las preguntas pide error_summary en cada distractor y la de las plantillas pide content_payload.feedback_variables con el valor de cada {rule}, {guiding_question} y {concept} usado; el contrato de salida, el catálogo y el few-shot los muestran. El validador los exige solo con esta versión. node-v4 se conserva seleccionable con NODE_PROMPT_VERSION=node-v4."}
+      ]
+    },
+    {
+      "prompt_id": "cloud.generation",
+      "version": "bundle-v1",
+      "sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc",
+      "source": "prototypes/reference_implementation/src/cloud_generation_service/llm/prompt_templates.py",
+      "consumers": ["POST /api/v1/curriculum/generate-learning-path", "scripts/run_ab_evaluation.py"],
+      "evidence": ["E-13"],
+      "changelog": [
+        {"version": "bundle-v1", "date": "2026-10-25", "commit": null, "note": "Primera versión registrada en código; rotula el texto vigente sin cambiarlo. Mismo nombre que el A/B registró como \"bundle-v1 (prompt_templates)\" y mismo texto que el commit cec8273."}
+      ]
+    },
+    {
+      "prompt_id": "cloud.regeneration",
+      "version": "regeneration-v3",
+      "sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830",
+      "source": "prototypes/reference_implementation/src/cloud_generation_service/llm/prompt_templates.py",
+      "consumers": ["POST /api/v1/drafts/{draft_id}/regenerate"],
+      "evidence": [],
+      "changelog": [
+        {"version": "regeneration-v1", "date": "2026-10-25", "commit": "d6ee87a", "note": "Primera versión registrada; rotula el texto vigente sin cambiarlo."},
+        {"version": "regeneration-v2", "date": "2026-10-30", "commit": null, "note": "Cuerpo por bloques (ADR-014, fase 3b): mismas clases de bloque y secuencias por tipo que node-v3, block_id conservados y bloques nuevos sin identificador, preguntas con 2 a 5 opciones como exige el validador, few-shot con bloques. <bundle_actual> va en JSON compacto y sin text_content, assessment_rubric, speech_text ni asset en los artefactos con bloques. Fase 5 (2026-10-31): comparte el catálogo de VISUAL con node-v3 (NUMBER_LINE, SIMULATION, BLOCK_DIAGRAM); sin evidencia previa, se edita en su lugar."},
+        {"version": "regeneration-v3", "date": "2026-11-07", "commit": null, "note": "Comparte las reglas de clase y el catálogo de node-v4 (intervalos sin cota, B-D16). Reemplaza a regeneration-v2 en su lugar, como v1 → v2 en la fase 3b."}
+      ]
+    },
+    {
+      "prompt_id": "cloud.video_brief",
+      "version": "video-brief-v1",
+      "sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4",
+      "source": "prototypes/reference_implementation/src/cloud_generation_service/llm/video_brief_prompt.py",
+      "consumers": ["POST /api/v1/drafts/{draft_id}/nodes/{node_id}/video-lessons"],
+      "evidence": [],
+      "changelog": [
+        {"version": "video-brief-v1", "date": "2026-10-25", "commit": null, "note": "Primera versión registrada; rotula el texto vigente sin cambiarlo."}
+      ]
+    },
+    {
+      "prompt_id": "cloud.image",
+      "version": "image-v1",
+      "sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff",
+      "source": "prototypes/reference_implementation/src/cloud_generation_service/llm/image_prompt.py",
+      "consumers": ["POST /api/v1/drafts/{draft_id}/blocks/{block_id}/image/generate", "scripts/build_expert_review_images.py"],
+      "evidence": [],
+      "changelog": [
+        {"version": "image-v1", "date": "2026-11-08", "commit": null, "note": "Primera versión registrada junto con el adaptador (fase M2); rotula el texto de ADR-015 §3 sin cambiarlo."}
+      ]
+    },
+    {
+      "prompt_id": "cloud.feedback_correction",
+      "version": "feedback-correction-v3",
+      "sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df",
+      "source": "prototypes/reference_implementation/src/cloud_generation_service/feedback/correction_prompt.py",
+      "consumers": ["POST /api/v1/feedback/correction"],
+      "evidence": [],
+      "changelog": [
+        {"version": "feedback-correction-v1", "date": "2026-11-20", "commit": null, "note": "Primera versión (ADR-020), aprobada por el autor: corrección de la resolución a pedido del estudiante, 20 a 50 palabras, respuesta correcta solo desde el tercer intento, salida JSON {\"mensaje\"}."},
+        {"version": "feedback-correction-v2", "date": "2026-11-20", "commit": "f3bb817", "note": "Aprobada por el autor tras la prueba en un Realme 7 con gpt-6-luna, en la que la v1 reformulaba el mensaje del docente e ignoraba el desarrollo: no repetir el mensaje del docente, revisar primero el desarrollo y citar el primer paso con error, señalar si el desarrollo no lleva a la respuesta elegida; en el turno, «Error probable (según el docente)» y «Mensaje del docente (ya lo leyó)». R-GD05 ya no rechaza la respuesta si el desarrollo del estudiante la contiene. Sin comparación sistemática con la v1."},
+        {"version": "feedback-correction-v3", "date": "2026-11-20", "commit": null, "note": "Aprobada por el autor: además de señalar el primer error, la regla en forma general con letras (o el procedimiento correcto) y un ejemplo corto con otros números que no resuelve el ejercicio; si acertó, refuerza la regla; operaciones con ×, ÷, + y − sin LaTeX ni asteriscos; 25 a 60 palabras (R-GD01 pasa a 15–75)."}
+      ]
+    },
+    {
+      "prompt_id": "cloud.feedback_reformulation",
+      "version": "feedback-reformulation-v1",
+      "sha256": "277d3b66f44bef05dd2cee9adf7eebcc715ad3dd734a5bf2eeefb64f3cef8a05",
+      "source": "prototypes/reference_implementation/src/cloud_generation_service/feedback/reformulation_prompt.py",
+      "consumers": ["POST /api/v1/feedback/reformulation"],
+      "evidence": [],
+      "changelog": [
+        {"version": "feedback-reformulation-v1", "date": "2026-11-26", "commit": null, "note": "Primera versión, aprobada por el autor (RN-D3 de PLAN-reformulacion-servidor.md): la instrucción local t2_reformulacion_v4 de la app con la última línea cambiada a salida JSON {\"mensaje\"}; el turno es el de la app (mensaje del docente, tono e intento). Regla 7 de la enmienda de ADR-017."}
+      ]
+    },
+    {
+      "prompt_id": "eval.judge.node",
+      "version": "judge-node-v1",
+      "sha256": "768145fa294e20dc12bf93fce34b8da3ea243eed486b59642b6131dad720ade6",
+      "source": "prototypes/reference_implementation/scripts/judge/prompts.py",
+      "consumers": ["scripts/build_judge_items.py", "scripts/run_judge.py"],
+      "evidence": [],
+      "changelog": [
+        {"version": "judge-node-v1", "date": "2026-10-25", "commit": null, "note": "Primera versión del juez por nodo (R3): dimensiones 1, 3, 4, 5 y 7 con las anclas del Anexo A; registrada antes de la calibración (R4)."}
+      ]
+    },
+    {
+      "prompt_id": "eval.judge.path",
+      "version": "judge-path-v1",
+      "sha256": "f344c60b008cce0597518dddf2feaf9829f4f7acafbd8d38b27784dc199aeba2",
+      "source": "prototypes/reference_implementation/scripts/judge/prompts.py",
+      "consumers": ["scripts/build_judge_items.py", "scripts/run_judge.py"],
+      "evidence": [],
+      "changelog": [
+        {"version": "judge-path-v1", "date": "2026-10-25", "commit": null, "note": "Primera versión del juez por camino (R3): dimensiones 2 y 6 con las anclas del Anexo A; registrada antes de la calibración (R4)."}
+      ]
+    }
+  ],
+  "history": [
+    {
+      "prompt_id": "cloud.node",
+      "version": "node-v4",
+      "sha256": "6e1c6e346ffb1548b1f585e2b9b8ec2a533392bd47f67fcbc720a426cad5f71c",
+      "commit": "80b6475",
+      "evidence": ["E-23"],
+      "note": "Versión vigente hasta node-v5 (ADR-018) y usada en el humo de E-23. Se conserva byte a byte en node_prompt.py y se elige con NODE_PROMPT_VERSION=node-v4."
+    },
+    {
+      "prompt_id": "cloud.node",
+      "version": "node-v3",
+      "sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+      "commit": "58af71c",
+      "evidence": ["E-21"],
+      "note": "Versión registrada en el congelamiento de MODEL_SELECTION_PROTOCOL.md (v1.0, §11) y usada en el banco de la selección de modelos. Se conserva byte a byte en node_prompt.py y se elige con NODE_PROMPT_VERSION=node-v3; la prueba del registro comprueba esta huella."
+    },
+    {
+      "prompt_id": "cloud.regeneration",
+      "version": "regeneration-v2",
+      "sha256": "98d80eea92712bf51f087085c9dbe9e8dbfce49dc4edcb8491182ecf87660a1e",
+      "commit": "58af71c",
+      "evidence": [],
+      "note": "Versión registrada en el congelamiento de MODEL_SELECTION_PROTOCOL.md (v1.0, §11); el banco no la ejercitó. Reemplazada por regeneration-v3; el texto se recupera del commit 58af71c."
+    },
+    {
+      "prompt_id": "cloud.regeneration",
+      "version": "regeneration-v1",
+      "sha256": "b5169581be7423b9e43ce5e3460a7e16f1e6a53b48078d4956d7f2fdb7b1dce5",
+      "commit": "d6ee87a",
+      "evidence": [],
+      "note": "Prompt de edición anterior a los bloques (regla de 2 a 3 distractores, <bundle_actual> con indent=2 y campos derivados). Reemplazado por regeneration-v2; no se conserva seleccionable porque ninguna evidencia lo usó."
+    },
+    {
+      "prompt_id": "cloud.node",
+      "version": "node-v2",
+      "sha256": "544b1ad3878b666a2ddd1341716110fc110e89a5ab2eed0ff83782060ad70461",
+      "commit": "129d903",
+      "evidence": [],
+      "note": "Texto libre con rich_content opcional; versión de la muestra regenerada de R4 y del humo R5. Se conserva byte a byte en node_prompt.py y se elige con NODE_PROMPT_VERSION=node-v2; la prueba del registro comprueba esta huella."
+    },
+    {
+      "prompt_id": "cloud.node",
+      "version": "node-v1",
+      "sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+      "commit": "cec8273",
+      "evidence": ["E-13"],
+      "note": "Huella calculada con la misma definición sobre el texto del commit cec8273 (sin la variante rich_content, que no existía). El A/B se ejecutó con el árbol sucio (dirty: true): la huella describe el texto del commit, no los cambios sin commitear. Restaurada el 2026-11-12 en node_prompt.py (derivada de node-v2 sin rich_content) para la réplica de la adenda A del protocolo de evaluación; se elige con NODE_PROMPT_VERSION=node-v1 y la prueba del registro comprueba esta huella."
+    },
+    {
+      "prompt_id": "cloud.skeleton",
+      "version": "skeleton-v1",
+      "sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "commit": "cec8273",
+      "evidence": ["E-13"],
+      "note": "Misma salvedad del árbol sucio. Desde el 2026-11-18 (skeleton-v2) se conserva byte a byte en skeleton_prompt.py y se elige con SKELETON_PROMPT_VERSION=skeleton-v1; la prueba del prompt de esqueleto comprueba esta huella."
+    },
+    {
+      "prompt_id": "cloud.generation",
+      "version": "bundle-v1",
+      "sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc",
+      "commit": "cec8273",
+      "evidence": ["E-13"],
+      "note": "Brazo one-shot del A/B; mismo texto que la versión vigente. Misma salvedad del árbol sucio."
+    },
+    {
+      "prompt_id": "edge.t1_verification",
+      "version": "v1_prosa_libre",
+      "sha256": null,
+      "evidence": ["E-08"],
+      "note": "Historial de prototypes/llm_bench_collector/.../data/PromptBank.kt. La huella del lado Edge se define en la Fase 4 del plan."
+    },
+    {"prompt_id": "edge.t1_verification", "version": "v2_json_pasos_antes_veredicto", "sha256": null, "evidence": ["E-08", "E-16"], "note": "Banco v2 (data/prompt_banks/json/banco_prompts_v2.json)."},
+    {"prompt_id": "edge.t1_verification", "version": "v3_calculo_propio_por_paso", "sha256": null, "evidence": ["E-08"], "note": "Banco v3."},
+    {"prompt_id": "edge.t1_verification", "version": "v4_desarrollo_compacto", "sha256": null, "evidence": ["E-08"], "note": "Banco v4."},
+    {"prompt_id": "edge.t1_verification", "version": "v5_gramatica_respuesta_dada", "sha256": null, "evidence": ["E-08"], "note": "Banco v5."},
+    {"prompt_id": "edge.t1_verification", "version": "v6_prompt_unico_calculo_correcto", "sha256": null, "evidence": ["E-08"], "note": "Banco v6."},
+    {"prompt_id": "edge.t1_verification", "version": "v7_pasos_agrupados_respuesta_final", "sha256": null, "evidence": ["E-08"], "note": "Banco v7; versión vigente de ambas apps. Se registra con huella en la Fase 4."}
+  ]
+}

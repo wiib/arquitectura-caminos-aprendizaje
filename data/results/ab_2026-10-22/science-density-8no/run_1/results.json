@@ -1,0 +1,1082 @@
+{
+  "run_id": "run_1",
+  "started_at": "2026-10-22T14:15:17.573665+00:00",
+  "config": {
+    "objective_id": "science-density-8no",
+    "objective": "Explicar la densidad como propiedad intensiva a partir de mediciones de masa y volumen en sólidos, líquidos y gases.",
+    "subject": "NATURAL_SCIENCES",
+    "grade_level": "EGB_SUPERIOR_8VO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 1,
+    "cache_state": "cold_expected",
+    "arm_order": "baseline_first",
+    "code": {
+      "commit": "cec8273196db980116d6bb3c6fc28b83358de027",
+      "dirty": true
+    },
+    "python": "3.14.8",
+    "platform": "Linux-7.2.11-1-cachyos-x86_64-with-glibc2.44",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 0.2,
+    "max_regeneration_retries": 3,
+    "llm_max_tokens": null,
+    "back_tier_configured": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v1 (prompt_templates)"
+    },
+    "pricing_note": "Costo orientativo del cliente: $0,14/M tokens de entrada y $0,28/M de salida."
+  },
+  "rag": {
+    "fragment_count": 1,
+    "fragments": [
+      {
+        "curriculum_standard_code": "CN.4.3.9",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 207. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.6154,
+        "documented_misconceptions": [
+          {
+            "type": "DENSITY_EXTENSIVE",
+            "description": "Creer que la densidad depende del tamaño o de la cantidad de material, en lugar de ser una propiedad intensiva característica de la sustancia.",
+            "source": "Panagou et al. (2024), pp. 2-3 and 9 (density misunderstood as an extensive property). https://doi.org/10.33902/JPR.202426211"
+          },
+          {
+            "type": "MASS_VOLUME_CONFUSION",
+            "description": "Confundir masa con volumen y concluir que un objeto de mayor volumen siempre tiene mayor masa.",
+            "source": "Panagou et al. (2024), p. 2 ('tendency to conflate mass with volume'). https://doi.org/10.33902/JPR.202426211"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.3.9: Experimentar con la densidad de objetos sólidos, líquidos y gaseosos, al pesar, medir y registrar los datos de masa y volumen, y comunicar los resultados."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 9357,
+    "prompt": {
+      "message_count": 4,
+      "characters": 7325,
+      "sha256": "b5005454fdb29dff6733350dabc392a638f180d7f4fa249405eb3126a07eeaab"
+    },
+    "metrics": {
+      "total_tokens_consumed": 4280,
+      "prompt_tokens": 2155,
+      "completion_tokens": 2125,
+      "reasoning_tokens": 1097,
+      "text_completion_tokens": 1028,
+      "estimated_cost_usd": 0.000897,
+      "total_generation_time_ms": 9316,
+      "cache_hit_tokens": 1920,
+      "cache_miss_tokens": 235,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "deepseek-flash",
+      "validation_warnings": [
+        "No existe un camino de prerrequisitos desde el primer nodo hasta el último."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 9322
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "ccb4a12c-702b-4c38-84ae-249480e923de",
+      "title": "La densidad como propiedad intensiva: medición de masa y volumen",
+      "node_count": 4,
+      "edge_count": 4,
+      "artifact_count": 11,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Medir masa y volumen: dos magnitudes distintas",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "mass_volume_measurement",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Definir masa y volumen con sus unidades e instrumentos de medición."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Contrastar objetos cotidianos de igual volumen y distinta masa para evitar confundir ambas magnitudes."
+            },
+            {
+              "artifact_id": "art_01_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar si el estudiante diferencia masa de volumen al interpretar una tabla de datos."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "La densidad como propiedad intensiva de la sustancia",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "density_intensive_property",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Comparar la densidad de dos porciones de la misma sustancia para evidenciar que permanece constante."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Clasificar datos en sólidos, líquidos y gases e identificar cuáles son propiedades intensivas."
+            },
+            {
+              "artifact_id": "art_02_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Detectar si persiste la idea de que la densidad cambia con el tamaño del objeto."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Calcular la densidad a partir de masa y volumen",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "density_calculation",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar el cálculo completo con unidades correctas en un sólido, un líquido y un gas."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Resolver ejercicios de cálculo y comparación de densidades con datos experimentales."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Evaluar la aplicación del procedimiento y la interpretación del resultado obtenido."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Refuerzo: por qué la densidad no depende del tamaño",
+          "node_type": "REMEDIATION",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "density_intensive_property",
+          "mastery_threshold": 0.5,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Comparar la densidad con una característica de identidad de la sustancia que no cambia al dividirla."
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Reexplicar la propiedad intensiva con ejemplos de porciones grandes y pequeñas del mismo material."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_04",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_04",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "CN.4.3.9"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 9357,
+      "prompt": {
+        "message_count": 4,
+        "characters": 7325,
+        "sha256": "b5005454fdb29dff6733350dabc392a638f180d7f4fa249405eb3126a07eeaab"
+      },
+      "metrics": {
+        "total_tokens_consumed": 4280,
+        "prompt_tokens": 2155,
+        "completion_tokens": 2125,
+        "reasoning_tokens": 1097,
+        "text_completion_tokens": 1028,
+        "estimated_cost_usd": 0.000897,
+        "total_generation_time_ms": 9316,
+        "cache_hit_tokens": 1920,
+        "cache_miss_tokens": 235,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "deepseek-flash",
+        "validation_warnings": [
+          "No existe un camino de prerrequisitos desde el primer nodo hasta el último."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 9322
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "ccb4a12c-702b-4c38-84ae-249480e923de",
+        "title": "La densidad como propiedad intensiva: medición de masa y volumen",
+        "node_count": 4,
+        "edge_count": 4,
+        "artifact_count": 11,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Medir masa y volumen: dos magnitudes distintas",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "mass_volume_measurement",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Definir masa y volumen con sus unidades e instrumentos de medición."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Contrastar objetos cotidianos de igual volumen y distinta masa para evitar confundir ambas magnitudes."
+              },
+              {
+                "artifact_id": "art_01_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar si el estudiante diferencia masa de volumen al interpretar una tabla de datos."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "La densidad como propiedad intensiva de la sustancia",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "density_intensive_property",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Comparar la densidad de dos porciones de la misma sustancia para evidenciar que permanece constante."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Clasificar datos en sólidos, líquidos y gases e identificar cuáles son propiedades intensivas."
+              },
+              {
+                "artifact_id": "art_02_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Detectar si persiste la idea de que la densidad cambia con el tamaño del objeto."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Calcular la densidad a partir de masa y volumen",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "density_calculation",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar el cálculo completo con unidades correctas en un sólido, un líquido y un gas."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Resolver ejercicios de cálculo y comparación de densidades con datos experimentales."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Evaluar la aplicación del procedimiento y la interpretación del resultado obtenido."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Refuerzo: por qué la densidad no depende del tamaño",
+            "node_type": "REMEDIATION",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "density_intensive_property",
+            "mastery_threshold": 0.5,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Comparar la densidad con una característica de identidad de la sustancia que no cambia al dividirla."
+              },
+              {
+                "artifact_id": "art_04_02",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Reexplicar la propiedad intensiva con ejemplos de porciones grandes y pequeñas del mismo material."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_04",
+            "type": "REMEDIATION_BRANCH"
+          },
+          {
+            "source": "node_04",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "CN.4.3.9"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 69003,
+      "job_id": "7ea7796b-b50f-4b0e-bf29-67db5182b0b7",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 13725,
+        "completion_tokens": 15462,
+        "reasoning_tokens": 8012,
+        "text_completion_tokens": 7450,
+        "total_tokens": 29187,
+        "total_generation_time_ms": 68972,
+        "estimated_cost_usd": 0.00625,
+        "cache_hit_tokens": 9088,
+        "cache_miss_tokens": 4637
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02",
+            "art_01_03"
+          ],
+          "wall_ms": 16192,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11328,
+            "sha256": "edf66f1dab92c43fb20d9ede0f8ac70a49ad7e40b14405dba6fe3d5b4d7714ed"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6306,
+            "prompt_tokens": 3203,
+            "completion_tokens": 3103,
+            "reasoning_tokens": 1459,
+            "text_completion_tokens": 1644,
+            "estimated_cost_usd": 0.001317,
+            "total_generation_time_ms": 16190,
+            "cache_hit_tokens": 1664,
+            "cache_miss_tokens": 1539,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 16191
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02",
+            "art_02_03"
+          ],
+          "wall_ms": 21257,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12357,
+            "sha256": "bb1da202ef9624d41bc471b86d885021af70ff9cf78e680a786f6d523602d1ea"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8210,
+            "prompt_tokens": 3513,
+            "completion_tokens": 4697,
+            "reasoning_tokens": 1883,
+            "text_completion_tokens": 2814,
+            "estimated_cost_usd": 0.001807,
+            "total_generation_time_ms": 21254,
+            "cache_hit_tokens": 2432,
+            "cache_miss_tokens": 1081,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 21255
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "mass_volume_measurement"
+            ],
+            "misconceptions": [
+              "MASS_VOLUME_CONFUSION",
+              "MASS_VOLUME_EQUIVALENCE"
+            ],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01",
+            "art_04_02"
+          ],
+          "wall_ms": 11772,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12238,
+            "sha256": "bf6097f1be4b4c5bceea0af6164d570554ff66cf36e528382435825d98d25321"
+          },
+          "metrics": {
+            "total_tokens_consumed": 5828,
+            "prompt_tokens": 3510,
+            "completion_tokens": 2318,
+            "reasoning_tokens": 804,
+            "text_completion_tokens": 1514,
+            "estimated_cost_usd": 0.00114,
+            "total_generation_time_ms": 11770,
+            "cache_hit_tokens": 2432,
+            "cache_miss_tokens": 1078,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 11770
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "mass_volume_measurement",
+              "density_intensive_property"
+            ],
+            "misconceptions": [
+              "MASS_VOLUME_CONFUSION",
+              "MASS_VOLUME_EQUIVALENCE",
+              "DENSITY_EXTENSIVE"
+            ],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 19760,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12243,
+            "sha256": "1d715e16ed7fd8397dbc1c8a678babe82eaf7bba07bbbeeb50037767de78601c"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8843,
+            "prompt_tokens": 3499,
+            "completion_tokens": 5344,
+            "reasoning_tokens": 3866,
+            "text_completion_tokens": 1478,
+            "estimated_cost_usd": 0.001986,
+            "total_generation_time_ms": 19758,
+            "cache_hit_tokens": 2560,
+            "cache_miss_tokens": 939,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 19758
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "mass_volume_measurement",
+              "density_intensive_property"
+            ],
+            "misconceptions": [
+              "MASS_VOLUME_CONFUSION",
+              "MASS_VOLUME_EQUIVALENCE",
+              "DENSITY_EXTENSIVE"
+            ],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_04",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "7e406b2a-9641-4591-8039-7ac79cbbb28e",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "ccb4a12c-702b-4c38-84ae-249480e923de",
+        "bundle": {
+          "bundle_id": "3824e704-0794-4d9d-a217-3de6cefa32e7",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 4,
+          "artifact_count": 11,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 1784,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Medir masa y volumen: dos magnitudes distintas",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "mass_volume_measurement",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 935
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 759
+                },
+                {
+                  "artifact_id": "art_01_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 194
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "La densidad como propiedad intensiva de la sustancia",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "density_intensive_property",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 1613
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 1083
+                },
+                {
+                  "artifact_id": "art_02_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 395
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Calcular la densidad a partir de masa y volumen",
+              "bloom_level": "APPLY",
+              "concept_key": "density_calculation",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 880
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 278
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 133
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Refuerzo: por qué la densidad no depende del tamaño",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "density_intensive_property",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 1259
+                },
+                {
+                  "artifact_id": "art_04_02",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 2117
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_04",
+              "type": "REMEDIATION_BRANCH"
+            },
+            {
+              "source": "node_04",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 55,
+          "mean_jaccard": 0.1741,
+          "max_jaccard": 0.3671,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "La masa y el volumen son dos magnitudes distintas que medimos por separado.\n\nMASA: es la cantidad de materia de un objeto. Se mide con la balanza (o balanza digital) y se expresa en gramos (g) o kilogramos (kg). No depende de cuánto espacio ocupe el objeto.\n\nVOLUMEN: es el espacio que ocupa un objeto. Para líquidos se mide con la probeta o el vaso de precipitación y se expresa en mililitros (mL) o litros (L); recuerda que 1 mL = 1 cm³. Para sólidos regulares (cubos, prismas) se calcula midiendo sus lados: volumen = largo × ancho × alto, y se expresa en cm³ o m³. Para sólidos irregulares se usa el desplazamiento de agua en una probeta.\n\nAl experimentar (CN.4.3.9) registramos siempre las dos m"
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina dos cajas de cartón del mismo tamaño, una llena de plumas y otra llena de arena. Ocupan el mismo espacio, es decir, tienen el mismo volumen; sin embargo, al ponerlas en la balanza la caja con arena pesa mucho más. Eso muestra que masa y volumen son cosas distintas: el volumen nos dice cuánto espacio ocupa algo, y la masa nos dice cuánta materia hay en ese espacio.\n\nAhora piensa en lo contrario: una bolsita pequeña de tuercas de metal puede tener la misma masa que una bolsa grande de espuma. Otra vez, la masa y el volumen no van necesariamente juntos.\n\nPor eso, cuando midas en el laboratorio, no basta con mirar el tamaño del objeto para adivinar su masa: hay que medir cada magnitud co"
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_03",
+            "artifact_type": "FORMATIVE_ASSESSMENT",
+            "excerpt": "Observa la siguiente tabla de datos obtenida en el laboratorio:\n\nObjeto A: masa = 20 g, volumen = 10 cm³\nObjeto B: masa = 20 g, volumen = 25 cm³\n\nAnaliza la tabla y elige la afirmación correcta."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 4,
+        "status": "APPROVED",
+        "published_sha256": "83c523a36b83b92467b0a47f724871328d87913aae7da3965afbc2e26ae9d5b6"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 41356,
+    "prompt": {
+      "message_count": 4,
+      "characters": 7716,
+      "sha256": "8c218a144d012e8d8daaf3accf158c0c8de83380c857230eb6a04e1a9d1d7a6b"
+    },
+    "metrics": {
+      "total_tokens_consumed": 20611,
+      "prompt_tokens": 8596,
+      "completion_tokens": 12015,
+      "reasoning_tokens": 5046,
+      "text_completion_tokens": 6969,
+      "estimated_cost_usd": 0.004568,
+      "total_generation_time_ms": 41344,
+      "cache_hit_tokens": 4480,
+      "cache_miss_tokens": 4116,
+      "regeneration_attempts": 2,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "deepseek-flash",
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 41354
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'nodes.1.artifacts.0.content_payload.static_templates.0.feedback_category': 'PROCEDURAL_GUIDANCE' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.2.artifacts.0.content_payload.static_templates.0.feedback_category': 'PROCEDURAL_GUIDANCE' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']"
+          ],
+          "total_tokens": 10981,
+          "generation_time_ms": 30715
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "d3f7a1b2-9c4e-4f8a-b7d1-2e5c6a9b0f3d",
+      "version": 1,
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 7,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 365,
+      "nodes": [
+        {
+          "node_id": "node_01_density_concept",
+          "title": "Densidad: la huella de cada sustancia",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "density_intensive_property",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_theory",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 442
+            },
+            {
+              "artifact_id": "art_02_analogy",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 432
+            }
+          ]
+        },
+        {
+          "node_id": "node_02_measurement",
+          "title": "Midiendo masa y volumen para calcular densidad",
+          "bloom_level": "APPLY",
+          "concept_key": "density_measurement_calculation",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_worked_example",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 392
+            },
+            {
+              "artifact_id": "art_04_practice",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 220
+            }
+          ]
+        },
+        {
+          "node_id": "node_03_comparison",
+          "title": "Comparando densidades en sólidos, líquidos y gases",
+          "bloom_level": "APPLY",
+          "concept_key": "density_comparison_states",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_practice",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 295
+            },
+            {
+              "artifact_id": "art_06_assessment",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 104
+            }
+          ]
+        },
+        {
+          "node_id": "node_04_application",
+          "title": "Aplicando la densidad en situaciones cotidianas",
+          "bloom_level": "APPLY",
+          "concept_key": "density_real_life_application",
+          "artifacts": [
+            {
+              "artifact_id": "art_07_assessment",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 47
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01_density_concept",
+          "target": "node_02_measurement",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02_measurement",
+          "target": "node_03_comparison",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03_comparison",
+          "target": "node_04_application",
+          "type": "PREREQUISITE"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 21,
+      "mean_jaccard": 0.1219,
+      "max_jaccard": 0.2581,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01_density_concept",
+        "artifact_id": "art_01_theory",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "La densidad (d) es la cantidad de masa (m) contenida en un volumen (V) determinado. Se calcula con la fórmula d = m / V. Es una propiedad intensiva: no depende del tamaño ni de la cantidad de sustancia, sino del tipo de material. Por ejemplo, una gota de agua y un tanque de agua tienen la misma densidad (≈1 g/cm³), aunque sus masas y volúmenes sean muy distintos. Las unidades más usadas son g/cm³ para sólidos y líquidos, y g/L para gases."
+      },
+      {
+        "node_id": "node_01_density_concept",
+        "artifact_id": "art_02_analogy",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina dos barras de chocolate del mismo tipo: una barra grande y un trozo pequeño. Aunque la barra grande tiene más masa y más volumen, ambas tienen la misma 'densidad de chocolate' porque están hechas del mismo material. Si la barra grande tuviera mayor densidad, sabrías que no es del mismo tipo de chocolate. Así, la densidad funciona como una 'huella digital' que identifica la sustancia, sin importar el tamaño de la muestra."
+      },
+      {
+        "node_id": "node_02_measurement",
+        "artifact_id": "art_03_worked_example",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Ejemplo resuelto: Se tiene una piedra irregular. Con una balanza se mide su masa: 54 g. Para el volumen, se usa una probeta con 50 mL de agua; al sumergir la piedra, el nivel sube a 70 mL. El volumen de la piedra es 70 mL - 50 mL = 20 mL = 20 cm³. Calculamos la densidad: d = m / V = 54 g / 20 cm³ = 2.7 g/cm³. Así, la densidad de la piedra es 2.7 g/cm³, un valor característico del material."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 33467,
+      "prompt_tokens": 15880,
+      "completion_tokens": 17587,
+      "reasoning_tokens": 9109,
+      "cost_usd": 0.007147,
+      "cost_breakdown": {
+        "prompt_usd": 0.002223,
+        "completion_usd": 0.004924,
+        "total_usd": 0.007148,
+        "output_share": 0.689
+      },
+      "generation_ms": 78288,
+      "wall_ms": 78360,
+      "attempts": 5,
+      "path_first_pass": true,
+      "cache_hit_tokens": 11008,
+      "cache_miss_tokens": 4872,
+      "node_count": 4,
+      "artifact_count": 11,
+      "words": 1784,
+      "words_per_artifact": 162.2,
+      "cost_per_artifact": 0.00065,
+      "cost_per_1k_words": 0.004006,
+      "avg_node_ms": 17243.0
+    },
+    "one_shot": {
+      "tokens": 20611,
+      "prompt_tokens": 8596,
+      "completion_tokens": 12015,
+      "reasoning_tokens": 5046,
+      "cost_usd": 0.004568,
+      "cost_breakdown": {
+        "prompt_usd": 0.001203,
+        "completion_usd": 0.003364,
+        "total_usd": 0.004568,
+        "output_share": 0.7365
+      },
+      "generation_ms": 41344,
+      "wall_ms": 41356,
+      "attempts": 2,
+      "path_first_pass": false,
+      "cache_hit_tokens": 4480,
+      "cache_miss_tokens": 4116,
+      "node_count": 4,
+      "artifact_count": 7,
+      "words": 365,
+      "words_per_artifact": 52.1,
+      "cost_per_artifact": 0.000653,
+      "cost_per_1k_words": 0.012515
+    },
+    "ratios": {
+      "tokens": 1.6237,
+      "cost_usd": 1.5646,
+      "generation_ms": 1.8936,
+      "wall_ms": 1.8948,
+      "cost_per_1k_words": 0.3201,
+      "cost_per_artifact": 0.9954
+    }
+  },
+  "finished_at": "2026-10-22T14:17:17.337939+00:00"
+}

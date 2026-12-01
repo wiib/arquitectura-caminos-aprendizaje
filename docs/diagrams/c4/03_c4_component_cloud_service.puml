@@ -1,0 +1,73 @@
+@startuml 03_c4_component_cloud_service
+!include <C4/C4_Component>
+
+LAYOUT_WITH_LEGEND()
+LAYOUT_LEFT_RIGHT()
+skinparam linetype polyline
+skinparam ranksep 60
+skinparam nodesep 35
+
+title Componentes Internos de los Servicios de Generación y Revisión en la Nube (C4 - Nivel 3)
+
+Container(api_gateway, "API Gateway", "FastAPI", "Enruta las solicitudes del portal docente.")
+
+Container_Boundary(review_boundary, "Servicio de Revisión y Material Docente") {
+    Component(plan_review, "PlanReviewService", "Python", "Revisión estructural del esqueleto (PlanDraft): editar, aprobar, pedir cambios o rechazar antes de generar contenido.")
+    Component(review_svc, "ReviewService", "Python", "Máquina de estados del borrador: aprobar, cambios, regeneración, rechazo; historial auditable.")
+    Component(material_store, "MaterialStore", "Python", "Material REFERENCE y FINAL con SHA-256 y extracción de texto.")
+    Component(media_service, "MediaService", "Python", "Espacios MEDIA: genera o recibe la imagen, revisión por archivo y registro MediaAsset con SHA-256.")
+    Component(video_brief, "VideoBriefComposer", "Python", "Guion, prompts por escena, pasos y checklist para el video manual.")
+    Component(image_gen, "ImageGenerator", "Python", "Puerto neutral al proveedor para generar imágenes con prompt determinista versionado.")
+    Component(bundle_compiler, "BundlePackager", "Python", "Solo tras APROBAR: serializa el DAG, incluye media/ y calcula sumas SHA-256 por archivo; sin firma criptográfica.")
+}
+
+Container_Boundary(gen_boundary, "Servicio de Generación Curricular") {
+    Component(materialization, "MaterializationService", "Python", "Trabajo reanudable: un nodo a la vez en orden topológico; ensambla el bundle con los identificadores del plan.")
+    Component(regen_controller, "RegenerationLoopController", "Python", "Bucle de reparación (hasta 3 intentos) para esqueleto, nodo, artefacto o bundle.")
+    Component(prompt_composer, "FewShotPromptComposer", "Python", "Prompts de esqueleto, nodo (bloques tipados) y bundle con ejemplos según el nivel de Bloom.")
+    Component(rag_retriever, "CurriculumRAGRetriever", "Python", "Fragmentos curriculares oficiales y del material de referencia del docente.")
+    Component(prompt_registry, "PromptRegistry", "Python / JSON", "Versión y huella SHA-256 de cada prompt; se registran en las métricas de cada llamada.")
+    Component(syntax_validator, "SyntacticSchemaValidator", "Python / jsonschema", "Esquemas del esqueleto, del nodo y del bundle, y reglas de secuencia de bloques.")
+    Component(tier_router, "TierRouter / TieredGenerationService", "Python", "Impone BACK -> NUBE con política de complejidad y traza por nivel.")
+    Component(model_catalog, "ModelCatalog", "Python", "Lista blanca proveedor:modelo con costos, capacidades y parámetros efectivos.")
+    Component(llm_gateway, "CloudLLMAdapter", "Python", "Adaptadores de proveedor tras TextGenerationClient (compatible OpenAI, Gemini nativo); JSON y tokens.")
+}
+
+ContainerDb(vector_db, "Base Curricular", "PostgreSQL + pgvector", "Índices de estándares STEM.")
+System_Ext(llm_back_ext, "Servidor de Modelos del Backend Propio (BACK)", "API compatible OpenAI")
+System_Ext(llm_ext, "Proveedores de IA en la Nube (NUBE)", "DeepSeek / OpenAI / Gemini")
+
+' --- Entradas
+Rel(api_gateway, plan_review, "Plan: generar, editar, decidir", "Python Call")
+Rel(api_gateway, review_svc, "Decisiones, ediciones, material y medios", "Python Call")
+Rel(api_gateway, regen_controller, "Ruta de un solo paso (línea base)", "Python Call")
+
+' --- Esqueleto-primero
+Rel(plan_review, regen_controller, "Genera el esqueleto", "Python Call")
+Rel(plan_review, materialization, "Al PLAN_APPROVED: materializa", "Python Call")
+Rel(materialization, regen_controller, "Genera cada nodo", "Python Call")
+Rel_Back(review_svc, materialization, "Borrador ensamblado (PENDING_REVIEW)", "Python Call")
+
+' --- Bucle de generación
+Rel(regen_controller, prompt_composer, "Compone el prompt", "Python Call")
+Rel(prompt_composer, rag_retriever, "Fragmentos curriculares", "Python Call")
+Rel(prompt_composer, prompt_registry, "Versión y huella", "Python Call")
+Rel(regen_controller, syntax_validator, "Valida la salida", "Python Call")
+Rel(regen_controller, tier_router, "Invoca el modelo", "Python Call")
+Rel(tier_router, model_catalog, "Resuelve el modelo", "Python Call")
+Rel(tier_router, llm_gateway, "Nivel NUBE (2.º intento)", "Python Call")
+Rel(tier_router, llm_back_ext, "Nivel BACK (1.er intento)", "HTTPS")
+Rel(llm_gateway, llm_ext, "Generación estructurada", "HTTPS / JSON")
+Rel(rag_retriever, vector_db, "Búsqueda por similitud", "SQL / pgvector")
+
+' --- Revisión
+Rel(review_svc, regen_controller, "Regenera con instrucciones del revisor", "Python Call")
+Rel(review_svc, material_store, "Material FINAL / REFERENCE", "File I/O")
+Rel(review_svc, media_service, "Acciones sobre espacios MEDIA", "Python Call")
+Rel(review_svc, video_brief, "Guía de video de un nodo", "Python Call")
+Rel(review_svc, bundle_compiler, "Solo al APROBAR", "Python Call")
+Rel(media_service, image_gen, "Imagen a pedido del docente", "Python Call")
+Rel(image_gen, llm_ext, "Generación de imagen", "HTTPS")
+Rel(video_brief, tier_router, "Genera la guía (MEDIUM)", "Python Call")
+
+@enduml

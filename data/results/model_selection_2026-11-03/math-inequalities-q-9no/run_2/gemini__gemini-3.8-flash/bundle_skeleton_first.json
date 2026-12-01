@@ -1,0 +1,667 @@
+{
+  "bundle_id": "eae0c8c4-4f1b-4255-b574-e2b9549654a5",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Resolución de inecuaciones de primer grado en Q y su representación gráfica",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_9NO",
+    "learning_objective": "Resolver inecuaciones de primer grado con una incógnita en el conjunto de los números racionales y representar su conjunto solución en la recta numérica.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.1.21",
+      "M.4.1.20",
+      "M.4.1.10"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Concepto de desigualdad, inecuación y conjunto solución",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "desigualdades_y_conjunto_solucion",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_01",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Imagina que en un parque de diversiones hay un juego mecánico con un letrero que dice: 'Estatura mínima permitida: 130 cm'. Si mides exactamente 130 cm puedes subir, pero si mides 135 cm, 142 cm o 150 cm también puedes hacerlo. La norma no exige una estatura única, sino que establece un límite inferior que admite infinitas estaturas posibles a partir de ese valor.\n\nLa recta numérica tiene marcas cada 10 unidades desde 110 hasta 160. En el valor 130 hay un punto relleno que indica que 130 está incluido, y una franja sombreada que se extiende hacia la derecha cubriendo todos los valores mayores o iguales a 130.\n\nEn matemática, una inecuación funciona igual que esa regla de estatura. Mientras que una ecuación busca un valor exacto que mantenga una igualdad, una inecuación plantea una relación de orden (mayor que, menor o igual que). Por ello, su solución casi nunca es un número solitario, sino un conjunto infinito de números racionales que cumplen la condición dada, el cual se representa como un intervalo sombreado en la recta numérica.",
+            "hints": [
+              "Recuerda que una condición de orden admite muchos números válidos, no solo el valor del límite."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_analogy_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Piensa en el límite del problema: ¿por qué el {concept} abarca más de un número y cómo responderías a {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b01",
+                "role": "CONTEXT",
+                "text": "Imagina que en un parque de diversiones hay un juego mecánico con un letrero que dice: 'Estatura mínima permitida: 130 cm'. Si mides exactamente 130 cm puedes subir, pero si mides 135 cm, 142 cm o 150 cm también puedes hacerlo. La norma no exige una estatura única, sino que establece un límite inferior que admite infinitas estaturas posibles a partir de ese valor."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_01_01_b02",
+                "spec": {
+                  "kind": "NUMBER_LINE",
+                  "spec_version": 1,
+                  "x_min": 110.0,
+                  "x_max": 160.0,
+                  "tick_step": 10.0,
+                  "points": [
+                    {
+                      "value": 130.0,
+                      "label": "Mínimo 130 cm",
+                      "filled": true
+                    }
+                  ],
+                  "intervals": [
+                    {
+                      "start": 130.0,
+                      "end": 160.0,
+                      "start_open": false,
+                      "end_open": false,
+                      "label": "Estaturas permitidas (h >= 130)"
+                    }
+                  ],
+                  "jumps": [],
+                  "accessibility": {
+                    "alt_text": "Recta numérica de 110 a 160 que muestra el intervalo de estaturas permitidas desde 130 cm en adelante.",
+                    "long_description": "La recta numérica tiene marcas cada 10 unidades desde 110 hasta 160. En el valor 130 hay un punto relleno que indica que 130 está incluido, y una franja sombreada que se extiende hacia la derecha cubriendo todos los valores mayores o iguales a 130."
+                  }
+                }
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b03",
+                "role": "EXPLANATION",
+                "text": "En matemática, una inecuación funciona igual que esa regla de estatura. Mientras que una ecuación busca un valor exacto que mantenga una igualdad, una inecuación plantea una relación de orden (mayor que, menor o igual que). Por ello, su solución casi nunca es un número solitario, sino un conjunto infinito de números racionales que cumplen la condición dada, el cual se representa como un intervalo sombreado en la recta numérica."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_02",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "En esta lección formalizaremos qué es una inecuación de primer grado en el conjunto de los números racionales (Q), cómo se interpretan sus signos de comparación y de qué manera representamos su solución en la recta numérica.\n\nUna inecuación de primer grado con una incógnita es una desigualdad algebraíca en la que la variable tiene exponente 1. Se expresa mediante los símbolos de orden: < (menor que), > (mayor que), <= (menor o igual que) o >= (mayor o igual que). Resolverla consiste en hallar todos los números racionales que hacen verdadera la desigualdad.\n\nA diferencia de las ecuaciones lineales, que usualmente tienen una sola solución puntual, las inecuaciones tienen como solución un conjunto infinito de valores llamado conjunto solución. En la recta numérica, este conjunto se grafica sombreando la región correspondiente. Se utiliza un punto relleno (círculo cerrado) cuando el extremo está incluido (signos <= o >=) y un punto vacío (círculo abierto) cuando el extremo no forma parte de la solución (signos < o >). Por ejemplo, la desigualdad x > 1 incluye a todos los números racionales mayores que 1, pero no al 1 mismo, como se ilustra a continuación.\n\nLa recta numérica va de -3 a 5 con saltos de una unidad. En el número 1 se ubica un círculo sin rellenar para indicar que el 1 no está incluido en la solución. A partir del 1 y hacia la derecha, la recta está sombreada hasta el extremo superior, representando todos los valores mayores que 1.\n\nEn resumen, una inecuación define un intervalo de números racionales y no un valor aislado. El símbolo de orden determina hacia qué lado de la recta se extiende la solución y si el valor frontera se incluye (punto relleno) o se excluye (punto vacío).",
+            "hints": [
+              "Observa si el signo incluye la igualdad (como <= o >=) para decidir si el punto frontera es relleno o vacío."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_theory_01",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Muy bien identificado el {concept}. Ten siempre presente que {rule}.",
+                "variables": [
+                  "concept",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b01",
+                "role": "INTRO",
+                "text": "En esta lección formalizaremos qué es una inecuación de primer grado en el conjunto de los números racionales (Q), cómo se interpretan sus signos de comparación y de qué manera representamos su solución en la recta numérica."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b02",
+                "role": "DEFINITION",
+                "text": "Una inecuación de primer grado con una incógnita es una desigualdad algebraíca en la que la variable tiene exponente 1. Se expresa mediante los símbolos de orden: < (menor que), > (mayor que), <= (menor o igual que) o >= (mayor o igual que). Resolverla consiste en hallar todos los números racionales que hacen verdadera la desigualdad."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b03",
+                "role": "EXPLANATION",
+                "text": "A diferencia de las ecuaciones lineales, que usualmente tienen una sola solución puntual, las inecuaciones tienen como solución un conjunto infinito de valores llamado conjunto solución. En la recta numérica, este conjunto se grafica sombreando la región correspondiente. Se utiliza un punto relleno (círculo cerrado) cuando el extremo está incluido (signos <= o >=) y un punto vacío (círculo abierto) cuando el extremo no forma parte de la solución (signos < o >). Por ejemplo, la desigualdad x > 1 incluye a todos los números racionales mayores que 1, pero no al 1 mismo, como se ilustra a continuación."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_01_02_b04",
+                "spec": {
+                  "kind": "NUMBER_LINE",
+                  "spec_version": 1,
+                  "x_min": -3.0,
+                  "x_max": 5.0,
+                  "tick_step": 1.0,
+                  "points": [
+                    {
+                      "value": 1.0,
+                      "label": "1 (no incluido)",
+                      "filled": false
+                    }
+                  ],
+                  "intervals": [
+                    {
+                      "start": 1.0,
+                      "end": 5.0,
+                      "start_open": true,
+                      "end_open": false,
+                      "label": "x > 1"
+                    }
+                  ],
+                  "jumps": [],
+                  "accessibility": {
+                    "alt_text": "Recta numérica de -3 a 5 con un punto abierto en 1 y un intervalo hacia la derecha que representa x > 1.",
+                    "long_description": "La recta numérica va de -3 a 5 con saltos de una unidad. En el número 1 se ubica un círculo sin rellenar para indicar que el 1 no está incluido en la solución. A partir del 1 y hacia la derecha, la recta está sombreada hasta el extremo superior, representando todos los valores mayores que 1."
+                  }
+                }
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b05",
+                "role": "SUMMARY",
+                "text": "En resumen, una inecuación define un intervalo de números racionales y no un valor aislado. El símbolo de orden determina hacia qué lado de la recta se extiende la solución y si el valor frontera se incluye (punto relleno) o se excluye (punto vacío)."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Resolución algebraica y gráfica de inecuaciones en Q",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "resolucion_inecuaciones_q",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve la inecuación en el conjunto de los números racionales: -2x + 1/2 < 9/2. La recta numérica adjunta ilustra el intervalo de valores que satisfacen esta relación.\n\nLa recta numérica tiene divisiones unitarias desde -5 hasta 5. En el valor -2 se inicia un intervalo abierto, que se extiende hacia la derecha abarcando todos los números racionales mayores que -2.\n\nRestar el término constante: Restamos 1/2 en ambos miembros de la inecuación para agrupar las fracciones en el lado derecho.\n-2x < 9/2 - 1/2\nSimplificar la resta de fracciones: Efectuamos la resta con igual denominador: 9/2 - 1/2 = 8/2, lo cual simplifica a 4.\n-2x < 4\nDividir entre el coeficiente negativo: Dividimos ambos lados entre -2. Dado que dividimos entre un número racional negativo, invertimos el sentido de la desigualdad de menor que (<) a mayor que (>).\nx > 4 / (-2)\nCalcular la solución final: Resolvemos la división entre enteros para obtener el valor límite del intervalo solución.\nx > -2\nResultado: x > -2, correspondiente al intervalo abierto (-2, +infinito).\n\nUn error común es mantener el mismo sentido de la desigualdad al dividir entre -2 y escribir x < -2. Si probáramos x = -3 (que cumple x < -2) en la inecuación original, obtendríamos -2(-3) + 1/2 = 13/2 = 6.5, lo cual no es menor que 9/2 (4.5), demostrando que la solución fallaría.\n\nSiempre que multipliques o dividas ambos miembros de una inecuación por un número negativo, debes invertir el sentido de la relación de orden para conservar la veracidad del conjunto solución.",
+            "hints": [
+              "Aísla primero el término que contiene la incógnita restando 1/2 en ambos lados.",
+              "Recuerda que al dividir ambos miembros entre un número negativo, el sentido de la desigualdad cambia de dirección."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_invierte_regla",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Al operar notamos que {student_error}. Ten presente que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve la inecuación en el conjunto de los números racionales: -2x + 1/2 < 9/2. La recta numérica adjunta ilustra el intervalo de valores que satisfacen esta relación."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_02_01_b02",
+                "spec": {
+                  "kind": "NUMBER_LINE",
+                  "spec_version": 1,
+                  "x_min": -5.0,
+                  "x_max": 5.0,
+                  "tick_step": 1.0,
+                  "points": [],
+                  "intervals": [
+                    {
+                      "start": -2.0,
+                      "end": 5.0,
+                      "start_open": true,
+                      "end_open": false,
+                      "label": "x > -2"
+                    }
+                  ],
+                  "jumps": [],
+                  "accessibility": {
+                    "alt_text": "Recta numérica de -5 a 5 que muestra el intervalo abierto x mayor que -2.",
+                    "long_description": "La recta numérica tiene divisiones unitarias desde -5 hasta 5. En el valor -2 se inicia un intervalo abierto, que se extiende hacia la derecha abarcando todos los números racionales mayores que -2."
+                  }
+                }
+              },
+              {
+                "kind": "STEPS",
+                "block_id": "art_02_01_b03",
+                "steps": [
+                  {
+                    "label": "Restar el término constante",
+                    "text": "Restamos 1/2 en ambos miembros de la inecuación para agrupar las fracciones en el lado derecho.",
+                    "expression": "-2x < 9/2 - 1/2"
+                  },
+                  {
+                    "label": "Simplificar la resta de fracciones",
+                    "text": "Efectuamos la resta con igual denominador: 9/2 - 1/2 = 8/2, lo cual simplifica a 4.",
+                    "expression": "-2x < 4"
+                  },
+                  {
+                    "label": "Dividir entre el coeficiente negativo",
+                    "text": "Dividimos ambos lados entre -2. Dado que dividimos entre un número racional negativo, invertimos el sentido de la desigualdad de menor que (<) a mayor que (>).",
+                    "expression": "x > 4 / (-2)"
+                  },
+                  {
+                    "label": "Calcular la solución final",
+                    "text": "Resolvemos la división entre enteros para obtener el valor límite del intervalo solución.",
+                    "expression": "x > -2"
+                  }
+                ],
+                "final_answer": "x > -2, correspondiente al intervalo abierto (-2, +infinito)."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b04",
+                "role": "COMMON_MISTAKE",
+                "text": "Un error común es mantener el mismo sentido de la desigualdad al dividir entre -2 y escribir x < -2. Si probáramos x = -3 (que cumple x < -2) en la inecuación original, obtendríamos -2(-3) + 1/2 = 13/2 = 6.5, lo cual no es menor que 9/2 (4.5), demostrando que la solución fallaría."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b05",
+                "role": "SUMMARY",
+                "text": "Siempre que multipliques o dividas ambos miembros de una inecuación por un número negativo, debes invertir el sentido de la relación de orden para conservar la veracidad del conjunto solución."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Resuelve en el conjunto de los números racionales la siguiente inecuación de primer grado: -(1/3)x + 2 <= 3. Aplica las propiedades aditivas y multiplicativas para determinar el conjunto solución.\n\n¿Cuál es el conjunto solución de la inecuación -(1/3)x + 2 <= 3?",
+            "hints": [
+              "Empieza restando 2 en ambos lados de la inecuación para dejar solo el término con fracción.",
+              "Para despejar x, multiplica ambos miembros por -3 y pon atención a lo que ocurre con el símbolo menor o igual."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el conjunto solución de la inecuación -(1/3)x + 2 <= 3?",
+              "options": [
+                {
+                  "option_id": "opt_correct",
+                  "text": "x >= -3",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Al restar 2 queda -(1/3)x <= 1. Luego, al multiplicar ambos lados por -3 para despejar x, el sentido de la desigualdad se invierte, resultando x >= -3.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_no_reverse",
+                  "text": "x <= -3",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Despejaste algebraicamente multiplicando por -3, pero omitiste invertir el sentido de la desigualdad de menor o igual a mayor o igual.",
+                  "misconception_type": "INEQUALITY_SIGN_NOT_REVERSED"
+                },
+                {
+                  "option_id": "opt_single_value",
+                  "text": "x = -3",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Trataste la inecuación como una ecuación ordinaria. Una inecuación define un intervalo continuo con infinitas soluciones racionales, no un solo valor.",
+                  "misconception_type": "INEQUALITY_AS_EQUATION"
+                },
+                {
+                  "option_id": "opt_sign_error",
+                  "text": "x >= 3",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Invertiste la desigualdad pero cometiste un error de signo al multiplicar 1 por -3, obteniendo un valor positivo incorrecto.",
+                  "misconception_type": "NEGATIVE_SIGN_ERROR"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_error_despeje",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Se ha producido el error: {student_error}. Considera la regla: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_guia_socratica",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para comprender el {concept}, reflexiona sobre: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_02_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve en el conjunto de los números racionales la siguiente inecuación de primer grado: -(1/3)x + 2 <= 3. Aplica las propiedades aditivas y multiplicativas para determinar el conjunto solución."
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_02_02_b02",
+                "rubric": {
+                  "question_prompt": "¿Cuál es el conjunto solución de la inecuación -(1/3)x + 2 <= 3?",
+                  "options": [
+                    {
+                      "option_id": "opt_correct",
+                      "text": "x >= -3",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Correcto. Al restar 2 queda -(1/3)x <= 1. Luego, al multiplicar ambos lados por -3 para despejar x, el sentido de la desigualdad se invierte, resultando x >= -3.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_no_reverse",
+                      "text": "x <= -3",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Despejaste algebraicamente multiplicando por -3, pero omitiste invertir el sentido de la desigualdad de menor o igual a mayor o igual.",
+                      "misconception_type": "INEQUALITY_SIGN_NOT_REVERSED"
+                    },
+                    {
+                      "option_id": "opt_single_value",
+                      "text": "x = -3",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Trataste la inecuación como una ecuación ordinaria. Una inecuación define un intervalo continuo con infinitas soluciones racionales, no un solo valor.",
+                      "misconception_type": "INEQUALITY_AS_EQUATION"
+                    },
+                    {
+                      "option_id": "opt_sign_error",
+                      "text": "x >= 3",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Invertiste la desigualdad pero cometiste un error de signo al multiplicar 1 por -3, obteniendo un valor positivo incorrecto.",
+                      "misconception_type": "NEGATIVE_SIGN_ERROR"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Refuerzo: inversión del sentido de la desigualdad con números negativos",
+      "node_type": "REMEDIATION",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "resolucion_inecuaciones_q",
+      "mastery_threshold": 0.6,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Al resolver inecuaciones en el conjunto de los números racionales, operar con números negativos exige una atención especial en la relación de orden.\n\nEn la recta numérica, un número es menor que otro cuando se encuentra situado a su izquierda. Por ejemplo, la relación 2 < 5 es verdadera porque 2 está a la izquierda de 5. Al multiplicar ambos números por -1, sus posiciones se trasladan simétricamente hacia el lado opuesto del cero: 2 se transforma en -2 y 5 se convierte en -5. En la recta numérica adjunta se aprecia con claridad que -5 queda a la izquierda de -2, por lo que ahora -5 < -2, lo que equivale a decir que -2 > -5.\n\nLa recta numérica muestra los valores 2 y 5 a la derecha del cero, cumpliendo 2 menor que 5. Al multiplicarlos por menos uno, aparecen -2 y -5 a la izquierda del cero, evidenciando que -5 está a la izquierda de -2, por lo que -2 es mayor que -5.\n\nPropiedad de la inversión del sentido: al multiplicar o dividir ambos miembros de una desigualdad por un mismo número racional negativo, las distancias al cero se proyectan en la dirección opuesta, obligando a cambiar el sentido del signo de orden (de menor que < a mayor que >, o de menor o igual ≤ a mayor o igual ≥) para preservar la veracidad matemática de la afirmación.\n\nEn síntesis, siempre que multipliques o dividas una inecuación por un valor racional negativo, debes invertir el sentido de la desigualdad para mantener el orden correcto de su conjunto solución en la recta numérica.",
+            "hints": [
+              "Observa cuál de los dos números negativos está más cerca del cero en la recta numérica."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_remediacion_signo",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Al operar la inecuación ocurrió que {student_error}. Ten presente que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b01",
+                "role": "INTRO",
+                "text": "Al resolver inecuaciones en el conjunto de los números racionales, operar con números negativos exige una atención especial en la relación de orden."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b02",
+                "role": "EXPLANATION",
+                "text": "En la recta numérica, un número es menor que otro cuando se encuentra situado a su izquierda. Por ejemplo, la relación 2 < 5 es verdadera porque 2 está a la izquierda de 5. Al multiplicar ambos números por -1, sus posiciones se trasladan simétricamente hacia el lado opuesto del cero: 2 se transforma en -2 y 5 se convierte en -5. En la recta numérica adjunta se aprecia con claridad que -5 queda a la izquierda de -2, por lo que ahora -5 < -2, lo que equivale a decir que -2 > -5."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_03_01_b03",
+                "spec": {
+                  "kind": "NUMBER_LINE",
+                  "spec_version": 1,
+                  "x_min": -6.0,
+                  "x_max": 6.0,
+                  "tick_step": 1.0,
+                  "points": [
+                    {
+                      "value": -5.0,
+                      "label": "-5",
+                      "filled": true
+                    },
+                    {
+                      "value": -2.0,
+                      "label": "-2",
+                      "filled": true
+                    },
+                    {
+                      "value": 2.0,
+                      "label": "2",
+                      "filled": true
+                    },
+                    {
+                      "value": 5.0,
+                      "label": "5",
+                      "filled": true
+                    }
+                  ],
+                  "intervals": [],
+                  "jumps": [],
+                  "accessibility": {
+                    "alt_text": "Recta numérica con puntos señalados en -5, -2, 2 y 5.",
+                    "long_description": "La recta numérica muestra los valores 2 y 5 a la derecha del cero, cumpliendo 2 menor que 5. Al multiplicarlos por menos uno, aparecen -2 y -5 a la izquierda del cero, evidenciando que -5 está a la izquierda de -2, por lo que -2 es mayor que -5."
+                  }
+                }
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b04",
+                "role": "DEFINITION",
+                "text": "Propiedad de la inversión del sentido: al multiplicar o dividir ambos miembros de una desigualdad por un mismo número racional negativo, las distancias al cero se proyectan en la dirección opuesta, obligando a cambiar el sentido del signo de orden (de menor que < a mayor que >, o de menor o igual ≤ a mayor o igual ≥) para preservar la veracidad matemática de la afirmación."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b05",
+                "role": "SUMMARY",
+                "text": "En síntesis, siempre que multipliques o dividas una inecuación por un valor racional negativo, debes invertir el sentido de la desigualdad para mantener el orden correcto de su conjunto solución en la recta numérica."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Punto de control: aplicación integral de inecuaciones en Q",
+      "node_type": "CHECKPOINT",
+      "bloom_level": "APPLY",
+      "concept_key": "evaluacion_inecuaciones_q",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_01",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Resuelve la siguiente inecuación en el conjunto de los números racionales:\n-1/2 x + 3/4 <= 7/4\n\nDetermina su conjunto solución y su representación geométrica en la recta numérica.\n\n¿Cuál es el conjunto solución de la inecuación y cómo se representa en la recta numérica?",
+            "hints": [
+              "Resta 3/4 en ambos lados de la desigualdad antes de despejar la incógnita.",
+              "Observa el coeficiente de x: al ser un número racional negativo (-1/2), ¿qué ocurre con el sentido de la desigualdad al multiplicar o dividir ambos miembros por él?"
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el conjunto solución de la inecuación y cómo se representa en la recta numérica?",
+              "options": [
+                {
+                  "option_id": "opt_correct",
+                  "text": "x >= -2, que corresponde a un punto cerrado en -2 y una semirrecta sombreada hacia la derecha.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Al restar 3/4 en ambos miembros se obtiene -1/2 x <= 1. Al multiplicar ambos miembros por -2 (o dividir entre -1/2), el sentido de la desigualdad se invierte a >=, dando como solución x >= -2. En la recta numérica esto se representa con un punto relleno en -2 y la región hacia el infinito positivo.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_no_reverse",
+                  "text": "x <= -2, que corresponde a un punto cerrado en -2 y una semirrecta sombreada hacia la izquierda.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se operaron las fracciones correctamente pero se omitió invertir el sentido de la desigualdad al multiplicar o dividir por el número racional negativo -1/2.",
+                  "misconception_type": "INEQUALITY_SIGN_NOT_REVERSED"
+                },
+                {
+                  "option_id": "opt_sign_error",
+                  "text": "x >= 2, que corresponde a un punto cerrado en 2 y una semirrecta sombreada hacia la derecha.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se invirtió el sentido de la relación pero se cometió un error de signo al dividir 1 entre -1/2, obteniendo 2 positivo en vez de -2.",
+                  "misconception_type": "NEGATIVE_SIGN_ERROR"
+                },
+                {
+                  "option_id": "opt_equation",
+                  "text": "x = -2, que corresponde a un único punto aislado sobre el valor -2 en la recta.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se trató la inecuación como si fuese una ecuación con solución única, ignorando que una inecuación representa un intervalo con infinitos valores racionales que satisfacen la relación.",
+                  "misconception_type": "INEQUALITY_AS_EQUATION"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_eval_remediation",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Se ha detectado el siguiente error: {student_error}. Recuerda que {rule}. Para rectificar tu solución, considera: {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_eval_correct",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "¡Excelente dominio de {concept}! Has aplicado correctamente que {rule}.",
+                "variables": [
+                  "concept",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_01_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve la siguiente inecuación en el conjunto de los números racionales:\n-1/2 x + 3/4 <= 7/4\n\nDetermina su conjunto solución y su representación geométrica en la recta numérica."
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_04_01_b02",
+                "rubric": {
+                  "question_prompt": "¿Cuál es el conjunto solución de la inecuación y cómo se representa en la recta numérica?",
+                  "options": [
+                    {
+                      "option_id": "opt_correct",
+                      "text": "x >= -2, que corresponde a un punto cerrado en -2 y una semirrecta sombreada hacia la derecha.",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Al restar 3/4 en ambos miembros se obtiene -1/2 x <= 1. Al multiplicar ambos miembros por -2 (o dividir entre -1/2), el sentido de la desigualdad se invierte a >=, dando como solución x >= -2. En la recta numérica esto se representa con un punto relleno en -2 y la región hacia el infinito positivo.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_no_reverse",
+                      "text": "x <= -2, que corresponde a un punto cerrado en -2 y una semirrecta sombreada hacia la izquierda.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se operaron las fracciones correctamente pero se omitió invertir el sentido de la desigualdad al multiplicar o dividir por el número racional negativo -1/2.",
+                      "misconception_type": "INEQUALITY_SIGN_NOT_REVERSED"
+                    },
+                    {
+                      "option_id": "opt_sign_error",
+                      "text": "x >= 2, que corresponde a un punto cerrado en 2 y una semirrecta sombreada hacia la derecha.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se invirtió el sentido de la relación pero se cometió un error de signo al dividir 1 entre -1/2, obteniendo 2 positivo en vez de -2.",
+                      "misconception_type": "NEGATIVE_SIGN_ERROR"
+                    },
+                    {
+                      "option_id": "opt_equation",
+                      "text": "x = -2, que corresponde a un único punto aislado sobre el valor -2 en la recta.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se trató la inecuación como si fuese una ecuación con solución única, ignorando que una inecuación representa un intervalo con infinitos valores racionales que satisfacen la relación.",
+                      "misconception_type": "INEQUALITY_AS_EQUATION"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": {
+        "operator": "LT",
+        "mastery_value": 0.6
+      }
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_03",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+/* ---------------------------------------------------------------- modales */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: rgba(16, 24, 40, 0.5);
+}
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(600px, 100%);
+  max-height: 88vh;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.modal--sm { width: min(460px, 100%); }
+.modal--lg { width: min(900px, 100%); }
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+.modal__close {
+  background: none;
+  border: 0;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.modal__close:hover { color: var(--text); }
+.modal__body { padding: var(--space-5); overflow-y: auto; }
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+/* ---------------------------------------------------------------- avisos flotantes */
+/* Arriba: abajo taparía las acciones de la barra de decisión fija. */
+.toast-region {
+  position: fixed;
+  right: var(--space-5);
+  top: var(--space-4);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(420px, calc(100vw - 32px));
+}
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--info);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.toast--ok { border-left-color: var(--ok); }
+.toast--warn { border-left-color: var(--warn); }
+.toast--danger { border-left-color: var(--danger); }
+.toast--info { border-left-color: var(--info); }
+.toast__body { flex: 1 1 auto; min-width: 0; }
+.toast__body strong { display: block; font-size: 13.5px; }
+.toast__body p { margin-top: 2px; font-size: 12.5px; color: var(--text-muted); }
+.toast__body ul { margin: 4px 0 0 16px; font-size: 12.5px; color: var(--text-muted); }
+.toast__close {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+.toast__close:hover { color: var(--text); }
+
+/* ------------------------------------------------------------- cambios de versión (D-07) */
+.diff-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: var(--space-2);
+  font-size: 14px;
+}
+.diff-list li { color: var(--text); }
+
+/* ------------------------------------------------------------- planificación (Fase 3) */
+.flow-card__type { font-size: 12px; color: var(--text-muted); }
+.flow-card__chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.flow-card__chips .tag { font-size: 11.5px; padding: 1px 6px; }
+
+/* ------------------------------------------------------- contenido enriquecido (RF-28) */
+.rich-plot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+.rich-plot__canvas {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.rich-plot__caption { font-size: 12.5px; color: var(--text-muted); }
+.rich-plot__equations {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.rich-plot__series-label { color: var(--text-muted); }
+.rich-plot__controls { display: grid; gap: var(--space-3); }
+.rich-plot__control {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.rich-plot__control legend {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.rich-plot__control label { font-size: 12.5px; color: var(--text-muted); }
+.rich-plot__control input[type='range'] { width: 100%; max-width: 320px; }
+
+/* Solo visible para lectores de pantalla. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Visualizaciones de ADR-014 §6: recta numérica, simulación y diagrama de bloques */
+.rich-visual { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; }
+.rich-visual__svg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.rich-visual__axis { stroke: var(--text-muted); stroke-width: 1.5; }
+.rich-visual__tick { font-size: 12px; fill: var(--text-muted); }
+.rich-visual__label { font-size: 13px; fill: var(--text); }
+.rich-visual__interval { stroke: var(--primary); stroke-width: 6; stroke-linecap: butt; opacity: 0.55; }
+.rich-visual__end { fill: var(--primary); stroke: var(--primary); stroke-width: 2; }
+.rich-visual__interval-arrow { fill: var(--primary); opacity: 0.8; }
+.rich-visual__end--open, .rich-visual__point--open { fill: var(--surface); }
+.rich-visual__point { fill: var(--danger); stroke: var(--danger); stroke-width: 2; }
+.rich-visual__jump { fill: none; stroke: var(--violet); stroke-width: 2; }
+.rich-visual__cart { fill: var(--primary-soft); stroke: var(--primary); stroke-width: 2; }
+.rich-visual__force { stroke: var(--danger); stroke-width: 4; }
+.rich-visual__force-head { fill: var(--danger); }
+.rich-visual__fluid { fill: var(--info-soft); }
+.rich-visual__tank { fill: none; stroke: var(--text-muted); stroke-width: 3; }
+.rich-visual__result { margin: 0; font-weight: 600; }
+.rich-visual__edge { stroke: var(--text-muted); stroke-width: 1.8; }
+.rich-visual__arrow { fill: var(--text-muted); }
+.rich-visual__node { fill: var(--surface-muted); stroke: var(--border-strong); stroke-width: 1.5; }
+.rich-visual__node--start, .rich-visual__node--end { fill: var(--ok-soft); stroke: var(--ok); }
+.rich-visual__node--decision { fill: var(--warn-soft); stroke: var(--warn); }
+.rich-visual__node-text { font-size: 12.5px; fill: var(--text); }
+
+/* Espacios de imagen de un recurso (ADR-015) */
+.media-slot {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.media-slot--compact { padding: var(--space-2); background: transparent; border-color: #f0dcb6; }
+.media-slot__preview {
+  flex: 0 0 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+}
+.media-slot__preview img { width: 100%; height: 100%; object-fit: contain; }
+.media-slot__empty { font-size: 28px; opacity: 0.6; }
+.media-slot__request { margin: 0; font-size: 12.5px; }
+.media-slot__request .field__label { display: block; }
+
+/* =============================================================== ayudas contextuales (tooltips) */
+/* La envoltura recibe el ratón aunque el botón esté deshabilitado (un control deshabilitado no emite eventos). */
+.tooltip-anchor { display: inline-flex; }
+.tooltip-anchor--block { display: flex; }
+.tooltip-anchor--block > * { flex: 1; }
+.tooltip-anchor > :disabled { pointer-events: none; }
+/* Se dibuja en el body con posición fija (Tooltip.tsx): ningún contenedor con desplazamiento lo recorta. */
+.tooltip {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.tooltip--open { visibility: visible; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .tooltip { transition: none; } }
+
+/* Ícono «ⓘ» junto a una etiqueta: va fuera del <label> para no etiquetar el botón con el texto del campo. */
+.field__label-row { display: flex; align-items: center; }
+.info-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: italic 700 11px/1 Georgia, serif;
+  cursor: help;
+  vertical-align: middle;
+}
+.info-tip:hover, .info-tip:focus-visible { border-color: var(--primary); color: var(--primary); }
+.info-tip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

@@ -1,0 +1,832 @@
+{
+  "bundle_id": "6add4cb9-9390-4513-a3ca-9a69a1f92948",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Sistemas de ecuaciones lineales 2x2: modelización, resolución y análisis contextual",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_10MO",
+    "learning_objective": "Plantear y resolver problemas de texto mediante sistemas de dos ecuaciones lineales con dos incógnitas, interpretando y juzgando la validez de la solución en contexto.",
+    "bloom_target": "ANALYZE",
+    "rag_source_references": [
+      "M.4.1.56",
+      "M.4.1.55",
+      "M.4.1.20"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Traducción de enunciados verbales a sistemas 2x2",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "traduccion_lenguaje_algebraico_sistemas",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_01",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Imagina que visitas dos papelerías con compras combinadas. En la primera tienda adquieres 2 cuadernos y 3 lápices, pagando exactamente 8 dólares. En la segunda tienda, con idénticos precios por artículo, compras 1 cuaderno y 4 lápices por un total de 9 dólares. Cada compra actúa como una balanza en equilibrio perfecto: la combinación de artículos en un platillo tiene exactamente el mismo valor monetario que las monedas del otro platillo.\n\nEn álgebra, cuando desconocemos los precios unitarios de ambos artículos, asignamos una variable a cada magnitud: la letra x para el costo de un cuaderno y la letra y para el de un lápiz. Las dos compras no son situaciones aisladas, sino restricciones que deben cumplirse a la vez con los mismos valores de x y de y. La primera compra se escribe 2x + 3y = 8 y la segunda compra x + 4y = 9, formando un sistema de ecuaciones simultáneas.",
+            "hints": [
+              "Identifica las dos cantidades numéricas desconocidas antes de armar las expresiones de cada plato."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_analogy_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Recuerda que {concept}. ¿Qué representa cada plato en {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b01",
+                "role": "CONTEXT",
+                "text": "Imagina que visitas dos papelerías con compras combinadas. En la primera tienda adquieres 2 cuadernos y 3 lápices, pagando exactamente 8 dólares. En la segunda tienda, con idénticos precios por artículo, compras 1 cuaderno y 4 lápices por un total de 9 dólares. Cada compra actúa como una balanza en equilibrio perfecto: la combinación de artículos en un platillo tiene exactamente el mismo valor monetario que las monedas del otro platillo."
+              },
+              {
+                "kind": "MEDIA",
+                "block_id": "art_01_01_b02",
+                "media_kind": "IMAGE",
+                "request": {
+                  "description": "Dos balanzas de dos platillos en equilibrio horizontal: la balanza superior equilibra 2 cuadernos y 3 lápices con 8 monedas de un dólar; la balanza inferior equilibra 1 cuaderno y 4 lápices con 9 monedas de un dólar.",
+                  "purpose": "Representar de forma intuitiva dos situaciones de compra simultáneas con los mismos costos desconocidos."
+                },
+                "accessibility": {
+                  "alt_text": "Dos balanzas en equilibrio que relacionan cuadernos y lápices con monedas de un dólar.",
+                  "long_description": "La imagen muestra dos balanzas de platillos niveladas. En la balanza superior, el platillo izquierdo contiene dos cuadernos y tres lápices, y el platillo derecho contiene ocho monedas de un dólar. En la balanza inferior, el platillo izquierdo contiene un cuaderno y cuatro lápices, equilibrados con nueve monedas de un dólar a la derecha. Los cuadernos y lápices de ambas balanzas comparten el mismo precio individual."
+                },
+                "asset": null
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b03",
+                "role": "EXPLANATION",
+                "text": "En álgebra, cuando desconocemos los precios unitarios de ambos artículos, asignamos una variable a cada magnitud: la letra x para el costo de un cuaderno y la letra y para el de un lápiz. Las dos compras no son situaciones aisladas, sino restricciones que deben cumplirse a la vez con los mismos valores de x y de y. La primera compra se escribe 2x + 3y = 8 y la segunda compra x + 4y = 9, formando un sistema de ecuaciones simultáneas."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_02",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "En diversas situaciones de la vida cotidiana intervienen dos magnitudes que no conocemos pero que se relacionan mediante dos condiciones numéricas diferentes.\n\nUn sistema de dos ecuaciones lineales con dos incógnitas (sistema 2x2) es un conjunto de dos igualdades de primer grado que deben cumplirse simultáneamente. Cada incógnita (comúnmente x e y) representa un valor numérico específico por determinar, no el nombre o etiqueta de un objeto. Una solución del sistema es un par de valores (x, y) que satisface ambas igualdades a la vez.\n\nPara traducir un problema verbal a un sistema 2x2 se sigue una ruta ordenada de tres fases: nombrar las incógnitas precisando su significado y unidad de medida, plantear la primera ecuación a partir de la primera condición del texto, y plantear la segunda ecuación a partir de la segunda restricción. El siguiente diagrama de bloques ilustra esta secuencia paso a paso.\n\nEl diagrama encadena cuatro pasos de izquierda a derecha: primero, definir las incógnitas con sus unidades; segundo, escribir la primera ecuación lineal; tercero, escribir la segunda ecuación lineal independiente; y cuarto, ensamblar ambas en un único sistema 2x2 simultáneo.\n\nDefinir con precisión matemática qué representa cada incógnita evita tratarlas como simples etiquetas y garantiza que las dos ecuaciones describan cantidades medibles y compatibles.",
+            "hints": [
+              "Asegúrate de que cada letra represente una cantidad numérica y no solo la inicial de un objeto."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_theory_01",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Ten cuidado con {student_error}. Recuerda que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b01",
+                "role": "INTRO",
+                "text": "En diversas situaciones de la vida cotidiana intervienen dos magnitudes que no conocemos pero que se relacionan mediante dos condiciones numéricas diferentes."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b02",
+                "role": "DEFINITION",
+                "text": "Un sistema de dos ecuaciones lineales con dos incógnitas (sistema 2x2) es un conjunto de dos igualdades de primer grado que deben cumplirse simultáneamente. Cada incógnita (comúnmente x e y) representa un valor numérico específico por determinar, no el nombre o etiqueta de un objeto. Una solución del sistema es un par de valores (x, y) que satisface ambas igualdades a la vez."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b03",
+                "role": "EXPLANATION",
+                "text": "Para traducir un problema verbal a un sistema 2x2 se sigue una ruta ordenada de tres fases: nombrar las incógnitas precisando su significado y unidad de medida, plantear la primera ecuación a partir de la primera condición del texto, y plantear la segunda ecuación a partir de la segunda restricción. El siguiente diagrama de bloques ilustra esta secuencia paso a paso."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_01_02_b04",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "paso1",
+                      "label": "1. Definir incógnitas con magnitud y unidad (x, y)",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "paso2",
+                      "label": "2. Traducir primera condición a una ecuación",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso3",
+                      "label": "3. Traducir segunda condición a otra ecuación",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso4",
+                      "label": "4. Formar el sistema lineal 2x2 simultáneo",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "paso1",
+                      "target": "paso2",
+                      "label": "relación 1"
+                    },
+                    {
+                      "source": "paso2",
+                      "target": "paso3",
+                      "label": "relación 2"
+                    },
+                    {
+                      "source": "paso3",
+                      "target": "paso4",
+                      "label": "unión simultánea"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama de flujo lineal con cuatro etapas para traducir problemas a sistemas de ecuaciones 2x2.",
+                    "long_description": "El diagrama encadena cuatro pasos de izquierda a derecha: primero, definir las incógnitas con sus unidades; segundo, escribir la primera ecuación lineal; tercero, escribir la segunda ecuación lineal independiente; y cuarto, ensamblar ambas en un único sistema 2x2 simultáneo."
+                  }
+                }
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b05",
+                "role": "SUMMARY",
+                "text": "Definir con precisión matemática qué representa cada incógnita evita tratarlas como simples etiquetas y garantiza que las dos ecuaciones describan cantidades medibles y compatibles."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Resolución algebraica de sistemas lineales 2x2",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "resolucion_algebraica_sistemas_2x2",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve por el método de eliminación (reducción) el siguiente sistema de ecuaciones lineales 2x2:\nEcuación 1: 2x + 3y = 8\nEcuación 2: x + 4y = 9\n\nMultiplicar para igualar coeficientes opuestos: Multiplicamos la segunda ecuación por -2 para que el término en x sea -2x y se anule con el 2x de la primera ecuación. Es indispensable multiplicar cada término de ambos lados.\n-2(x + 4y) = -2(9) => -2x - 8y = -18\nSumar miembro a miembro para eliminar una incógnita: Sumamos verticalmente la primera ecuación con la ecuación transformada. Los términos con x se cancelan: (2x - 2x) + (3y - 8y) = 8 + (-18).\n-5y = -10\nDespejar la primera incógnita: Dividimos ambos lados entre -5, recordando que la división entre dos números negativos da un resultado positivo.\ny = -10 / -5 => y = 2\nSustituir para hallar la segunda incógnita: Reemplazamos y = 2 en la ecuación original x + 4y = 9 para calcular el valor de x.\nx + 4(2) = 9 => x + 8 = 9 => x = 1\nComprobar la solución en ambas ecuaciones: Sustituimos el par (1, 2) en las dos ecuaciones iniciales para confirmar que ambas igualdades se cumplan: 2(1) + 3(2) = 8 y 1 + 4(2) = 9.\n2 + 6 = 8 y 1 + 8 = 9\nResultado: El par ordenado solución del sistema es (x = 1, y = 2).\n\nDos tropiezos usuales son: olvidar cambiar el signo de todos los términos al multiplicar por un factor negativo (provocando errores de signo en la eliminación) y detenerse tras encontrar el valor de y = 2, omitiendo calcular la segunda incógnita x para completar el par ordenado.\n\nLa solución completa de un sistema 2x2 requiere el valor de ambas incógnitas. El método de reducción elimina una variable mediante combinaciones algebraicas cuidadosas con los signos, permitiendo despejar una incógnita y hallar luego la restante.",
+            "hints": [
+              "Al multiplicar una ecuación por un número negativo, cambia el signo de cada uno de sus términos en ambos miembros.",
+              "Recuerda que una solución de un sistema 2x2 siempre está formada por dos valores: uno para x y otro para y."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_mult_sign",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Ocurrió el error {student_error}. Recuerda que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve por el método de eliminación (reducción) el siguiente sistema de ecuaciones lineales 2x2:\nEcuación 1: 2x + 3y = 8\nEcuación 2: x + 4y = 9"
+              },
+              {
+                "kind": "STEPS",
+                "block_id": "art_02_01_b02",
+                "steps": [
+                  {
+                    "label": "Multiplicar para igualar coeficientes opuestos",
+                    "text": "Multiplicamos la segunda ecuación por -2 para que el término en x sea -2x y se anule con el 2x de la primera ecuación. Es indispensable multiplicar cada término de ambos lados.",
+                    "expression": "-2(x + 4y) = -2(9) => -2x - 8y = -18"
+                  },
+                  {
+                    "label": "Sumar miembro a miembro para eliminar una incógnita",
+                    "text": "Sumamos verticalmente la primera ecuación con la ecuación transformada. Los términos con x se cancelan: (2x - 2x) + (3y - 8y) = 8 + (-18).",
+                    "expression": "-5y = -10"
+                  },
+                  {
+                    "label": "Despejar la primera incógnita",
+                    "text": "Dividimos ambos lados entre -5, recordando que la división entre dos números negativos da un resultado positivo.",
+                    "expression": "y = -10 / -5 => y = 2"
+                  },
+                  {
+                    "label": "Sustituir para hallar la segunda incógnita",
+                    "text": "Reemplazamos y = 2 en la ecuación original x + 4y = 9 para calcular el valor de x.",
+                    "expression": "x + 4(2) = 9 => x + 8 = 9 => x = 1"
+                  },
+                  {
+                    "label": "Comprobar la solución en ambas ecuaciones",
+                    "text": "Sustituimos el par (1, 2) en las dos ecuaciones iniciales para confirmar que ambas igualdades se cumplan: 2(1) + 3(2) = 8 y 1 + 4(2) = 9.",
+                    "expression": "2 + 6 = 8 y 1 + 8 = 9"
+                  }
+                ],
+                "final_answer": "El par ordenado solución del sistema es (x = 1, y = 2)."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b03",
+                "role": "COMMON_MISTAKE",
+                "text": "Dos tropiezos usuales son: olvidar cambiar el signo de todos los términos al multiplicar por un factor negativo (provocando errores de signo en la eliminación) y detenerse tras encontrar el valor de y = 2, omitiendo calcular la segunda incógnita x para completar el par ordenado."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b04",
+                "role": "SUMMARY",
+                "text": "La solución completa de un sistema 2x2 requiere el valor de ambas incógnitas. El método de reducción elimina una variable mediante combinaciones algebraicas cuidadosas con los signos, permitiendo despejar una incógnita y hallar luego la restante."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Aplica el método de reducción algebraica para resolver el siguiente sistema de ecuaciones lineales 2x2:\nEcuación 1: 2x + y = 11\nEcuación 2: 2x - 3y = -1\n\n¿Cuál es el par ordenado (x, y) que satisface simultáneamente ambas ecuaciones del sistema?",
+            "hints": [
+              "Ambas ecuaciones tienen el término 2x; para cancelarlo mediante una resta, ten presente que restar un término negativo equivale a sumar: y - (-3y) y 11 - (-1).",
+              "Una vez calculado el valor de y, reemplázalo en cualquiera de las ecuaciones originales para despejar el valor de x."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el par ordenado (x, y) que satisface simultáneamente ambas ecuaciones del sistema?",
+              "options": [
+                {
+                  "option_id": "opt_correct",
+                  "text": "x = 4, y = 3",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Al restar la segunda ecuación de la primera respetando la ley de signos: y - (-3y) = 4y y 11 - (-1) = 12, lo que resulta en y = 3. Al sustituir en 2x + 3 = 11, se obtiene x = 4.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_sign_error",
+                  "text": "x = 8, y = -5",
+                  "is_correct": false,
+                  "pedagogical_explanation": "No se distribuyó el signo negativo al restar la segunda ecuación: se calculó y - 3y = -2y y 11 - 1 = 10 en lugar de sumar los opuestos y - (-3y) y 11 - (-1).",
+                  "misconception_type": "ELIMINATION_SIGN_ERROR"
+                },
+                {
+                  "option_id": "opt_one_var",
+                  "text": "x = 4",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Determinaste únicamente el valor de x; resolver un sistema de ecuaciones lineales 2x2 exige encontrar el par ordenado completo con los valores de ambas variables.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_practice_sign",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Se identificó: {student_error}. Ten en cuenta que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_practice_pair",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para consolidar {concept}, reflexiona: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_02_b01",
+                "role": "PROBLEM",
+                "text": "Aplica el método de reducción algebraica para resolver el siguiente sistema de ecuaciones lineales 2x2:\nEcuación 1: 2x + y = 11\nEcuación 2: 2x - 3y = -1"
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_02_02_b02",
+                "rubric": {
+                  "question_prompt": "¿Cuál es el par ordenado (x, y) que satisface simultáneamente ambas ecuaciones del sistema?",
+                  "options": [
+                    {
+                      "option_id": "opt_correct",
+                      "text": "x = 4, y = 3",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Correcto. Al restar la segunda ecuación de la primera respetando la ley de signos: y - (-3y) = 4y y 11 - (-1) = 12, lo que resulta en y = 3. Al sustituir en 2x + 3 = 11, se obtiene x = 4.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_sign_error",
+                      "text": "x = 8, y = -5",
+                      "is_correct": false,
+                      "pedagogical_explanation": "No se distribuyó el signo negativo al restar la segunda ecuación: se calculó y - 3y = -2y y 11 - 1 = 10 en lugar de sumar los opuestos y - (-3y) y 11 - (-1).",
+                      "misconception_type": "ELIMINATION_SIGN_ERROR"
+                    },
+                    {
+                      "option_id": "opt_one_var",
+                      "text": "x = 4",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Determinaste únicamente el valor de x; resolver un sistema de ecuaciones lineales 2x2 exige encontrar el par ordenado completo con los valores de ambas variables.",
+                      "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Remediación en operaciones con signos y despeje de incógnitas",
+      "node_type": "REMEDIATION",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "resolucion_algebraica_sistemas_2x2",
+      "mastery_threshold": 0.6,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve el siguiente sistema de ecuaciones lineales 2x2 mediante el método de eliminación, prestando atención a la distribución de signos y asegurando el cálculo del par ordenado completo:\nEcuación 1: 3x + 2y = 13\nEcuación 2: x + 2y = 7\n\nSecuencia encadenada de cinco fases: primero multiplicar por -1, segundo distribuir el signo en ambos miembros, tercero sumar verticalmente para cancelar una incógnita, cuarto despejar x, y quinto sustituir x para hallar y completando el par ordenado.\n\nMultiplicar la segunda ecuación por -1: Para que los coeficientes de y sean opuestos (2 y -2), multiplicamos la Ecuación 2 completa por -1. Debemos distribuir el signo negativo tanto al binomio de la izquierda como al número de la derecha.\n-1 * (x + 2y) = -1 * 7 => -x - 2y = -7\nSumar verticalmente ambas ecuaciones: Sumamos miembro a miembro la Ecuación 1 y la ecuación transformada. Los términos con y se cancelan porque 2y - 2y = 0.\n(3x - x) + (2y - 2y) = 13 + (-7) => 2x = 6\nDespejar la primera incógnita: Dividimos ambos lados entre el coeficiente 2 para obtener el valor de x.\nx = 6 / 2 => x = 3\nSustituir para hallar la segunda incógnita: Un sistema 2x2 no termina con una sola variable. Sustituimos x = 3 en la Ecuación 2 original para encontrar el valor de y.\n3 + 2y = 7 => 2y = 7 - 3 => 2y = 4 => y = 2\nVerificar la solución en el sistema original: Comprobamos que el par (3, 2) satisfaga ambas igualdades: 3(3) + 2(2) = 9 + 4 = 13 y 3 + 2(2) = 3 + 4 = 7.\n(x, y) = (3, 2)\nResultado: x = 3, y = 2\n\nExisten dos errores muy comunes en este procedimiento: primero, cambiar el signo solo al primer término y escribir -x + 2y = 7, lo que impide eliminar la variable; segundo, detenerse tras encontrar x = 3 sin calcular el valor de y, olvidando que la respuesta a un sistema 2x2 siempre debe ser el par ordenado (x, y).\n\nPara eliminar una incógnita con seguridad, distribuye rigurosamente el signo negativo en todos los términos de ambos miembros y concluye siempre calculando el valor de ambas incógnitas.",
+            "hints": [
+              "Asegúrate de multiplicar cada término del lado izquierdo y del lado derecho por el factor negativo.",
+              "Recuerda que la solución de un sistema con dos incógnitas siempre requiere determinar los valores de ambas variables."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_rem_signos",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Observamos que {student_error}. Recuerda que {rule}. ¿Qué obtienes al revisar {guiding_question}?",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_rem_completitud",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "¡Excelente trabajo con {concept}! Aplicaste correctamente {rule} para obtener la solución completa.",
+                "variables": [
+                  "concept",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve el siguiente sistema de ecuaciones lineales 2x2 mediante el método de eliminación, prestando atención a la distribución de signos y asegurando el cálculo del par ordenado completo:\nEcuación 1: 3x + 2y = 13\nEcuación 2: x + 2y = 7"
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_03_01_b02",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "paso1",
+                      "label": "Multiplicar la ecuación por -1",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "paso2",
+                      "label": "Distribuir el signo negativo a cada término",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso3",
+                      "label": "Sumar miembro a miembro para anular y",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso4",
+                      "label": "Despejar la incógnita x",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso5",
+                      "label": "Sustituir x para hallar y en el par (x, y)",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "paso1",
+                      "target": "paso2",
+                      "label": "cambio de signo"
+                    },
+                    {
+                      "source": "paso2",
+                      "target": "paso3",
+                      "label": "reducción"
+                    },
+                    {
+                      "source": "paso3",
+                      "target": "paso4",
+                      "label": "división"
+                    },
+                    {
+                      "source": "paso4",
+                      "target": "paso5",
+                      "label": "sustitución"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama de flujo lineal de cinco pasos para resolver un sistema 2x2 por eliminación sin errores de signos.",
+                    "long_description": "Secuencia encadenada de cinco fases: primero multiplicar por -1, segundo distribuir el signo en ambos miembros, tercero sumar verticalmente para cancelar una incógnita, cuarto despejar x, y quinto sustituir x para hallar y completando el par ordenado."
+                  }
+                }
+              },
+              {
+                "kind": "STEPS",
+                "block_id": "art_03_01_b03",
+                "steps": [
+                  {
+                    "label": "Multiplicar la segunda ecuación por -1",
+                    "text": "Para que los coeficientes de y sean opuestos (2 y -2), multiplicamos la Ecuación 2 completa por -1. Debemos distribuir el signo negativo tanto al binomio de la izquierda como al número de la derecha.",
+                    "expression": "-1 * (x + 2y) = -1 * 7 => -x - 2y = -7"
+                  },
+                  {
+                    "label": "Sumar verticalmente ambas ecuaciones",
+                    "text": "Sumamos miembro a miembro la Ecuación 1 y la ecuación transformada. Los términos con y se cancelan porque 2y - 2y = 0.",
+                    "expression": "(3x - x) + (2y - 2y) = 13 + (-7) => 2x = 6"
+                  },
+                  {
+                    "label": "Despejar la primera incógnita",
+                    "text": "Dividimos ambos lados entre el coeficiente 2 para obtener el valor de x.",
+                    "expression": "x = 6 / 2 => x = 3"
+                  },
+                  {
+                    "label": "Sustituir para hallar la segunda incógnita",
+                    "text": "Un sistema 2x2 no termina con una sola variable. Sustituimos x = 3 en la Ecuación 2 original para encontrar el valor de y.",
+                    "expression": "3 + 2y = 7 => 2y = 7 - 3 => 2y = 4 => y = 2"
+                  },
+                  {
+                    "label": "Verificar la solución en el sistema original",
+                    "text": "Comprobamos que el par (3, 2) satisfaga ambas igualdades: 3(3) + 2(2) = 9 + 4 = 13 y 3 + 2(2) = 3 + 4 = 7.",
+                    "expression": "(x, y) = (3, 2)"
+                  }
+                ],
+                "final_answer": "x = 3, y = 2"
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b04",
+                "role": "COMMON_MISTAKE",
+                "text": "Existen dos errores muy comunes en este procedimiento: primero, cambiar el signo solo al primer término y escribir -x + 2y = 7, lo que impide eliminar la variable; segundo, detenerse tras encontrar x = 3 sin calcular el valor de y, olvidando que la respuesta a un sistema 2x2 siempre debe ser el par ordenado (x, y)."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b05",
+                "role": "SUMMARY",
+                "text": "Para eliminar una incógnita con seguridad, distribuye rigurosamente el signo negativo en todos los términos de ambos miembros y concluye siempre calculando el valor de ambas incógnitas."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Modelización y análisis de validez de soluciones en contexto",
+      "node_type": "STANDARD",
+      "bloom_level": "ANALYZE",
+      "concept_key": "modelizacion_analisis_problemas_sistemas",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_01",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Un club deportivo compró 11 balones en total entre fútbol y básquetbol, gastando exactamente 190 dólares. Cada balón de fútbol costó 15 dólares y cada balón de básquetbol costó 20 dólares. El modelo corresponde al sistema de ecuaciones: x + y = 11, y 15x + 20y = 190, donde x representa la cantidad de balones de fútbol e y la cantidad de balones de básquetbol. Observa la representación gráfica de ambas restricciones y determina la solución contextual del problema.\n\nGráfica cartesiana con dos rectas lineales decrecientes: la recta del total de balones pasa por (0, 11) y (11, 0), y la recta del costo pasa por (0, 9.5). Ambas se cortan exactamente en las coordenadas enteras x = 6 e y = 5.\n\n¿Cuál es la solución del sistema y su interpretación válida dentro de la compra del club?",
+            "hints": [
+              "Recuerda que la solución de un sistema 2x2 debe ser un par ordenado que satisfaga las dos condiciones a la vez.",
+              "Verifica que los valores de x e y correspondan a cantidades enteras positivas, ya que no se pueden comprar fracciones ni cantidades negativas de balones."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es la solución del sistema y su interpretación válida dentro de la compra del club?",
+              "options": [
+                {
+                  "option_id": "opt_correct",
+                  "text": "x = 6, y = 5; la solución es válida porque ambas cantidades son enteras no negativas y cumplen simultáneamente el total de artículos y el costo.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "El punto de intersección (6, 5) satisface 6 + 5 = 11 balones y 15(6) + 20(5) = 90 + 100 = 190 dólares, teniendo sentido físico completo al tratarse de objetos contables.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_partial",
+                  "text": "x = 6; se compraron 6 balones en total porque al despejar la primera variable ya se conoce el resultado final del problema.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se calcula únicamente una de las incógnitas y se omite la segunda variable requerida para describir el par ordenado y el contexto.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                },
+                {
+                  "option_id": "opt_label",
+                  "text": "x = 15, y = 20; la solución representa los precios unitarios fijos asignados a cada tipo de balón sin importar las cantidades compradas.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se confunden las incógnitas que representan cantidades desconocidas con los coeficientes numéricos de costo unitario del enunciado.",
+                  "misconception_type": "VARIABLE_SINGLE_VALUE"
+                },
+                {
+                  "option_id": "opt_sign",
+                  "text": "x = 8, y = 3; la solución se obtiene sumando los coeficientes sin considerar la resta de signos en la eliminación.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se comete un error en el cambio de signo durante la eliminación algebraica, lo que produce cantidades que suman 11 pero dan un gasto erróneo de 180 dólares.",
+                  "misconception_type": "ELIMINATION_SIGN_ERROR"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_practice_01",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Observamos que se produjo el error {student_error}. Recuerda aplicar la regla {rule} para comprobar ambas incógnitas.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_practice_02",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para afianzar el concepto {concept}, responde: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_01_b01",
+                "role": "PROBLEM",
+                "text": "Un club deportivo compró 11 balones en total entre fútbol y básquetbol, gastando exactamente 190 dólares. Cada balón de fútbol costó 15 dólares y cada balón de básquetbol costó 20 dólares. El modelo corresponde al sistema de ecuaciones: x + y = 11, y 15x + 20y = 190, donde x representa la cantidad de balones de fútbol e y la cantidad de balones de básquetbol. Observa la representación gráfica de ambas restricciones y determina la solución contextual del problema."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_04_01_b02",
+                "spec": {
+                  "kind": "CARTESIAN_PLOT",
+                  "spec_version": 1,
+                  "x_min": 0.0,
+                  "x_max": 14.0,
+                  "y_min": 0.0,
+                  "y_max": 14.0,
+                  "x_label": "Balones de futbol (x)",
+                  "y_label": "Balones de basquetbol (y)",
+                  "series": [
+                    {
+                      "label": "Total de balones: y = -x + 11",
+                      "slope": -1.0,
+                      "intercept": 11.0
+                    },
+                    {
+                      "label": "Presupuesto total: y = -0.75x + 9.5",
+                      "slope": -0.75,
+                      "intercept": 9.5
+                    }
+                  ],
+                  "interactive": true,
+                  "accessibility": {
+                    "alt_text": "Intersección de dos rectas en el punto (6, 5) dentro del primer cuadrante.",
+                    "long_description": "Gráfica cartesiana con dos rectas lineales decrecientes: la recta del total de balones pasa por (0, 11) y (11, 0), y la recta del costo pasa por (0, 9.5). Ambas se cortan exactamente en las coordenadas enteras x = 6 e y = 5."
+                  }
+                }
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_04_01_b03",
+                "rubric": {
+                  "question_prompt": "¿Cuál es la solución del sistema y su interpretación válida dentro de la compra del club?",
+                  "options": [
+                    {
+                      "option_id": "opt_correct",
+                      "text": "x = 6, y = 5; la solución es válida porque ambas cantidades son enteras no negativas y cumplen simultáneamente el total de artículos y el costo.",
+                      "is_correct": true,
+                      "pedagogical_explanation": "El punto de intersección (6, 5) satisface 6 + 5 = 11 balones y 15(6) + 20(5) = 90 + 100 = 190 dólares, teniendo sentido físico completo al tratarse de objetos contables.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_partial",
+                      "text": "x = 6; se compraron 6 balones en total porque al despejar la primera variable ya se conoce el resultado final del problema.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se calcula únicamente una de las incógnitas y se omite la segunda variable requerida para describir el par ordenado y el contexto.",
+                      "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                    },
+                    {
+                      "option_id": "opt_label",
+                      "text": "x = 15, y = 20; la solución representa los precios unitarios fijos asignados a cada tipo de balón sin importar las cantidades compradas.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se confunden las incógnitas que representan cantidades desconocidas con los coeficientes numéricos de costo unitario del enunciado.",
+                      "misconception_type": "VARIABLE_SINGLE_VALUE"
+                    },
+                    {
+                      "option_id": "opt_sign",
+                      "text": "x = 8, y = 3; la solución se obtiene sumando los coeficientes sin considerar la resta de signos en la eliminación.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se comete un error en el cambio de signo durante la eliminación algebraica, lo que produce cantidades que suman 11 pero dan un gasto erróneo de 180 dólares.",
+                      "misconception_type": "ELIMINATION_SIGN_ERROR"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_02",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "El administrador de un refugio de animales compró un total de 10 colchonetas para perros grandes y cachorros, con un gasto total de 135 dólares. Las colchonetas grandes cuestan 20 dólares cada una y las colchonetas para cachorros cuestan 15 dólares cada una. Para saber cuántas compró de cada tipo, planteó el sistema: x + y = 10, y 20x + 15y = 135, donde x es la cantidad de colchonetas grandes e y la cantidad de colchonetas pequeñas. Al resolver algebraicamente por sustitución, el cálculo arrojó de forma exacta: x = -3 e y = 13.\n\nAl juzgar la validez de este resultado dentro del contexto real del refugio, ¿qué conclusión es matemáticamente y contextualmente acertada?",
+            "hints": [
+              "Analiza qué representa la variable x en la vida real antes de aceptar el resultado puramente algebraico.",
+              "Pregúntate si es posible salir de una tienda con una cantidad negativa de artículos físicos en la mano."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Al juzgar la validez de este resultado dentro del contexto real del refugio, ¿qué conclusión es matemáticamente y contextualmente acertada?",
+              "options": [
+                {
+                  "option_id": "opt_valid_judgment",
+                  "text": "Aunque el par (-3, 13) satisface algebraicamente las ecuaciones, la solución es inadmisible en el contexto real porque es imposible adquirir una cantidad negativa de colchonetas.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Identifica con precisión que las restricciones del dominio contextual (cantidades de objetos deben ser enteros mayores o iguales a cero) invalidan el resultado físico, señalando datos inconsistentes en el problema.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_operator_misconception",
+                  "text": "La solución es completamente válida en la realidad porque la resta 13 - 3 equivale a 10 colchonetas y compensa el valor monetario.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Interpreta el signo igual y los números negativos como simples balances aritméticos sin considerar la imposibilidad física de poseer o comprar -3 objetos.",
+                  "misconception_type": "EQUALS_AS_OPERATOR"
+                },
+                {
+                  "option_id": "opt_single_variable_misconception",
+                  "text": "La solución es válida únicamente para las colchonetas pequeñas (y = 13), descartando x por no ser relevante para la respuesta.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Ignora una de las incógnitas del sistema para acomodar una respuesta positiva, evadiendo la contradicción intrínseca del sistema modelado.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                },
+                {
+                  "option_id": "opt_variable_label_misconception",
+                  "text": "El resultado es inválido únicamente porque las variables x e y representan los precios de 20 y 15 dólares y no pueden adoptar otros números.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Confunde la variable con una etiqueta inmutable o un parámetro constante en lugar de una cantidad incógnita sujeta a validación en su dominio.",
+                  "misconception_type": "VARIABLE_SINGLE_VALUE"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_assess_01",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu análisis evidenció {student_error}. Ten presente la regla: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_assess_02",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Al examinar el concepto {concept}, reflexiona: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_02_b01",
+                "role": "PROBLEM",
+                "text": "El administrador de un refugio de animales compró un total de 10 colchonetas para perros grandes y cachorros, con un gasto total de 135 dólares. Las colchonetas grandes cuestan 20 dólares cada una y las colchonetas para cachorros cuestan 15 dólares cada una. Para saber cuántas compró de cada tipo, planteó el sistema: x + y = 10, y 20x + 15y = 135, donde x es la cantidad de colchonetas grandes e y la cantidad de colchonetas pequeñas. Al resolver algebraicamente por sustitución, el cálculo arrojó de forma exacta: x = -3 e y = 13."
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_04_02_b02",
+                "rubric": {
+                  "question_prompt": "Al juzgar la validez de este resultado dentro del contexto real del refugio, ¿qué conclusión es matemáticamente y contextualmente acertada?",
+                  "options": [
+                    {
+                      "option_id": "opt_valid_judgment",
+                      "text": "Aunque el par (-3, 13) satisface algebraicamente las ecuaciones, la solución es inadmisible en el contexto real porque es imposible adquirir una cantidad negativa de colchonetas.",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Identifica con precisión que las restricciones del dominio contextual (cantidades de objetos deben ser enteros mayores o iguales a cero) invalidan el resultado físico, señalando datos inconsistentes en el problema.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_operator_misconception",
+                      "text": "La solución es completamente válida en la realidad porque la resta 13 - 3 equivale a 10 colchonetas y compensa el valor monetario.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Interpreta el signo igual y los números negativos como simples balances aritméticos sin considerar la imposibilidad física de poseer o comprar -3 objetos.",
+                      "misconception_type": "EQUALS_AS_OPERATOR"
+                    },
+                    {
+                      "option_id": "opt_single_variable_misconception",
+                      "text": "La solución es válida únicamente para las colchonetas pequeñas (y = 13), descartando x por no ser relevante para la respuesta.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Ignora una de las incógnitas del sistema para acomodar una respuesta positiva, evadiendo la contradicción intrínseca del sistema modelado.",
+                      "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                    },
+                    {
+                      "option_id": "opt_variable_label_misconception",
+                      "text": "El resultado es inválido únicamente porque las variables x e y representan los precios de 20 y 15 dólares y no pueden adoptar otros números.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Confunde la variable con una etiqueta inmutable o un parámetro constante en lugar de una cantidad incógnita sujeta a validación en su dominio.",
+                      "misconception_type": "VARIABLE_SINGLE_VALUE"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": {
+        "operator": "LT",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    }
+  ]
+}

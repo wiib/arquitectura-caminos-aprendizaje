@@ -1,0 +1,51 @@
+@startuml 03_c4_component_mobile_client
+!include <C4/C4_Component>
+
+LAYOUT_WITH_LEGEND()
+LAYOUT_LEFT_RIGHT()
+skinparam linetype polyline
+skinparam ranksep 60
+skinparam nodesep 35
+
+title Componentes Internos del Cliente Móvil (C4 - Nivel 3)
+
+Container(mobile_view, "Pantalla de Actividad", "Jetpack Compose", "Muestra los bloques del artefacto (texto, pasos, visualizaciones, imágenes) y la retroalimentación.")
+ContainerDb(sqlite_db, "Base de Datos SQLite", "Room", "Persistencia local.")
+Container(api_cloud, "API Gateway Nube", "HTTPS", "Servicios remotos.")
+System_Ext(api_back, "Servidor de Modelos del Backend Propio (BACK)", "Modelo auto-hospedado, accesible solo con internet.")
+
+Container_Boundary(mobile_core, "Módulo de Ejecución y Adaptación Móvil") {
+    Component(coord, "AdaptationCoordinator", "Kotlin", "Orquesta la evaluación de tareas, actualización de estado y retroalimentación.")
+    Component(evaluator, "AssessmentEvaluator", "Kotlin", "Califica respuestas contra la rúbrica y extrae errores conceptuales (misconceptions).")
+    Component(kt_service, "KnowledgeTracingService", "Kotlin", "Calcula la nueva maestría M_c usando suavizado exponencial adaptativo.")
+    Component(traversal, "GraphTraversalService", "Kotlin", "Determina el siguiente nodo del DAG (avance estándar, remediación o aceleración).")
+    Component(remediation_mgr, "RemediationManager", "Kotlin", "Administra la pila de remediación (profundidad <= 2).")
+
+    Component(hardware_prof, "HardwareProfiler", "Kotlin / Android OS", "Mide memoria RAM total y libre, arquitectura ARM64 y espacio libre.")
+    Component(decision_model, "FeedbackDecisionModel", "Kotlin", "Modelo de decisión (logístico, explicable): categoría y modalidad de retroalimentación.")
+    Component(feedback_svc, "FeedbackService", "Kotlin", "Plantilla determinista o reformulación inteligente según la decisión.")
+    Component(arbiter, "DegradationArbiter", "Kotlin", "Aplica la jerarquía EDGE -> BACK -> NUBE -> plantilla estática.")
+    Component(llama_adapter, "LlamaCppAdapter", "C++ / JNI", "Ejecuta SLM local cuantizado (Q4_K_M) para reformular plantillas estáticas.")
+    Component(guardrails, "DeterministicGuardrails", "Kotlin", "Valida longitud (15-40 palabras, R-GD01), términos científicos canónicos y tono.")
+    Component(sync_worker, "SyncEngineWorker", "Android WorkManager", "Al recuperar internet: transmite sync_outbox y descarga e instala los bundles pendientes.")
+}
+
+Rel(mobile_view, coord, "Envía respuesta de estudiante", "Kotlin Call")
+Rel(coord, evaluator, "Solicita calificación", "Kotlin Call")
+Rel(coord, kt_service, "Actualiza dominio conceptual", "Kotlin Call")
+Rel(coord, traversal, "Resuelve siguiente nodo DAG", "Kotlin Call")
+Rel(traversal, remediation_mgr, "Gestiona inserción/retorno remedial", "Kotlin Call")
+Rel(coord, sqlite_db, "Persiste intento y nuevo dominio", "Room / SQL")
+
+Rel(coord, feedback_svc, "Solicita retroalimentación con el contexto del intento", "Kotlin Call")
+Rel(feedback_svc, decision_model, "Consulta categoría y modalidad", "Kotlin Call")
+Rel(feedback_svc, arbiter, "Solo en modalidad INTELIGENTE", "Kotlin Call")
+Rel(arbiter, hardware_prof, "Consulta capacidades de hardware", "Kotlin Call")
+Rel(arbiter, llama_adapter, "Invoca reformulación (si RAM >= 3GB)", "JNI Call")
+Rel(arbiter, guardrails, "Valida la reformulación; si falla, plantilla", "Kotlin Call")
+Rel(arbiter, api_back, "2.º nivel: backend propio (solo con internet)", "HTTPS")
+Rel(arbiter, api_cloud, "3.er nivel: nube (si hay internet)", "HTTPS")
+Rel(sync_worker, sqlite_db, "Lee eventos de sync_outbox", "SQL")
+Rel(sync_worker, api_cloud, "Sube telemetría diferida y recibe bundles pendientes", "HTTPS")
+
+@enduml

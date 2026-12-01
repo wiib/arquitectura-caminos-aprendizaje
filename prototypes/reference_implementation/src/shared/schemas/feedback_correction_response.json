@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thesis.edu/schemas/feedback_correction_response.json",
+  "title": "FeedbackCorrectionResponse",
+  "description": "Corrección validada que devuelve el servidor (ADR-020), con el nivel que la resolvió y la traza por nivel.",
+  "type": "object",
+  "required": ["text", "tier", "source", "prompt_id", "prompt_version", "latency_ms"],
+  "properties": {
+    "text": { "type": "string", "minLength": 1 },
+    "tier": { "type": "string", "enum": ["BACK", "CLOUD"] },
+    "source": { "type": "string", "enum": ["BACK_SERVER", "CLOUD_FALLBACK"] },
+    "prompt_id": { "type": "string" },
+    "prompt_version": { "type": "string" },
+    "latency_ms": { "type": "integer", "minimum": 0 },
+    "tier_trace": { "type": "array", "items": { "$ref": "#/$defs/TierTraceEntry" } },
+    "usage": { "$ref": "#/$defs/CorrectionUsage" }
+  },
+  "$defs": {
+    "TierTraceEntry": {
+      "type": "object",
+      "required": ["tier", "outcome"],
+      "properties": {
+        "tier": { "type": "string", "enum": ["EDGE", "BACK", "CLOUD"] },
+        "outcome": { "type": "string" },
+        "detail": { "type": "string" },
+        "latency_ms": { "type": "integer" }
+      }
+    },
+    "CorrectionUsage": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "generation_time_ms": { "type": "integer" },
+        "prompt_tokens": { "type": "integer" },
+        "completion_tokens": { "type": "integer" },
+        "estimated_cost_usd": { "type": ["number", "null"] }
+      }
+    }
+  }
+}

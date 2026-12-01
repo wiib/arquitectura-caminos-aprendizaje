@@ -1,0 +1,55 @@
+{
+  "first_pass_definition": "esqueleto-primero: regeneration_attempts == 1 en el esqueleto y en cada nodo, attempts == 1 en cada nodo y materialización completa; one-shot: regeneration_attempts == 1 y validation_passed",
+  "n_pairs": 36,
+  "n_objectives": 12,
+  "objectives": [
+    "math-central-dispersion-9no",
+    "math-counting-probability-9no",
+    "math-pythagorean-theorem-8no",
+    "math-quadratic-equations-10mo",
+    "math-quadratic-function-10mo",
+    "math-rational-powers-8no",
+    "science-balanced-forces-9no",
+    "science-cell-cycle-9no",
+    "science-food-webs-8no",
+    "science-rock-cycle-10mo",
+    "science-velocity-8no",
+    "science-viruses-10mo"
+  ],
+  "first_pass_counts": {
+    "one_shot": 1,
+    "skeleton_first": 36
+  },
+  "statsmodels_version": "0.15.0",
+  "primary": {
+    "model": "MixedLM first_pass ~ arm, intercepto aleatorio por objetivo, REML",
+    "estimate": 0.9722222222222222,
+    "ci95_low": 0.9177813898403396,
+    "ci95_high": 1.0266630546041047,
+    "scale": "diferencia en la probabilidad de primera pasada (esqueleto-primero − one-shot)",
+    "random_intercept_variance": 1.4139411001418788e-06,
+    "residual_variance": 0.013887556430486614,
+    "converged": true,
+    "warnings": [
+      "ConvergenceWarning: The MLE may be on the boundary of the parameter space."
+    ],
+    "includes_zero": false
+  },
+  "secondary": {
+    "model": "BinomialBayesMixedGLM first_pass ~ arm, intercepto aleatorio por objetivo, Bayes variacional",
+    "log_odds_mean": 6.121901798947808,
+    "log_odds_sd": 0.788997821600148,
+    "ci95_low": 4.575494484730958,
+    "ci95_high": 7.668309113164657,
+    "odds_ratio": 455.73057880486914,
+    "odds_ratio_ci95": [
+      97.07602988512963,
+      2139.4607989591423
+    ],
+    "random_intercept_log_sd_mean": -0.693457024069442,
+    "warnings": [],
+    "includes_zero": false
+  },
+  "selection": "/home/wiib/Projects/Thesis/Architecture/data/results/ab_luna_confirmatoria_2026-11-24_paired_selection.json",
+  "excluded_objectives": []
+}
