@@ -1,0 +1,1352 @@
+{
+  "run_id": "run_3",
+  "started_at": "2026-12-21T04:48:04.927064+00:00",
+  "config": {
+    "objective_id": "math-algebraic-language-8no",
+    "objective": "Traducir enunciados cotidianos a expresiones algebraicas y usarlas para plantear y resolver problemas sencillos.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_8VO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 3,
+    "cache_state": "warm_expected",
+    "arm_order": "skeleton_first",
+    "arms": "skeleton_first",
+    "code": {
+      "commit": "f7108c0dfef755f8d6467fa3461c8a3620882748",
+      "dirty": true
+    },
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": null,
+    "max_tokens_by_call": {
+      "skeleton": null,
+      "node": null
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v2",
+      "node": "node-v5",
+      "one_shot": "bundle-v2"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v2",
+        "prompt_sha256": "de0371d51f9c9777d1d79d36aff8c0cfdcdd28fb1f9dae920fdd84853d40cf3d"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v5",
+        "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v2",
+        "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      },
+      "cloud.feedback_reformulation": {
+        "prompt_id": "cloud.feedback_reformulation",
+        "prompt_version": "feedback-reformulation-v1",
+        "prompt_sha256": "277d3b66f44bef05dd2cee9adf7eebcc715ad3dd734a5bf2eeefb64f3cef8a05"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 3,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.1.8",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 388. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.3276,
+        "documented_misconceptions": [
+          {
+            "type": "EQUALS_AS_OPERATOR",
+            "description": "Interpretar el signo igual como una orden de calcular ('=' significa 'haz la operación') en lugar de como una relación de equivalencia entre dos expresiones.",
+            "source": "Booth et al. (2014), Persistent and Pernicious Errors in Algebraic Problem Solving, p. 1. https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "VARIABLE_SINGLE_VALUE",
+            "description": "Suponer que una variable solo puede tomar un valor fijo y no representar una cantidad que varía o una incógnita por determinar.",
+            "source": "Booth et al. (2014), p. 1 (misconception about variables). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "LITERAL_CONCATENATION_ERROR",
+            "description": "Interpretar la suma de una constante y una variable como una yuxtaposición ('5 + x' se escribe '5x') en lugar de mantener la suma.",
+            "source": "Booth et al. (2014), Table 4 (sample work: '5 + x becomes 5x'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.8: Expresar enunciados simples en lenguaje matemático (algebraico) para resolver problemas. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apr"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.10",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 388. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.2182,
+        "documented_misconceptions": [
+          {
+            "type": "SIGN_CHANGE_TRANSPOSITION_ERROR",
+            "description": "Mover un término al otro lado de la igualdad sin cambiar su signo (por ejemplo, 9z = -18 se convierte en 9z = 18).",
+            "source": "Booth et al. (2014), Tables 3-4 ('9z is moved without changing the sign'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "INVERSE_OPERATION_ERROR",
+            "description": "Aplicar la operación equivocada al despejar: por ejemplo, en 3x = 12 restar 3 en lugar de dividir para 3.",
+            "source": "Booth et al. (2014), Table 3 (operation errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.10: Resolver ecuaciones de primer grado con una incógnita en Z en la solución de problemas. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apr"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.18",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.1753,
+        "documented_misconceptions": [
+          {
+            "type": "NEGATIVE_SIGN_ERROR",
+            "description": "Perder o añadir un signo negativo al operar con potencias, por ejemplo interpretar -2^2 como (-2)^2.",
+            "source": "Booth et al. (2014), Table 3 (negative sign errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.18: Calcular potencias de números racionales con exponentes enteros. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apropiada e interpretando "
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 15227,
+    "prompt": {
+      "message_count": 4,
+      "characters": 12918,
+      "sha256": "898c8318ce9b4ec528291753dad40a58cc086022ff87deb436178c84dd3fd9b5"
+    },
+    "metrics": {
+      "total_tokens_consumed": 5696,
+      "prompt_tokens": 3345,
+      "completion_tokens": 2351,
+      "reasoning_tokens": 908,
+      "text_completion_tokens": 1443,
+      "estimated_cost_usd": 0.00151,
+      "total_generation_time_ms": 15187,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 3345,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v2",
+      "prompt_sha256": "de0371d51f9c9777d1d79d36aff8c0cfdcdd28fb1f9dae920fdd84853d40cf3d",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object"
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 2351,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 15192
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "7462679d-b280-47f9-b1a5-d019ac909de5",
+      "title": "Del lenguaje cotidiano a las ecuaciones",
+      "node_count": 6,
+      "edge_count": 5,
+      "artifact_count": 12,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Variables y expresiones algebraicas",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "variables_y_expresiones",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Introducir el uso de variables y la escritura de expresiones algebraicas."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Vincular las variables con cantidades que pueden cambiar en situaciones cotidianas."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Traducción de enunciados a expresiones y ecuaciones",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "traduccion_a_lenguaje_algebraico",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la traducción de un enunciado cotidiano a una representación algebraica."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la traducción de enunciados simples a expresiones o ecuaciones."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Resolución de problemas con ecuaciones de primer grado",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "resolucion_de_ecuaciones_en_contexto",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la resolución de una ecuación surgida de un problema sencillo."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Resolver problemas sencillos y comprobar que la solución corresponde al contexto."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar la traducción, resolución e interpretación de la solución."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Refuerzo de variables y escritura de expresiones",
+          "node_type": "REMEDIATION",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "variables_y_expresiones",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Reforzar la interpretación de variables y la distinción entre suma y producto."
+            }
+          ]
+        },
+        {
+          "node_id": "node_05",
+          "title": "Refuerzo de la traducción algebraica y la igualdad",
+          "node_type": "REMEDIATION",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "traduccion_a_lenguaje_algebraico",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_05_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Apoyar la comprensión de la igualdad y la representación algebraica de enunciados."
+            },
+            {
+              "artifact_id": "art_05_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Reforzar la traducción de enunciados y la escritura correcta de expresiones."
+            }
+          ]
+        },
+        {
+          "node_id": "node_06",
+          "title": "Refuerzo de operaciones para resolver ecuaciones",
+          "node_type": "REMEDIATION",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "resolucion_de_ecuaciones_en_contexto",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_06_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Reforzar los pasos de resolución y la comprobación de una ecuación."
+            },
+            {
+              "artifact_id": "art_06_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la resolución con atención a las operaciones y los signos."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_01",
+          "target": "node_04",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_02",
+          "target": "node_05",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_03",
+          "target": "node_06",
+          "type": "REMEDIATION_BRANCH"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.1.8",
+        "M.4.1.10",
+        "M.4.1.18"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 15227,
+      "prompt": {
+        "message_count": 4,
+        "characters": 12918,
+        "sha256": "898c8318ce9b4ec528291753dad40a58cc086022ff87deb436178c84dd3fd9b5"
+      },
+      "metrics": {
+        "total_tokens_consumed": 5696,
+        "prompt_tokens": 3345,
+        "completion_tokens": 2351,
+        "reasoning_tokens": 908,
+        "text_completion_tokens": 1443,
+        "estimated_cost_usd": 0.00151,
+        "total_generation_time_ms": 15187,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 3345,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v2",
+        "prompt_sha256": "de0371d51f9c9777d1d79d36aff8c0cfdcdd28fb1f9dae920fdd84853d40cf3d",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object"
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 2351,
+        "validation_warnings": [],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 15192
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "7462679d-b280-47f9-b1a5-d019ac909de5",
+        "title": "Del lenguaje cotidiano a las ecuaciones",
+        "node_count": 6,
+        "edge_count": 5,
+        "artifact_count": 12,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Variables y expresiones algebraicas",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "variables_y_expresiones",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Introducir el uso de variables y la escritura de expresiones algebraicas."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Vincular las variables con cantidades que pueden cambiar en situaciones cotidianas."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Traducción de enunciados a expresiones y ecuaciones",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "traduccion_a_lenguaje_algebraico",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la traducción de un enunciado cotidiano a una representación algebraica."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la traducción de enunciados simples a expresiones o ecuaciones."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Resolución de problemas con ecuaciones de primer grado",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "resolucion_de_ecuaciones_en_contexto",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la resolución de una ecuación surgida de un problema sencillo."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Resolver problemas sencillos y comprobar que la solución corresponde al contexto."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar la traducción, resolución e interpretación de la solución."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Refuerzo de variables y escritura de expresiones",
+            "node_type": "REMEDIATION",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "variables_y_expresiones",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Reforzar la interpretación de variables y la distinción entre suma y producto."
+              }
+            ]
+          },
+          {
+            "node_id": "node_05",
+            "title": "Refuerzo de la traducción algebraica y la igualdad",
+            "node_type": "REMEDIATION",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "traduccion_a_lenguaje_algebraico",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_05_01",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Apoyar la comprensión de la igualdad y la representación algebraica de enunciados."
+              },
+              {
+                "artifact_id": "art_05_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Reforzar la traducción de enunciados y la escritura correcta de expresiones."
+              }
+            ]
+          },
+          {
+            "node_id": "node_06",
+            "title": "Refuerzo de operaciones para resolver ecuaciones",
+            "node_type": "REMEDIATION",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "resolucion_de_ecuaciones_en_contexto",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_06_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Reforzar los pasos de resolución y la comprobación de una ecuación."
+              },
+              {
+                "artifact_id": "art_06_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la resolución con atención a las operaciones y los signos."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_01",
+            "target": "node_04",
+            "type": "REMEDIATION_BRANCH"
+          },
+          {
+            "source": "node_02",
+            "target": "node_05",
+            "type": "REMEDIATION_BRANCH"
+          },
+          {
+            "source": "node_03",
+            "target": "node_06",
+            "type": "REMEDIATION_BRANCH"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.1.8",
+          "M.4.1.10",
+          "M.4.1.18"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 63141,
+      "job_id": "722c46ad-d430-49f7-8480-7bdea8ba026e",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 6,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 6,
+        "prompt_tokens": 50573,
+        "completion_tokens": 10273,
+        "reasoning_tokens": 4594,
+        "text_completion_tokens": 5679,
+        "total_tokens": 60846,
+        "total_generation_time_ms": 62905,
+        "estimated_cost_usd": 0.00793,
+        "cache_hit_tokens": 25164,
+        "cache_miss_tokens": 25409
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 5492,
+          "prompt": {
+            "message_count": 4,
+            "characters": 25181,
+            "sha256": "43778441c4e5bfdb9cc63c036ee04ca56bf429111be333436e454e50ac674687"
+          },
+          "metrics": {
+            "total_tokens_consumed": 7502,
+            "prompt_tokens": 6810,
+            "completion_tokens": 692,
+            "reasoning_tokens": 235,
+            "text_completion_tokens": 457,
+            "estimated_cost_usd": 0.000756,
+            "total_generation_time_ms": 5486,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 3796,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 692,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 5491
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 12252,
+          "prompt": {
+            "message_count": 4,
+            "characters": 26135,
+            "sha256": "446754ec7b118cc8af5628ff508fc2673fa83ceb451630f585ffaedfb1929ef4"
+          },
+          "metrics": {
+            "total_tokens_consumed": 9043,
+            "prompt_tokens": 7057,
+            "completion_tokens": 1986,
+            "reasoning_tokens": 1177,
+            "text_completion_tokens": 809,
+            "estimated_cost_usd": 0.001427,
+            "total_generation_time_ms": 12245,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 4043,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1986,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 12248
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "variables_y_expresiones"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01"
+          ],
+          "wall_ms": 4038,
+          "prompt": {
+            "message_count": 4,
+            "characters": 26140,
+            "sha256": "6ce54b33ee687f6e1891b89d4516298b1e3bd614ff2fead3dbc4f7cf0d079e07"
+          },
+          "metrics": {
+            "total_tokens_consumed": 7642,
+            "prompt_tokens": 7093,
+            "completion_tokens": 549,
+            "reasoning_tokens": 186,
+            "text_completion_tokens": 363,
+            "estimated_cost_usd": 0.000713,
+            "total_generation_time_ms": 4033,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 4079,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 549,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 4035
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "variables_y_expresiones",
+              "traduccion_a_lenguaje_algebraico"
+            ],
+            "misconceptions": [
+              "OPERATION_SCOPE_ERROR",
+              "EQUALS_AS_OPERATOR",
+              "MULTIPLICATION_AS_ADDITION"
+            ],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 14898,
+          "prompt": {
+            "message_count": 4,
+            "characters": 26470,
+            "sha256": "f14b36bacdd7440146cfaf1ccb463564d0352fc05bb10423e9a048e545054928"
+          },
+          "metrics": {
+            "total_tokens_consumed": 9794,
+            "prompt_tokens": 7139,
+            "completion_tokens": 2655,
+            "reasoning_tokens": 964,
+            "text_completion_tokens": 1691,
+            "estimated_cost_usd": 0.00177,
+            "total_generation_time_ms": 14892,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 4125,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 2655,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 14895
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "variables_y_expresiones",
+              "traduccion_a_lenguaje_algebraico"
+            ],
+            "misconceptions": [
+              "OPERATION_SCOPE_ERROR",
+              "EQUALS_AS_OPERATOR",
+              "MULTIPLICATION_AS_ADDITION"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_04",
+            "previous_generated": true,
+            "previous_excerpt_chars": 824
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_05",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_05_01",
+            "art_05_02"
+          ],
+          "wall_ms": 10363,
+          "prompt": {
+            "message_count": 4,
+            "characters": 26536,
+            "sha256": "4439935862fc7e6a77f9e87a9b011e3c0963ed71c12e74be7a10bbcba59f86ec"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8876,
+            "prompt_tokens": 7207,
+            "completion_tokens": 1669,
+            "reasoning_tokens": 904,
+            "text_completion_tokens": 765,
+            "estimated_cost_usd": 0.001284,
+            "total_generation_time_ms": 10361,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 4193,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1669,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 10362
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "variables_y_expresiones",
+              "traduccion_a_lenguaje_algebraico",
+              "resolucion_de_ecuaciones_en_contexto"
+            ],
+            "misconceptions": [
+              "OPERATION_SCOPE_ERROR",
+              "EQUALS_AS_OPERATOR",
+              "MULTIPLICATION_AS_ADDITION",
+              "SIGN_CHANGE_TRANSPOSITION_ERROR",
+              "INVERSE_OPERATION_ERROR",
+              "CONTEXTUAL_FIXED_COST_OMISSION",
+              "SIGN_ERROR_IN_TRANSLATION"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 900
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_06",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_06_01",
+            "art_06_02"
+          ],
+          "wall_ms": 15900,
+          "prompt": {
+            "message_count": 4,
+            "characters": 26239,
+            "sha256": "947191bded844170ff77b198d6db49363b0c1636e73c91249e874ff1d31ce89b"
+          },
+          "metrics": {
+            "total_tokens_consumed": 17989,
+            "prompt_tokens": 15267,
+            "completion_tokens": 2722,
+            "reasoning_tokens": 1128,
+            "text_completion_tokens": 1594,
+            "estimated_cost_usd": 0.00198,
+            "total_generation_time_ms": 15888,
+            "cache_hit_tokens": 10094,
+            "cache_miss_tokens": 5173,
+            "regeneration_attempts": 2,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop",
+              "stop"
+            ],
+            "price_periods": [
+              null,
+              null
+            ],
+            "max_call_completion_tokens": 1741,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 15898
+              }
+            ],
+            "failed_attempts": [
+              {
+                "attempt": 1,
+                "errors": [
+                  "Error Pydantic en 'artifacts.1.content_payload.feedback_variables.student_error': Extra inputs are not permitted"
+                ],
+                "total_tokens": 8824,
+                "generation_time_ms": 10821,
+                "completion_tokens": 1741,
+                "finish_reason": "stop",
+                "truncated": false
+              }
+            ]
+          },
+          "continuity": {
+            "concept_keys": [
+              "variables_y_expresiones",
+              "traduccion_a_lenguaje_algebraico",
+              "resolucion_de_ecuaciones_en_contexto"
+            ],
+            "misconceptions": [
+              "OPERATION_SCOPE_ERROR",
+              "EQUALS_AS_OPERATOR",
+              "MULTIPLICATION_AS_ADDITION",
+              "SIGN_CHANGE_TRANSPOSITION_ERROR",
+              "INVERSE_OPERATION_ERROR",
+              "CONTEXTUAL_FIXED_COST_OMISSION",
+              "SIGN_ERROR_IN_TRANSLATION"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_05",
+            "previous_generated": true,
+            "previous_excerpt_chars": 871
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "e7c271f9-1d16-42aa-8d87-74d3d60158e6",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "7462679d-b280-47f9-b1a5-d019ac909de5",
+        "bundle": {
+          "bundle_id": "2de494a7-3086-4194-adf2-6ae2013325a3",
+          "version": 1,
+          "node_count": 6,
+          "edge_count": 5,
+          "artifact_count": 12,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 1105,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Variables y expresiones algebraicas",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "variables_y_expresiones",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 749
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 472
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Traducción de enunciados a expresiones y ecuaciones",
+              "bloom_level": "APPLY",
+              "concept_key": "traduccion_a_lenguaje_algebraico",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 860
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 173
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Resolución de problemas con ecuaciones de primer grado",
+              "bloom_level": "APPLY",
+              "concept_key": "resolucion_de_ecuaciones_en_contexto",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 814
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 266
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 304
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Refuerzo de variables y escritura de expresiones",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "variables_y_expresiones",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 786
+                }
+              ]
+            },
+            {
+              "node_id": "node_05",
+              "title": "Refuerzo de la traducción algebraica y la igualdad",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "traduccion_a_lenguaje_algebraico",
+              "artifacts": [
+                {
+                  "artifact_id": "art_05_01",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 598
+                },
+                {
+                  "artifact_id": "art_05_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 207
+                }
+              ]
+            },
+            {
+              "node_id": "node_06",
+              "title": "Refuerzo de operaciones para resolver ecuaciones",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "resolucion_de_ecuaciones_en_contexto",
+              "artifacts": [
+                {
+                  "artifact_id": "art_06_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 770
+                },
+                {
+                  "artifact_id": "art_06_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 125
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_01",
+              "target": "node_04",
+              "type": "REMEDIATION_BRANCH"
+            },
+            {
+              "source": "node_02",
+              "target": "node_05",
+              "type": "REMEDIATION_BRANCH"
+            },
+            {
+              "source": "node_03",
+              "target": "node_06",
+              "type": "REMEDIATION_BRANCH"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 66,
+          "mean_jaccard": 0.1684,
+          "max_jaccard": 0.3368,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Las variables y las expresiones algebraicas permiten representar cantidades y operaciones usando letras y números.\n\nUna variable es una letra que representa una cantidad que puede cambiar o cuyo valor todavía no conocemos. Una expresión algebraica combina variables, números y operaciones; por ejemplo, x + 5 representa una cantidad x aumentada en 5.\n\nLa expresión depende de la operación que se quiera representar. Si x es la cantidad de cuadernos que tienes y recibes 5 más, la expresión es x + 5. Si cada cuaderno cuesta 5 dólares, el costo de x cuadernos es 5x. En x + 5 se suma 5; en 5x se multiplica 5 por x.\n\nUna variable representa una cantidad; una expresión algebraica indica cómo se relaci"
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "En una caja de materiales escolares hay una cantidad de lápices que puede cambiar de un día a otro. Para hablar de esa cantidad sin saber todavía el número exacto, podemos llamarla x.\n\nLa letra x funciona como una etiqueta para la cantidad de lápices. Si agregas 3 lápices, la cantidad se representa con x + 3; si tienes 3 grupos con x lápices en cada grupo, se representa con 3x. La letra no es el lápiz ni un número fijo: representa la cantidad que estamos considerando."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "En una feria escolar, el puntaje final se obtiene duplicando los puntos de un reto y sumando 4 puntos de participación. El puntaje final es 18. ¿Cuántos puntos obtuvo el reto?\n\nRepresentar la cantidad desconocida: Llamamos x a los puntos obtenidos en el reto.\nTraducir las operaciones: Duplicar los puntos se representa como 2x; sumar los 4 puntos de participación da 2x + 4.\n2x + 4\nExpresar el total: Como el puntaje final es 18, igualamos la expresión a 18.\n2x + 4 = 18\nEncontrar el valor: Restamos 4 a ambos miembros y luego dividimos entre 2.\n2x = 14; x = 7\nComprobar en el contexto: Duplicar 7 y sumar 4 da 18, que coincide con el puntaje final.\nResultado: El reto tuvo 7 puntos.\n\nPara traducir "
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 57,
+        "status": "APPROVED",
+        "published_sha256": "17186039508d1f80d5f00b61ed3be4b84942ca9a3c3d340ff6804b414d88e398"
+      }
+    }
+  },
+  "baseline": {
+    "ok": null,
+    "skipped": true
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 66542,
+      "prompt_tokens": 53918,
+      "completion_tokens": 12624,
+      "reasoning_tokens": 5502,
+      "cost_usd": 0.00944,
+      "cost_breakdown": {
+        "prompt_usd": 0.003127,
+        "completion_usd": 0.006312,
+        "total_usd": 0.009439,
+        "output_share": 0.6687
+      },
+      "generation_ms": 78092,
+      "wall_ms": 78368,
+      "attempts": 7,
+      "path_first_pass": false,
+      "cache_hit_tokens": 25164,
+      "cache_miss_tokens": 28754,
+      "node_count": 6,
+      "artifact_count": 12,
+      "words": 1105,
+      "words_per_artifact": 92.1,
+      "cost_per_artifact": 0.000787,
+      "cost_per_1k_words": 0.008543,
+      "avg_node_ms": 10484.2,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 15227,
+      "slowest_node_ms": 15900
+    },
+    "one_shot": null,
+    "ratios": null
+  },
+  "finished_at": "2026-12-21T04:49:23.579521+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "552faf3548fbfdc42949eed7688283cf2c5fd93baa5f5e55cf156825568b9241"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "29dfe13d9c55ddaca2cf39b721c90fd4a0850b0bbb2e5885c237ed9533d650b1"
+    }
+  }
+}

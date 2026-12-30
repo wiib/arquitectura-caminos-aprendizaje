@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Sincronización con el servidor (RF-14; PLAN-consumo-material.md, CM-D5). Solo se usa al tocar «Sincronizar». -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- «Pedir ayuda al modelo» (ADR-020): el botón se habilita solo con una red validada con internet. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Medición del lector integrado (D0, AR4a): desde Android 11, sin esta consulta la app no ve los motores TTS
+         instalados ni puede leer la versión del motor para la ficha del Anexo A. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/Theme.EdgeFeedback">
+
+        <!-- Requeridas por LiteRT-LM para el backend GPU (OpenCL); opcionales para no excluir dispositivos. -->
+        <uses-native-library android:name="libvndksupport.so" android:required="false" />
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

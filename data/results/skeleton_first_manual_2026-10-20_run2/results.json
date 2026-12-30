@@ -1,0 +1,1030 @@
+{
+  "run_id": "skeleton_first_manual_2026-10-20_run2",
+  "started_at": "2026-10-20T22:35:23.492457+00:00",
+  "config": {
+    "objective": "Resolver problemas cotidianos mediante ecuaciones lineales de primer grado aplicando las propiedades de la igualdad.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_9NO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 0.2,
+    "max_regeneration_retries": 3,
+    "llm_max_tokens": null,
+    "back_tier_configured": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v1 (prompt_templates)"
+    },
+    "pricing_note": "Costo orientativo del cliente: $0,14/M tokens de entrada y $0,28/M de salida."
+  },
+  "rag": {
+    "fragment_count": 3,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.1.20",
+        "official_source": "Currículo Nacional de Educación General Básica Superior - Área de Matemática (MINEDUC)",
+        "relevance_score": 0.3884,
+        "documented_misconceptions": [
+          {
+            "type": "SIGN_CHANGE_TRANSPOSITION_ERROR",
+            "description": "El estudiante pasa un término al otro lado de la igualdad sin cambiar su signo (ej. x + 5 = 12 -> x = 12 + 5)."
+          },
+          {
+            "type": "INVERSE_OPERATION_ERROR",
+            "description": "El estudiante confunde la operación inversa: en 3x = 12 intenta restar 3 en lugar de dividir para 3 (3x = 12 -> x = 12 - 3)."
+          },
+          {
+            "type": "DISTRIBUTIVE_OMISSION_ERROR",
+            "description": "Al aplicar la propiedad distributiva 2(x + 3), multiplica solo el primer término (2x + 3) omitiendo el segundo."
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.20: Resolver y plantear problemas de aplicación con enunciados que involucren ecuaciones de primer grado con una incógnita en el conjunto de números racionales (Q), e interpretar la solución dentro del contexto del problema planteado. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (aditiva y multiplicativa de la igualdad) de las operaciones entre números racionales para resolver ecuaciones e inecuaciones en pr"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.21",
+        "official_source": "Currículo Nacional de Educación General Básica Superior - Área de Matemática (MINEDUC)",
+        "relevance_score": 0.276,
+        "documented_misconceptions": [
+          {
+            "type": "VARIABLE_ISOLATION_CONFUSION",
+            "description": "Sustituir la variable despejada en la misma ecuación de la cual fue despejada, generando la tautología 0 = 0."
+          }
+        ],
+        "content_text": "Destreza M.4.1.21: Resolver problemas cotidianos y de otras áreas del conocimiento mediante el planteamiento y resolución de sistemas de dos ecuaciones lineales con dos incógnitas, utilizando métodos algebraicos (sustitución, igualación, reducción) y gráficos."
+      },
+      {
+        "curriculum_standard_code": "M.4.1.18",
+        "official_source": "Currículo Nacional de Educación General Básica Superior - Área de Matemática (MINEDUC)",
+        "relevance_score": 0.0,
+        "documented_misconceptions": [
+          {
+            "type": "LITERAL_CONCATENATION_ERROR",
+            "description": "Interpretar 'el doble de a' como '2 + a' en lugar del producto '2a'."
+          }
+        ],
+        "content_text": "Destreza M.4.1.18: Expresar enunciados verbales en lenguaje algebraico y viceversa, reconociendo el significado de letras como incógnitas o variables en situaciones sencillas de la vida diaria (doble de un número, mitad de una cantidad, aumento o disminución)."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 10977,
+    "prompt": {
+      "message_count": 4,
+      "characters": 8624,
+      "sha256": "9f62552a10cb931270c77489f92904b686694cfc804c4049d0376252437ef36b"
+    },
+    "metrics": {
+      "total_tokens_consumed": 4833,
+      "prompt_tokens": 2512,
+      "completion_tokens": 2321,
+      "reasoning_tokens": 1596,
+      "text_completion_tokens": 0,
+      "estimated_cost_usd": 0.001002,
+      "total_generation_time_ms": 10949,
+      "cache_hit_tokens": 2304,
+      "cache_miss_tokens": 208,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "deepseek-flash",
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 10955
+        }
+      ]
+    },
+    "structure": {
+      "plan_id": "18de8541-9ea1-44f9-8505-57844edb4d6b",
+      "title": "Ecuaciones lineales para resolver problemas cotidianos",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 9,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Del enunciado verbal al lenguaje algebraico",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "verbal_to_algebraic",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Relacionar frases cotidianas con expresiones algebraicas sencillas."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar el significado de la incógnita y la traducción de enunciados."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Propiedades de la igualdad",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "equality_properties",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar las propiedades de la igualdad y su uso en transformaciones equivalentes."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la aplicación de las propiedades aditiva y multiplicativa paso a paso."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Resolución de ecuaciones lineales de primer grado",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "linear_equation_solving",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Mostrar la resolución ordenada de ecuaciones con signos y operaciones inversas."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Ejercitar la resolución de ecuaciones evitando errores de transposición y operación inversa."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar el dominio del procedimiento antes de aplicarlo a problemas contextualizados."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Plantear y resolver problemas cotidianos con ecuaciones",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "linear_equation_word_problems",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Resolver problemas cotidianos que requieren plantear una ecuación de primer grado."
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Evaluar la traducción del enunciado, la resolución y la interpretación del resultado."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.1.20",
+        "M.4.1.21",
+        "M.4.1.18"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 10977,
+      "prompt": {
+        "message_count": 4,
+        "characters": 8624,
+        "sha256": "9f62552a10cb931270c77489f92904b686694cfc804c4049d0376252437ef36b"
+      },
+      "metrics": {
+        "total_tokens_consumed": 4833,
+        "prompt_tokens": 2512,
+        "completion_tokens": 2321,
+        "reasoning_tokens": 1596,
+        "text_completion_tokens": 0,
+        "estimated_cost_usd": 0.001002,
+        "total_generation_time_ms": 10949,
+        "cache_hit_tokens": 2304,
+        "cache_miss_tokens": 208,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "deepseek-flash",
+        "validation_warnings": [],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 10955
+          }
+        ]
+      },
+      "structure": {
+        "plan_id": "18de8541-9ea1-44f9-8505-57844edb4d6b",
+        "title": "Ecuaciones lineales para resolver problemas cotidianos",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 9,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Del enunciado verbal al lenguaje algebraico",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "verbal_to_algebraic",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Relacionar frases cotidianas con expresiones algebraicas sencillas."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar el significado de la incógnita y la traducción de enunciados."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Propiedades de la igualdad",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "equality_properties",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar las propiedades de la igualdad y su uso en transformaciones equivalentes."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la aplicación de las propiedades aditiva y multiplicativa paso a paso."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Resolución de ecuaciones lineales de primer grado",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "linear_equation_solving",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Mostrar la resolución ordenada de ecuaciones con signos y operaciones inversas."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Ejercitar la resolución de ecuaciones evitando errores de transposición y operación inversa."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar el dominio del procedimiento antes de aplicarlo a problemas contextualizados."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Plantear y resolver problemas cotidianos con ecuaciones",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "linear_equation_word_problems",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Resolver problemas cotidianos que requieren plantear una ecuación de primer grado."
+              },
+              {
+                "artifact_id": "art_04_02",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Evaluar la traducción del enunciado, la resolución y la interpretación del resultado."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.1.20",
+          "M.4.1.21",
+          "M.4.1.18"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 82063,
+      "job_id": "b7f35f3f-ccc3-4462-a0a0-43f7e6301dd8",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 14146,
+        "completion_tokens": 18316,
+        "reasoning_tokens": 10276,
+        "total_tokens": 32462,
+        "total_generation_time_ms": 82027,
+        "estimated_cost_usd": 0.007108,
+        "cache_hit_tokens": 9344,
+        "cache_miss_tokens": 4802
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 20602,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11506,
+            "sha256": "84f1154be49a8ff209a734b116e6595622f45c3e19c040bf456547efccc7ff60"
+          },
+          "metrics": {
+            "total_tokens_consumed": 7609,
+            "prompt_tokens": 3251,
+            "completion_tokens": 4358,
+            "reasoning_tokens": 2688,
+            "text_completion_tokens": 0,
+            "estimated_cost_usd": 0.001675,
+            "total_generation_time_ms": 20600,
+            "cache_hit_tokens": 1664,
+            "cache_miss_tokens": 1587,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 20601
+              }
+            ]
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 23408,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12540,
+            "sha256": "014a0d20482080533ede48a3705c7c7a5aaddc22954169012eef5eb16d953c64"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8920,
+            "prompt_tokens": 3551,
+            "completion_tokens": 5369,
+            "reasoning_tokens": 3125,
+            "text_completion_tokens": 0,
+            "estimated_cost_usd": 0.002,
+            "total_generation_time_ms": 23405,
+            "cache_hit_tokens": 2560,
+            "cache_miss_tokens": 991,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 23406
+              }
+            ]
+          },
+          "continuity": {
+            "concept_keys": [
+              "verbal_to_algebraic"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 22799,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12892,
+            "sha256": "4115789dd295c2e18b041ca3ed07977a8cb6b1b23444f2e0934efccf7a7829cb"
+          },
+          "metrics": {
+            "total_tokens_consumed": 9057,
+            "prompt_tokens": 3640,
+            "completion_tokens": 5417,
+            "reasoning_tokens": 2886,
+            "text_completion_tokens": 0,
+            "estimated_cost_usd": 0.002026,
+            "total_generation_time_ms": 22796,
+            "cache_hit_tokens": 2560,
+            "cache_miss_tokens": 1080,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 22797
+              }
+            ]
+          },
+          "continuity": {
+            "concept_keys": [
+              "verbal_to_algebraic",
+              "equality_properties"
+            ],
+            "misconceptions": [
+              "ONE_SIDED_OPERATION_ERROR",
+              "INVERSE_OPERATION_ERROR"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01",
+            "art_04_02"
+          ],
+          "wall_ms": 15229,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12658,
+            "sha256": "98f26a88e5b2aeb26f4bec452ddb46feda6fdbdc2b9d360dfd3041b31f297798"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6876,
+            "prompt_tokens": 3704,
+            "completion_tokens": 3172,
+            "reasoning_tokens": 1577,
+            "text_completion_tokens": 0,
+            "estimated_cost_usd": 0.001407,
+            "total_generation_time_ms": 15226,
+            "cache_hit_tokens": 2560,
+            "cache_miss_tokens": 1144,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "deepseek-flash",
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 15227
+              }
+            ]
+          },
+          "continuity": {
+            "concept_keys": [
+              "verbal_to_algebraic",
+              "equality_properties",
+              "linear_equation_solving"
+            ],
+            "misconceptions": [
+              "ONE_SIDED_OPERATION_ERROR",
+              "INVERSE_OPERATION_ERROR",
+              "SIGN_CHANGE_TRANSPOSITION_ERROR",
+              "DISTRIBUTIVE_OMISSION_ERROR"
+            ],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "7e0da24a-01cf-41d2-91e7-c67816796d31",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "18de8541-9ea1-44f9-8505-57844edb4d6b",
+        "bundle": {
+          "bundle_id": "daad9c98-d479-4fdb-978f-cda6157732b9",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 9,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 1945,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Del enunciado verbal al lenguaje algebraico",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "verbal_to_algebraic",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 1462
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 1956
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Propiedades de la igualdad",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "equality_properties",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 1632
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 1325
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Resolución de ecuaciones lineales de primer grado",
+              "bloom_level": "APPLY",
+              "concept_key": "linear_equation_solving",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 1318
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 667
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 242
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Plantear y resolver problemas cotidianos con ecuaciones",
+              "bloom_level": "APPLY",
+              "concept_key": "linear_equation_word_problems",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 1394
+                },
+                {
+                  "artifact_id": "art_04_02",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 379
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 36,
+          "mean_jaccard": 0.1758,
+          "max_jaccard": 0.3488,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina una caja cerrada con caramelos y una etiqueta que dice: «la caja más 4 caramelos sueltos pesan lo mismo que 10 caramelos». La etiqueta hace exactamente lo que hace el álgebra: cuenta con símbolos algo que en palabras sería larguísimo. Si llamamos c a lo que pesa la caja, la etiqueta se escribe c + 4 = 10. El lenguaje algebraico es, entonces, un traductor: recibe frases cotidianas y las convierte en expresiones cortas y precisas.\n\nEste traductor funciona con tres pasos:\n1) Pregunta: ¿qué cantidad no conozco y se repite en la frase? A esa cantidad le damos una letra, por ejemplo x.\n2) Pregunta: ¿qué le pasa a esa cantidad? Se la aumenta, se la disminuye, se la duplica, se la reparte.\n3"
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "EL SIGNIFICADO DE LA INCÓGNITA\nEn una expresión algebraica la letra se llama incógnita o variable. No es un adorno ni un objeto: es un número que todavía no conocemos y que, en un problema, se puede llegar a determinar. Por eso escribimos «sea x el número de cuadernos que compró Marta»: la letra guarda el lugar de una cantidad que aún no sabemos.\n\nPARTES DE UNA EXPRESIÓN ALGEBRAICA\nEn 3x − 2:\n• 3x y −2 son los términos.\n• 3 es el coeficiente: el número que multiplica a la letra. En 3x el coeficiente es 3.\n• x es la incógnita.\n• −2 es el término constante, porque no acompaña a ninguna letra.\nEl signo forma parte del término: en 3x − 2 el segundo término es −2, no 2.\n\nCÓMO TRADUCIR UN ENUNCIAD"
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Una ecuación es como una balanza en equilibrio: lo que está a la izquierda del signo = pesa exactamente lo mismo que lo que está a la derecha. Las propiedades de la igualdad son las reglas que permiten mover, quitar o repartir cantidades sin romper ese equilibrio.\n\nPROPIEDAD ADITIVA (UNIFORME) DE LA IGUALDAD\nSi a = b, entonces a + c = b + c y también a − c = b − c, para cualquier número racional c.\nEn palabras: si sumas o restas la misma cantidad en los dos lados de una igualdad, la igualdad se conserva.\n\nPROPIEDAD MULTIPLICATIVA (UNIFORME) DE LA IGUALDAD\nSi a = b, entonces a · c = b · c, para cualquier número racional c.\nSi c ≠ 0, entonces a ÷ c = b ÷ c.\nEn palabras: si multiplicas o divide"
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 4,
+        "status": "APPROVED",
+        "published_sha256": "bde1adf6f326655fb1c5912a9d095ed1068ae79a70ed62eadf9fe9e6a65aea58"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 41755,
+    "prompt": {
+      "message_count": 4,
+      "characters": 9033,
+      "sha256": "b819a8468b5955fcfa6e9687f80670329941a1da4e26609ac7a2ba284c54a944"
+    },
+    "metrics": {
+      "total_tokens_consumed": 24826,
+      "prompt_tokens": 12521,
+      "completion_tokens": 12305,
+      "reasoning_tokens": 471,
+      "text_completion_tokens": 0,
+      "estimated_cost_usd": 0.005198,
+      "total_generation_time_ms": 41744,
+      "cache_hit_tokens": 5248,
+      "cache_miss_tokens": 7273,
+      "regeneration_attempts": 2,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "deepseek-flash",
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 41753
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "lp-eq1g-9no-apply-2024-001",
+      "version": 1,
+      "node_count": 5,
+      "edge_count": 4,
+      "artifact_count": 9,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 1110,
+      "nodes": [
+        {
+          "node_id": "node_01_theory",
+          "title": "Propiedades de la Igualdad: La Balanza Matemática",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "eq_linear_equality_properties",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_theoretical",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 1079
+            },
+            {
+              "artifact_id": "art_01_analogy",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 812
+            }
+          ]
+        },
+        {
+          "node_id": "node_02_translation",
+          "title": "Del Lenguaje Verbal al Lenguaje Algebraico",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "verbal_algebraic_translation",
+          "artifacts": [
+            {
+              "artifact_id": "art_02_explanation",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 754
+            },
+            {
+              "artifact_id": "art_02_practice",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 439
+            }
+          ]
+        },
+        {
+          "node_id": "node_03_worked_example",
+          "title": "Ejemplo Resuelto: Ecuación con Propiedad Distributiva",
+          "bloom_level": "APPLY",
+          "concept_key": "eq_linear_distributive_solving",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_worked",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 1204
+            }
+          ]
+        },
+        {
+          "node_id": "node_04_practice",
+          "title": "Práctica Guiada: Despeje con Operaciones Inversas",
+          "bloom_level": "APPLY",
+          "concept_key": "eq_linear_transposition_rules",
+          "artifacts": [
+            {
+              "artifact_id": "art_04_practice",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 348
+            },
+            {
+              "artifact_id": "art_04_assessment",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 128
+            }
+          ]
+        },
+        {
+          "node_id": "node_05_contextual",
+          "title": "Aplicación al Mundo Real: Plantear, Resolver e Interpretar",
+          "bloom_level": "APPLY",
+          "concept_key": "eq_linear_contextual_problem_solving",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_worked",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 984
+            },
+            {
+              "artifact_id": "art_05_assessment",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 139
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01_theory",
+          "target": "node_02_translation",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02_translation",
+          "target": "node_03_worked_example",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03_worked_example",
+          "target": "node_04_practice",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_04_practice",
+          "target": "node_05_contextual",
+          "type": "PREREQUISITE"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 36,
+      "mean_jaccard": 0.1499,
+      "max_jaccard": 0.242,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01_theory",
+        "artifact_id": "art_01_theoretical",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Una ecuación de primer grado con una incógnita en Q es una igualdad en la que aparece una sola letra (la incógnita) elevada a la primera potencia y cuyos coeficientes son números racionales. Su forma general es ax + b = c, con a ≠ 0. Resolverla significa hallar el valor racional de x que hace verdadera la igualdad. Para lograrlo usamos dos propiedades de la igualdad: (1) Propiedad aditiva: si a = b, entonces a + c = b + c. Podemos sumar o restar el mismo número en ambos miembros sin romper la igualdad. (2) Propiedad multiplicativa: si a = b y c ≠ 0, entonces a × c = b × c. Podemos multiplicar o dividir ambos miembros por un mismo número distinto de cero. El conjunto solución de una ecuación "
+      },
+      {
+        "node_id": "node_01_theory",
+        "artifact_id": "art_01_analogy",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina una balanza de platillos en equilibrio sobre un mercado. En el plato izquierdo hay una caja de cartón sellada que contiene un número desconocido de canicas más 3 canicas sueltas. En el plato derecho hay 11 canicas. Como la balanza está en equilibrio, se cumple que x + 3 = 11. Para averiguar cuántas canicas hay dentro de la caja sin romper el equilibrio, retiras 3 canicas del plato derecho y, a la vez, 3 canicas sueltas del plato izquierdo: x + 3 - 3 = 11 - 3, de donde x = 8. Si la caja estuviera repetida tres veces (3x = 21), la propiedad multiplicativa equivale a repartir el contenido de los 21 en tres grupos iguales, es decir, dividir ambos platos entre 3: x = 7. Cada movimiento qu"
+      },
+      {
+        "node_id": "node_02_translation",
+        "artifact_id": "art_02_explanation",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Antes de resolver una ecuación debemos plantearla. Traducir un enunciado verbal al lenguaje algebraico consiste en representar una cantidad desconocida con una letra y expresar las relaciones con operaciones. Claves de traducción: 'un número' → x; 'el doble de un número' → 2x (producto, nunca 2 + x); 'el triple de un número aumentado en 4' → 3x + 4; 'la mitad de un número' → x/2; 'el exceso de un número sobre 5' → x - 5; 'las tres cuartas partes de un número' → (3/4)x. Es esencial distinguir la jerarquía de las operaciones: 'el triple de la suma de un número y 4' se escribe 3(x + 4), mientras que 'el triple de un número, aumentado en 4' se escribe 3x + 4. Ambas expresiones no son equivalente"
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 37295,
+      "prompt_tokens": 16658,
+      "completion_tokens": 20637,
+      "reasoning_tokens": 11872,
+      "cost_usd": 0.00811,
+      "generation_ms": 92976,
+      "wall_ms": 93040,
+      "attempts": 5,
+      "cache_hit_tokens": 11648,
+      "cache_miss_tokens": 5010,
+      "node_count": 4,
+      "artifact_count": 9,
+      "avg_node_ms": 20506.8
+    },
+    "one_shot": {
+      "tokens": 24826,
+      "prompt_tokens": 12521,
+      "completion_tokens": 12305,
+      "reasoning_tokens": 471,
+      "cost_usd": 0.005198,
+      "generation_ms": 41744,
+      "wall_ms": 41755,
+      "attempts": 2,
+      "cache_hit_tokens": 5248,
+      "cache_miss_tokens": 7273,
+      "node_count": 5,
+      "artifact_count": 9
+    },
+    "ratios": {
+      "tokens": 1.5023,
+      "cost_usd": 1.5602,
+      "generation_ms": 2.2273,
+      "wall_ms": 2.2282
+    }
+  },
+  "finished_at": "2026-10-20T22:37:38.321459+00:00"
+}

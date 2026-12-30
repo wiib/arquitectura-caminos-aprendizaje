@@ -1,0 +1,839 @@
+{
+  "bundle_id": "598920fb-9514-4df3-a621-af12e36674d3",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Modelado y resolución de problemas con sistemas de ecuaciones lineales 2x2",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_10MO",
+    "learning_objective": "Plantear y resolver problemas de texto mediante sistemas de dos ecuaciones lineales con dos incógnitas, interpretando y juzgando la validez de la solución en contexto.",
+    "bloom_target": "ANALYZE",
+    "rag_source_references": [
+      "M.4.1.56",
+      "M.4.1.55",
+      "M.4.1.20"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Traducción de problemas verbales a sistemas de ecuaciones 2x2",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "traduccion_enunciados_sistemas_2x2",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_01",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Imagina que en una tienda entregan cajas sorpresa de dos tipos: cajas verdes y cajas rojas. No sabes cuántos lápices contiene cada caja, pero sabes que todas las cajas del mismo color tienen idéntica cantidad de lápices. Si colocas en una balanza 2 cajas verdes y 3 rojas, el marcador registra 29 lápices. Luego, en una segunda pesada, colocas 1 caja verde y 4 rojas, y el marcador registra 27 lápices.\n\nCada caja cerrada representa una incógnita: un valor numérico fijo que desconocemos por el momento. La letra 'x' no simboliza 'la caja verde', sino la cantidad de lápices dentro de cada caja verde. De la misma forma, 'y' representa la cantidad de lápices dentro de cada caja roja. Las dos pesadas distintas forman dos ecuaciones independientes que deben cumplirse simultáneamente: 2x + 3y = 29 y x + 4y = 27. Tener dos condiciones conectadas es lo que define a un sistema de dos ecuaciones con dos incógnitas.",
+            "hints": [
+              "Recuerda que la letra representa el número de objetos dentro del paquete, no el objeto en sí.",
+              "Cada pesada independiente genera una igualdad distinta con las mismas cantidades desconocidas."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_01_analogy_rule",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Al formular {concept}, recuerda que {rule}. ¿Qué cantidad desconocida representa cada incógnita?",
+                "variables": [
+                  "concept",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_01_analogy_guiding",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Si confudes la letra con el objeto, piensa: {guiding_question}",
+                "variables": [
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b01",
+                "role": "CONTEXT",
+                "text": "Imagina que en una tienda entregan cajas sorpresa de dos tipos: cajas verdes y cajas rojas. No sabes cuántos lápices contiene cada caja, pero sabes que todas las cajas del mismo color tienen idéntica cantidad de lápices. Si colocas en una balanza 2 cajas verdes y 3 rojas, el marcador registra 29 lápices. Luego, en una segunda pesada, colocas 1 caja verde y 4 rojas, y el marcador registra 27 lápices."
+              },
+              {
+                "kind": "MEDIA",
+                "block_id": "art_01_01_b02",
+                "media_kind": "IMAGE",
+                "request": {
+                  "description": "Una balanza de dos platos que equilibra dos cajas verdes y tres rojas frente a veintinueve lápices sueltos.",
+                  "purpose": "Mostrar visualmente que cada caja contiene una cantidad fija desconocida que mantiene el equilibrio de la balanza."
+                },
+                "accessibility": {
+                  "alt_text": "Balanza de dos platos con dos cajas verdes y tres rojas en un plato y 29 lápices en el otro.",
+                  "long_description": "En el platillo izquierdo hay dos cajas verdes marcadas con una incógnita y tres cajas rojas. En el platillo derecho hay veintinueve lápices individuales alineados, mostrando un equilibrio perfecto horizontal."
+                },
+                "asset": null
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b03",
+                "role": "EXPLANATION",
+                "text": "Cada caja cerrada representa una incógnita: un valor numérico fijo que desconocemos por el momento. La letra 'x' no simboliza 'la caja verde', sino la cantidad de lápices dentro de cada caja verde. De la misma forma, 'y' representa la cantidad de lápices dentro de cada caja roja. Las dos pesadas distintas forman dos ecuaciones independientes que deben cumplirse simultáneamente: 2x + 3y = 29 y x + 4y = 27. Tener dos condiciones conectadas es lo que define a un sistema de dos ecuaciones con dos incógnitas."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_02",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Resolver problemas verbales exige traducir información redactada en lenguaje común a expresiones algebraicas exactas. En los sistemas 2x2, el primer paso consiste en definir de manera precisa las cantidades numéricas desconocidas.\n\nUna incógnita es una cantidad numérica medible o contable, no un objeto ni una etiqueta abreviada. Por ejemplo, definir 'c = cuadernos' es incorrecto porque un cuaderno no es un número; la definición precisa debe ser 'c = precio en dólares de un cuaderno' o 'c = número de cuadernos comprados'. Un sistema de dos ecuaciones lineales con dos incógnitas está formado por dos condiciones algebraicas lineales que se verifican simultáneamente para los mismos valores de las incógnitas.\n\nFlujo secuencial que parte de identificar las cantidades desconocidas, avanza definiendo las variables con su unidad correspondiente, formula la primera y segunda ecuación, y culmina ensamblando el sistema de ecuaciones 2x2.\n\nPara asegurar que las ecuaciones representen fielmente el problema, cada condición del texto debe relacionar términos con las mismas unidades de medida. Si el enunciado indica una relación de suma total de artículos, como 'entre manzanas y peras hay 30 frutas', la igualdad x + y = 30 suma cantidades de unidades. Si otra condición describe el costo total, como 'el costo total fue de 45 dólares a 1.20 dólares por manzana y 1.80 dólares por pera', la ecuación correspondiente 1.20x + 1.80y = 45 relaciona valores monetarios. Ambas igualdades deben coexistir para encontrar el único par de números que cumple las dos restricciones al mismo tiempo.\n\nEn conclusión, modelar un sistema 2x2 requiere definir cada variable como una medida con unidad clara y formular dos ecuaciones independientes que reflejen las dos condiciones dadas por el enunciado.",
+            "hints": [
+              "Verifica siempre que cada incógnita declare qué mide y en qué unidades.",
+              "Comprueba que cada término dentro de una misma ecuación tenga la misma dimensión o unidad de medida."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_02_concept_def",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Excelente formulación de {concept}. Recuerda siempre que {rule}.",
+                "variables": [
+                  "concept",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_02_error_label",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Detectamos {student_error}. Para corregirlo, ten presente que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b01",
+                "role": "INTRO",
+                "text": "Resolver problemas verbales exige traducir información redactada en lenguaje común a expresiones algebraicas exactas. En los sistemas 2x2, el primer paso consiste en definir de manera precisa las cantidades numéricas desconocidas."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b02",
+                "role": "DEFINITION",
+                "text": "Una incógnita es una cantidad numérica medible o contable, no un objeto ni una etiqueta abreviada. Por ejemplo, definir 'c = cuadernos' es incorrecto porque un cuaderno no es un número; la definición precisa debe ser 'c = precio en dólares de un cuaderno' o 'c = número de cuadernos comprados'. Un sistema de dos ecuaciones lineales con dos incógnitas está formado por dos condiciones algebraicas lineales que se verifican simultáneamente para los mismos valores de las incógnitas."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_01_02_b03",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "paso1",
+                      "label": "1. Leer e identificar cantidades",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "paso2",
+                      "label": "2. Definir variables con unidad",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso3",
+                      "label": "3. Plantear primera ecuacion",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso4",
+                      "label": "4. Plantear segunda ecuacion",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso5",
+                      "label": "5. Ensamblar sistema 2x2",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "paso1",
+                      "target": "paso2",
+                      "label": null
+                    },
+                    {
+                      "source": "paso2",
+                      "target": "paso3",
+                      "label": null
+                    },
+                    {
+                      "source": "paso3",
+                      "target": "paso4",
+                      "label": null
+                    },
+                    {
+                      "source": "paso4",
+                      "target": "paso5",
+                      "label": null
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama en cadena con cinco etapas para traducir enunciados a sistemas 2x2.",
+                    "long_description": "Flujo secuencial que parte de identificar las cantidades desconocidas, avanza definiendo las variables con su unidad correspondiente, formula la primera y segunda ecuación, y culmina ensamblando el sistema de ecuaciones 2x2."
+                  }
+                }
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b04",
+                "role": "EXPLANATION",
+                "text": "Para asegurar que las ecuaciones representen fielmente el problema, cada condición del texto debe relacionar términos con las mismas unidades de medida. Si el enunciado indica una relación de suma total de artículos, como 'entre manzanas y peras hay 30 frutas', la igualdad x + y = 30 suma cantidades de unidades. Si otra condición describe el costo total, como 'el costo total fue de 45 dólares a 1.20 dólares por manzana y 1.80 dólares por pera', la ecuación correspondiente 1.20x + 1.80y = 45 relaciona valores monetarios. Ambas igualdades deben coexistir para encontrar el único par de números que cumple las dos restricciones al mismo tiempo."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b05",
+                "role": "SUMMARY",
+                "text": "En conclusión, modelar un sistema 2x2 requiere definir cada variable como una medida con unidad clara y formular dos ecuaciones independientes que reflejen las dos condiciones dadas por el enunciado."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Resolución algebraica de sistemas 2x2",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "resolucion_algebraica_sistemas_2x2",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve el siguiente sistema de dos ecuaciones lineales con dos incógnitas por el método de reducción:\nEcuación 1: 2x + 3y = 29\nEcuación 2: x + 4y = 27\nEncuentra el par ordenado (x, y) que satisface simultáneamente ambas ecuaciones.\n\nIgualar coeficientes con signo opuesto: Multiplicamos la segunda ecuación por -2 para que el coeficiente de x sea el opuesto del coeficiente de x en la primera ecuación. Cuidamos multiplicar cada término por -2.\n-2(x + 4y) = -2(27) produce -2x - 8y = -54\nSumar miembro a miembro para eliminar x: Sumamos verticalmente la primera ecuación (2x + 3y = 29) con la ecuación transformada (-2x - 8y = -54). Los términos con x se anulan: (2x - 2x) + (3y - 8y) = 29 - 54.\n-5y = -25\nDespejar la primera incógnita: Dividimos ambos miembros entre -5, recordando que la división entre números negativos da un resultado positivo.\ny = -25 / -5, por lo tanto y = 5\nSustituir para hallar la segunda incógnita: Reemplazamos y = 5 en la Ecuación 2 original (x + 4y = 27) para calcular el valor de x.\nx + 4(5) = 27, entonces x + 20 = 27, y al restar 20 obtenemos x = 7\nComprobar la solución en ambas ecuaciones: Verificamos que el par (7, 5) cumple las dos igualdades: 2(7) + 3(5) = 14 + 15 = 29, y 7 + 4(5) = 7 + 20 = 27.\nSolución: (x = 7, y = 5)\nResultado: x = 7, y = 5\n\nUn error frecuente consiste en dar por terminado el procedimiento al hallar únicamente la primera incógnita (por ejemplo, quedarse solo con y = 5), o multiplicar por -2 únicamente el miembro izquierdo de la ecuación olvidando multiplicar el término independiente (27).\n\nLa solución completa de un sistema 2x2 siempre está formada por dos valores que actúan en conjunto como un par ordenado (x, y). Al multiplicar una ecuación por un número negativo, la operación debe aplicarse a absolutamente todos sus términos.",
+            "hints": [
+              "Multiplica cada término de la ecuación por el factor elegido, sin omitir el término independiente de la derecha.",
+              "Un sistema 2x2 queda resuelto solo cuando calculas el valor de ambas incógnitas."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_paso_red",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Observa el error: {student_error}. Recuerda que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve el siguiente sistema de dos ecuaciones lineales con dos incógnitas por el método de reducción:\nEcuación 1: 2x + 3y = 29\nEcuación 2: x + 4y = 27\nEncuentra el par ordenado (x, y) que satisface simultáneamente ambas ecuaciones."
+              },
+              {
+                "kind": "STEPS",
+                "block_id": "art_02_01_b02",
+                "steps": [
+                  {
+                    "label": "Igualar coeficientes con signo opuesto",
+                    "text": "Multiplicamos la segunda ecuación por -2 para que el coeficiente de x sea el opuesto del coeficiente de x en la primera ecuación. Cuidamos multiplicar cada término por -2.",
+                    "expression": "-2(x + 4y) = -2(27) produce -2x - 8y = -54"
+                  },
+                  {
+                    "label": "Sumar miembro a miembro para eliminar x",
+                    "text": "Sumamos verticalmente la primera ecuación (2x + 3y = 29) con la ecuación transformada (-2x - 8y = -54). Los términos con x se anulan: (2x - 2x) + (3y - 8y) = 29 - 54.",
+                    "expression": "-5y = -25"
+                  },
+                  {
+                    "label": "Despejar la primera incógnita",
+                    "text": "Dividimos ambos miembros entre -5, recordando que la división entre números negativos da un resultado positivo.",
+                    "expression": "y = -25 / -5, por lo tanto y = 5"
+                  },
+                  {
+                    "label": "Sustituir para hallar la segunda incógnita",
+                    "text": "Reemplazamos y = 5 en la Ecuación 2 original (x + 4y = 27) para calcular el valor de x.",
+                    "expression": "x + 4(5) = 27, entonces x + 20 = 27, y al restar 20 obtenemos x = 7"
+                  },
+                  {
+                    "label": "Comprobar la solución en ambas ecuaciones",
+                    "text": "Verificamos que el par (7, 5) cumple las dos igualdades: 2(7) + 3(5) = 14 + 15 = 29, y 7 + 4(5) = 7 + 20 = 27.",
+                    "expression": "Solución: (x = 7, y = 5)"
+                  }
+                ],
+                "final_answer": "x = 7, y = 5"
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b03",
+                "role": "COMMON_MISTAKE",
+                "text": "Un error frecuente consiste en dar por terminado el procedimiento al hallar únicamente la primera incógnita (por ejemplo, quedarse solo con y = 5), o multiplicar por -2 únicamente el miembro izquierdo de la ecuación olvidando multiplicar el término independiente (27)."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b04",
+                "role": "SUMMARY",
+                "text": "La solución completa de un sistema 2x2 siempre está formada por dos valores que actúan en conjunto como un par ordenado (x, y). Al multiplicar una ecuación por un número negativo, la operación debe aplicarse a absolutamente todos sus términos."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Resuelve algebraicamente el siguiente sistema de ecuaciones lineales:\nEcuación 1: 3x - y = 7\nEcuación 2: 2x + y = 8\nDetermina la solución completa (x, y) que cumple ambas condiciones.\n\n¿Cuál es la solución completa del sistema de ecuaciones?",
+            "hints": [
+              "Observa que los coeficientes de y ya tienen signos opuestos (-1 y +1); sumar ambas ecuaciones directamente eliminará esa variable.",
+              "Luego de hallar el valor de x, no olvides sustituirlo en cualquiera de las ecuaciones originales para despejar y."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es la solución completa del sistema de ecuaciones?",
+              "options": [
+                {
+                  "option_id": "opt_correct",
+                  "text": "x = 3, y = 2",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Al sumar verticalmente ambas ecuaciones, los términos con y se cancelan: 5x = 15, de donde x = 3. Sustituyendo x = 3 en la segunda ecuación: 2(3) + y = 8, resulta 6 + y = 8, por lo que y = 2.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_sign_err",
+                  "text": "x = 3, y = -2",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Hallaste x = 3 correctamente, pero cometiste un error de signos al despejar y: en la ecuación 3(3) - y = 7 se obtiene 9 - y = 7, es decir -y = -2, lo cual implica y = 2 positivo, no -2.",
+                  "misconception_type": "ELIMINATION_SIGN_ERROR"
+                },
+                {
+                  "option_id": "opt_single_var",
+                  "text": "x = 3 únicamente",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Calculaste de forma adecuada la primera incógnita, pero resolver un sistema de dos variables requiere hallar el par ordenado completo (x, y).",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                },
+                {
+                  "option_id": "opt_operator_err",
+                  "text": "x = 1, y = 6",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Restaste las dos ecuaciones en lugar de sumarlas y asumiste de forma incorrecta la cancelación de los términos en y sin distribuir adecuadamente el signo de resta.",
+                  "misconception_type": "EQUALS_AS_OPERATOR"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_guia_socr",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "¿{guiding_question} para completar el concepto de {concept}?",
+                "variables": [
+                  "guiding_question",
+                  "concept"
+                ]
+              },
+              {
+                "template_id": "tpl_sign_rem",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Se identificó {student_error}. Aplica la regla: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_02_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve algebraicamente el siguiente sistema de ecuaciones lineales:\nEcuación 1: 3x - y = 7\nEcuación 2: 2x + y = 8\nDetermina la solución completa (x, y) que cumple ambas condiciones."
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_02_02_b02",
+                "rubric": {
+                  "question_prompt": "¿Cuál es la solución completa del sistema de ecuaciones?",
+                  "options": [
+                    {
+                      "option_id": "opt_correct",
+                      "text": "x = 3, y = 2",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Correcto. Al sumar verticalmente ambas ecuaciones, los términos con y se cancelan: 5x = 15, de donde x = 3. Sustituyendo x = 3 en la segunda ecuación: 2(3) + y = 8, resulta 6 + y = 8, por lo que y = 2.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_sign_err",
+                      "text": "x = 3, y = -2",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Hallaste x = 3 correctamente, pero cometiste un error de signos al despejar y: en la ecuación 3(3) - y = 7 se obtiene 9 - y = 7, es decir -y = -2, lo cual implica y = 2 positivo, no -2.",
+                      "misconception_type": "ELIMINATION_SIGN_ERROR"
+                    },
+                    {
+                      "option_id": "opt_single_var",
+                      "text": "x = 3 únicamente",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Calculaste de forma adecuada la primera incógnita, pero resolver un sistema de dos variables requiere hallar el par ordenado completo (x, y).",
+                      "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                    },
+                    {
+                      "option_id": "opt_operator_err",
+                      "text": "x = 1, y = 6",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Restaste las dos ecuaciones en lugar de sumarlas y asumiste de forma incorrecta la cancelación de los términos en y sin distribuir adecuadamente el signo de resta.",
+                      "misconception_type": "EQUALS_AS_OPERATOR"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Refuerzo en signos y eliminación de términos",
+      "node_type": "REMEDIATION",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "resolucion_algebraica_sistemas_2x2",
+      "mastery_threshold": 0.6,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Considera el siguiente sistema de dos ecuaciones lineales:\nEcuación 1: 3x + 2y = 16\nEcuación 2: x + y = 6\nPara eliminar la incógnita y mediante el método de reducción, multiplicaremos la Ecuación 2 por -2. Analicemos el procedimiento para distribuir el signo negativo sin errores.\n\nEl diagrama muestra la secuencia de operaciones: primero multiplicar el factor negativo por el término con x, luego por el término con y, después por el término numérico del lado derecho, y finalmente sumar miembro a miembro con la otra ecuación.\n\nDistribuir el factor negativo en toda la ecuación: Multiplicamos cada término de x + y = 6 por -2, incluyendo el término independiente del lado derecho.\n-2(x) - 2(y) = -2(6) resulta en -2x - 2y = -12\nSumar miembro a miembro para anular la incógnita: Sumamos verticalmente la Ecuación 1 (3x + 2y = 16) con la ecuación transformada (-2x - 2y = -12). Los términos +2y y -2y tienen signos opuestos y se cancelan.\n(3x - 2x) + (2y - 2y) = 16 - 12 produce x = 4\nSustituir para hallar la segunda incógnita: Reemplazamos x = 4 en la Ecuación 2 original para calcular el valor de y.\n4 + y = 6, por lo que y = 6 - 4 = 2\nResultado: x = 4, y = 2; la solución es el par ordenado (4, 2).\n\nEl error frecuente ocurre al multiplicar únicamente la variable de interés o dejar sin cambiar el signo del término independiente (por ejemplo, escribir -2x - 2y = 6). Si no multiplicas ambos lados de la igualdad por el factor negativo completo, la equivalencia de la ecuación se rompe y el valor obtenido para x no cumplirá el sistema original.\n\nEn el método de reducción, multiplicar por un número negativo requiere aplicar la propiedad distributiva a cada término de ambos miembros antes de realizar la suma vertical.",
+            "hints": [
+              "Asegúrate de aplicar la multiplicación por el número negativo a los dos lados de la igualdad.",
+              "Verifica que los coeficientes de la variable que deseas eliminar queden con el mismo valor numérico pero con signos contrarios."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_sign_remediation",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Al revisar tu paso detectamos: {student_error}. Ten presente que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_socratic_balance",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para conservar la equivalencia usando {concept}, pregúntate: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b01",
+                "role": "PROBLEM",
+                "text": "Considera el siguiente sistema de dos ecuaciones lineales:\nEcuación 1: 3x + 2y = 16\nEcuación 2: x + y = 6\nPara eliminar la incógnita y mediante el método de reducción, multiplicaremos la Ecuación 2 por -2. Analicemos el procedimiento para distribuir el signo negativo sin errores."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_03_01_b02",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "p1",
+                      "label": "Multiplicar (-2) por el término x",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "p2",
+                      "label": "Multiplicar (-2) por el término y",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "p3",
+                      "label": "Multiplicar (-2) por el término numérico 6",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "p4",
+                      "label": "Sumar miembro a miembro con la Ecuación 1",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "p1",
+                      "target": "p2",
+                      "label": null
+                    },
+                    {
+                      "source": "p2",
+                      "target": "p3",
+                      "label": null
+                    },
+                    {
+                      "source": "p3",
+                      "target": "p4",
+                      "label": null
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Cadena de cuatro pasos para distribuir un factor negativo en una ecuación y sumar verticalmente.",
+                    "long_description": "El diagrama muestra la secuencia de operaciones: primero multiplicar el factor negativo por el término con x, luego por el término con y, después por el término numérico del lado derecho, y finalmente sumar miembro a miembro con la otra ecuación."
+                  }
+                }
+              },
+              {
+                "kind": "STEPS",
+                "block_id": "art_03_01_b03",
+                "steps": [
+                  {
+                    "label": "Distribuir el factor negativo en toda la ecuación",
+                    "text": "Multiplicamos cada término de x + y = 6 por -2, incluyendo el término independiente del lado derecho.",
+                    "expression": "-2(x) - 2(y) = -2(6) resulta en -2x - 2y = -12"
+                  },
+                  {
+                    "label": "Sumar miembro a miembro para anular la incógnita",
+                    "text": "Sumamos verticalmente la Ecuación 1 (3x + 2y = 16) con la ecuación transformada (-2x - 2y = -12). Los términos +2y y -2y tienen signos opuestos y se cancelan.",
+                    "expression": "(3x - 2x) + (2y - 2y) = 16 - 12 produce x = 4"
+                  },
+                  {
+                    "label": "Sustituir para hallar la segunda incógnita",
+                    "text": "Reemplazamos x = 4 en la Ecuación 2 original para calcular el valor de y.",
+                    "expression": "4 + y = 6, por lo que y = 6 - 4 = 2"
+                  }
+                ],
+                "final_answer": "x = 4, y = 2; la solución es el par ordenado (4, 2)."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b04",
+                "role": "COMMON_MISTAKE",
+                "text": "El error frecuente ocurre al multiplicar únicamente la variable de interés o dejar sin cambiar el signo del término independiente (por ejemplo, escribir -2x - 2y = 6). Si no multiplicas ambos lados de la igualdad por el factor negativo completo, la equivalencia de la ecuación se rompe y el valor obtenido para x no cumplirá el sistema original."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b05",
+                "role": "SUMMARY",
+                "text": "En el método de reducción, multiplicar por un número negativo requiere aplicar la propiedad distributiva a cada término de ambos miembros antes de realizar la suma vertical."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Interpretación y validación de soluciones en contexto",
+      "node_type": "STANDARD",
+      "bloom_level": "ANALYZE",
+      "concept_key": "analisis_validez_contextual_sistemas",
+      "mastery_threshold": 0.8,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_01",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Un club deportivo compra balones de fútbol (x) y de baloncesto (y). En total se compran 15 balones. Cada balón de fútbol cuesta 20 dólares y cada balón de baloncesto cuesta 30 dólares. El tesorero registra un gasto total de 500 dólares y plantea el sistema:\nx + y = 15\n20x + 30y = 500\n\nAl resolver algebraicamente el sistema por sustitución o reducción, se obtiene el par ordenado x = -5 e y = 20. El siguiente diagrama muestra el proceso de verificación del resultado.\n\nCadena de tres pasos: inicia con la solución algebraica x = -5 e y = 20, pasa por la verificación de que las cantidades deben ser no negativas, y concluye que la solución no es admisible en la vida real.\n\n¿Qué conclusión es pedagógica y contextualmente correcta sobre el resultado obtenido?",
+            "hints": [
+              "Verifica si los valores numéricos obtenidos para cada incógnita pueden representar objetos físicos reales.",
+              "Recuerda que una solución algebraica válida puede ser rechazada si contradice las condiciones naturales del problema planteado."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Qué conclusión es pedagógica y contextualmente correcta sobre el resultado obtenido?",
+              "options": [
+                {
+                  "option_id": "opt_01_correct",
+                  "text": "La solución satisface formalmente las ecuaciones, pero no es admisible en el contexto real porque es imposible comprar una cantidad negativa de balones.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Identifica correctamente que en un problema del mundo real las cantidades físicas de objetos exigen x ≥ 0 e y ≥ 0, por lo que el resultado algebraico carece de sentido práctico.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_01_dist1",
+                  "text": "La solución es totalmente válida en la situación real porque (-5) + 20 da 15 balones y el costo total suma exactamente 500 dólares.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Evalúa únicamente la consistencia aritmética de las ecuaciones sin considerar el significado físico de las variables en el problema real.",
+                  "misconception_type": "IGNORING_REAL_WORLD_CONSTRAINTS"
+                },
+                {
+                  "option_id": "opt_01_dist2",
+                  "text": "El sistema no tiene solución algebraica, por lo que las rectas son paralelas y no existe ningún par de números que cumpla las igualdades.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Confunde la incompatibilidad de la solución con la realidad física con la falta de solución algebraica del sistema.",
+                  "misconception_type": "CONFUSING_NO_SOLUTION_WITH_INVALID_CONTEXT"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_context_check",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Al resolver problemas reales, recuerda que {concept}. {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_01_b01",
+                "role": "PROBLEM",
+                "text": "Un club deportivo compra balones de fútbol (x) y de baloncesto (y). En total se compran 15 balones. Cada balón de fútbol cuesta 20 dólares y cada balón de baloncesto cuesta 30 dólares. El tesorero registra un gasto total de 500 dólares y plantea el sistema:\nx + y = 15\n20x + 30y = 500\n\nAl resolver algebraicamente el sistema por sustitución o reducción, se obtiene el par ordenado x = -5 e y = 20. El siguiente diagrama muestra el proceso de verificación del resultado."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_04_01_b02",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "sol",
+                      "label": "Solución algebraica: x = -5, y = 20",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "restriccion",
+                      "label": "Verificar dominio real: balones x ≥ 0 e y ≥ 0",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "juicio",
+                      "label": "Dictamen: solución contextual no admisible",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "sol",
+                      "target": "restriccion",
+                      "label": "contrastar"
+                    },
+                    {
+                      "source": "restriccion",
+                      "target": "juicio",
+                      "label": "x es negativo"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama de flujo para verificar la validez contextual de la solución de un sistema.",
+                    "long_description": "Cadena de tres pasos: inicia con la solución algebraica x = -5 e y = 20, pasa por la verificación de que las cantidades deben ser no negativas, y concluye que la solución no es admisible en la vida real."
+                  }
+                }
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_04_01_b03",
+                "rubric": {
+                  "question_prompt": "¿Qué conclusión es pedagógica y contextualmente correcta sobre el resultado obtenido?",
+                  "options": [
+                    {
+                      "option_id": "opt_01_correct",
+                      "text": "La solución satisface formalmente las ecuaciones, pero no es admisible en el contexto real porque es imposible comprar una cantidad negativa de balones.",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Identifica correctamente que en un problema del mundo real las cantidades físicas de objetos exigen x ≥ 0 e y ≥ 0, por lo que el resultado algebraico carece de sentido práctico.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_01_dist1",
+                      "text": "La solución es totalmente válida en la situación real porque (-5) + 20 da 15 balones y el costo total suma exactamente 500 dólares.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Evalúa únicamente la consistencia aritmética de las ecuaciones sin considerar el significado físico de las variables en el problema real.",
+                      "misconception_type": "IGNORING_REAL_WORLD_CONSTRAINTS"
+                    },
+                    {
+                      "option_id": "opt_01_dist2",
+                      "text": "El sistema no tiene solución algebraica, por lo que las rectas son paralelas y no existe ningún par de números que cumpla las igualdades.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Confunde la incompatibilidad de la solución con la realidad física con la falta de solución algebraica del sistema.",
+                      "misconception_type": "CONFUSING_NO_SOLUTION_WITH_INVALID_CONTEXT"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_02",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Una artesana de Otavalo teje ponchos (x) y chalinas (y). Para cada poncho necesita 3 ovillos de lana y para cada chalina necesita 1 ovillo de lana. Para entregar un pedido cerrado debe elaborar exactamente 8 prendas completas y dispone en su taller de exactamente 19 ovillos de lana, utilizándolos todos.\n\nEl sistema que modela la confección del pedido es:\nx + y = 8\n3x + y = 19\n\nAl restar la primera ecuación de la segunda para eliminar y, se obtiene 2x = 11, de donde x = 5.5. Luego, al reemplazar en la primera ecuación, se obtiene y = 2.5.\n\nAl juzgar críticamente la validez de la solución x = 5.5 e y = 2.5 en relación con el contexto del pedido, ¿cuál es la decisión correcta?",
+            "hints": [
+              "Pregúntate qué tipo de valores numéricos (enteros, decimales o negativos) tienen sentido para contar prendas terminadas.",
+              "Analiza si la artesana puede entregar fracciones de un poncho o de una chalina en un pedido."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Al juzgar críticamente la validez de la solución x = 5.5 e y = 2.5 en relación con el contexto del pedido, ¿cuál es la decisión correcta?",
+              "options": [
+                {
+                  "option_id": "opt_02_correct",
+                  "text": "La solución no es admisible en la práctica porque las prendas terminadas deben ser números enteros positivos; no se pueden entregar prendas a medias.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Reconoce con precisión que las variables asociadas a objetos discretos (prendas terminadas) están restringidas al conjunto de los enteros positivos.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_02_dist1",
+                  "text": "La solución es válida y aplicable tal cual, puesto que 5.5 + 2.5 es igual a 8 y el gasto de ovillos es exactamente 19.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Ignora la naturaleza discreta de las prendas y valida la solución basándose exclusivamente en el cálculo numérico.",
+                  "misconception_type": "IGNORING_DISCRETE_DOMAIN_RESTRICTION"
+                },
+                {
+                  "option_id": "opt_02_dist2",
+                  "text": "Hubo un error de cálculo durante la resolución algebraica, porque los sistemas lineales de 2x2 nunca admiten respuestas decimales.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Cree erróneamente que las soluciones decimales son síntoma de procedimiento algebraico incorrecto en un sistema lineal.",
+                  "misconception_type": "FRACTION_MEANS_ERROR"
+                },
+                {
+                  "option_id": "opt_02_dist3",
+                  "text": "La solución es válida si se redondea libremente a 6 ponchos y 3 chalinas, sin importar que se requieran más ovillos o más prendas de las estipuladas.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Aplica un redondeo arbitrario que rompe simultáneamente ambas ecuaciones del modelo original.",
+                  "misconception_type": "ARBITRARY_ROUNDING_VIOLATION"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_discrete_validation",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Observa con atención: {rule}. ¿Qué nos dice eso sobre {guiding_question}?",
+                "variables": [
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_02_b01",
+                "role": "CONTEXT",
+                "text": "Una artesana de Otavalo teje ponchos (x) y chalinas (y). Para cada poncho necesita 3 ovillos de lana y para cada chalina necesita 1 ovillo de lana. Para entregar un pedido cerrado debe elaborar exactamente 8 prendas completas y dispone en su taller de exactamente 19 ovillos de lana, utilizándolos todos."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_02_b02",
+                "role": "EXPLANATION",
+                "text": "El sistema que modela la confección del pedido es:\nx + y = 8\n3x + y = 19\n\nAl restar la primera ecuación de la segunda para eliminar y, se obtiene 2x = 11, de donde x = 5.5. Luego, al reemplazar en la primera ecuación, se obtiene y = 2.5."
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_04_02_b03",
+                "rubric": {
+                  "question_prompt": "Al juzgar críticamente la validez de la solución x = 5.5 e y = 2.5 en relación con el contexto del pedido, ¿cuál es la decisión correcta?",
+                  "options": [
+                    {
+                      "option_id": "opt_02_correct",
+                      "text": "La solución no es admisible en la práctica porque las prendas terminadas deben ser números enteros positivos; no se pueden entregar prendas a medias.",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Reconoce con precisión que las variables asociadas a objetos discretos (prendas terminadas) están restringidas al conjunto de los enteros positivos.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_02_dist1",
+                      "text": "La solución es válida y aplicable tal cual, puesto que 5.5 + 2.5 es igual a 8 y el gasto de ovillos es exactamente 19.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Ignora la naturaleza discreta de las prendas y valida la solución basándose exclusivamente en el cálculo numérico.",
+                      "misconception_type": "IGNORING_DISCRETE_DOMAIN_RESTRICTION"
+                    },
+                    {
+                      "option_id": "opt_02_dist2",
+                      "text": "Hubo un error de cálculo durante la resolución algebraica, porque los sistemas lineales de 2x2 nunca admiten respuestas decimales.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Cree erróneamente que las soluciones decimales son síntoma de procedimiento algebraico incorrecto en un sistema lineal.",
+                      "misconception_type": "FRACTION_MEANS_ERROR"
+                    },
+                    {
+                      "option_id": "opt_02_dist3",
+                      "text": "La solución es válida si se redondea libremente a 6 ponchos y 3 chalinas, sin importar que se requieran más ovillos o más prendas de las estipuladas.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Aplica un redondeo arbitrario que rompe simultáneamente ambas ecuaciones del modelo original.",
+                      "misconception_type": "ARBITRARY_ROUNDING_VIOLATION"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": {
+        "operator": "LT",
+        "mastery_value": 0.6
+      }
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    }
+  ]
+}

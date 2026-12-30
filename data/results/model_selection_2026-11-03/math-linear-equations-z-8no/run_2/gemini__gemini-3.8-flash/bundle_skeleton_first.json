@@ -1,0 +1,823 @@
+{
+  "bundle_id": "637fbc6f-2d10-4ef5-9580-a0d77635065e",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Ecuaciones de primer grado en Z: balance, resolución y verificación",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_8VO",
+    "learning_objective": "Resolver ecuaciones de primer grado con una incógnita en el conjunto de los números enteros en situaciones cotidianas y verificar la solución.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.1.10",
+      "M.4.1.18",
+      "M.4.1.20"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Estructura de una ecuación y noción de equilibrio",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "concepto_igualdad_ecuacion",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_01",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Imagina una balanza clásica de dos platillos en perfecto equilibrio horizontal. En el platillo izquierdo hay una caja cerrada que contiene una cantidad desconocida de monedas idénticas y, junto a ella, 3 monedas sueltas. En el platillo derecho hay exactamente 8 monedas iguales a las anteriores. Como los platillos están al mismo nivel, sabemos que el peso total del lado izquierdo es idéntico al peso del lado derecho.\n\nEn matemática, esta balanza representa una ecuación. La caja con contenido desconocido es la incógnita (que llamamos x), las monedas sueltas son constantes numéricas y la barra equilibrada representa el signo igual (=). La situación se escribe como x + 3 = 8. Para descubrir cuántas monedas hay dentro de la caja sin desbalancear la balanza, quitamos 3 monedas de ambos platillos al mismo tiempo. Al hacerlo, la balanza permanece en equilibrio y nos muestra directamente que la caja contiene 5 monedas. Toda ecuación funciona bajo este mismo principio: lo que apliques en un lado debes aplicarlo en el otro para conservar el balance.",
+            "hints": [
+              "Observa que para mantener la balanza horizontal, cualquier objeto que retires de un plato debe retirarse también del otro."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_art01_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Recuerda que una balanza en equilibrio representa {concept}. ¿Qué acción mantiene el equilibrio según {rule}?",
+                "variables": [
+                  "concept",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b01",
+                "role": "CONTEXT",
+                "text": "Imagina una balanza clásica de dos platillos en perfecto equilibrio horizontal. En el platillo izquierdo hay una caja cerrada que contiene una cantidad desconocida de monedas idénticas y, junto a ella, 3 monedas sueltas. En el platillo derecho hay exactamente 8 monedas iguales a las anteriores. Como los platillos están al mismo nivel, sabemos que el peso total del lado izquierdo es idéntico al peso del lado derecho."
+              },
+              {
+                "kind": "MEDIA",
+                "block_id": "art_01_01_b02",
+                "media_kind": "IMAGE",
+                "request": {
+                  "description": "Balanza clásica de dos platos en equilibrio. En el plato izquierdo hay una caja con un signo de interrogación y 3 monedas sueltas. En el plato derecho hay 8 monedas sueltas.",
+                  "purpose": "Representar visualmente el equilibrio entre una cantidad desconocida combinada con cantidades conocidas frente a un total equivalente."
+                },
+                "accessibility": {
+                  "alt_text": "Ilustración de una balanza equilibrada con una caja misteriosa y 3 monedas en un plato, y 8 monedas en el otro plato.",
+                  "long_description": "La balanza de dos platos se encuentra perfectamente nivelada en posición horizontal. En el plato de la izquierda se observa una caja cerrada marcada con un signo de interrogación acompañada de 3 monedas de metal. En el plato de la derecha se encuentran 8 monedas idénticas agrupadas, mostrando que ambos lados tienen la misma masa total."
+                },
+                "asset": null
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b03",
+                "role": "EXPLANATION",
+                "text": "En matemática, esta balanza representa una ecuación. La caja con contenido desconocido es la incógnita (que llamamos x), las monedas sueltas son constantes numéricas y la barra equilibrada representa el signo igual (=). La situación se escribe como x + 3 = 8. Para descubrir cuántas monedas hay dentro de la caja sin desbalancear la balanza, quitamos 3 monedas de ambos platillos al mismo tiempo. Al hacerlo, la balanza permanece en equilibrio y nos muestra directamente que la caja contiene 5 monedas. Toda ecuación funciona bajo este mismo principio: lo que apliques en un lado debes aplicarlo en el otro para conservar el balance."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_02",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "En esta lección formalizaremos los elementos que componen una ecuación de primer grado en el conjunto de los números enteros (Z) y la propiedad fundamental que nos permite manipularla.\n\nUna ecuación de primer grado con una incógnita es una igualdad matemática entre dos expresiones algebraicas donde interviene una cantidad desconocida llamada incógnita, cuyo exponente es 1. Resolver la ecuación significa encontrar el valor entero de la incógnita que hace verdadera la igualdad.\n\nToda ecuación consta de partes bien definidas: el primer miembro es la expresión situada a la izquierda del signo igual, y el segundo miembro es la expresión situada a la derecha. Cada miembro está formado por términos separados por signos de suma o resta. Por ejemplo, en 2x + 3 = 11, el primer miembro es 2x + 3, el segundo miembro es 11, la incógnita es x y el coeficiente numérico que la multiplica es 2. Para transformar y simplificar una ecuación se aplica la propiedad uniforme de la igualdad: si sumamos, restamos, multiplicamos o dividimos (por un número distinto de cero) la misma cantidad entera en ambos miembros, la igualdad matemática se mantiene inalterada.\n\nEsquema jerárquico tipo árbol que inicia en la ecuación 2x + 3 = 11 y se divide en dos ramas: a la izquierda el primer miembro 2x + 3, que a su vez se divide en el término con incógnita 2x y el término constante 3; a la derecha se ubica el segundo miembro con el valor numérico 11.\n\nUna ecuación es una igualdad condicionada entre dos miembros. Reconocer sus términos y comprender que la propiedad uniforme conserva el equilibrio nos proporciona la herramienta base para aislar la incógnita y resolver ecuaciones con números enteros.",
+            "hints": [
+              "Recuerda que el signo igual divide la ecuación en dos miembros independientes con el mismo valor numérico."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_art01_02",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Excelente identificación de {concept}. Recuerda siempre que {rule}.",
+                "variables": [
+                  "concept",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b01",
+                "role": "INTRO",
+                "text": "En esta lección formalizaremos los elementos que componen una ecuación de primer grado en el conjunto de los números enteros (Z) y la propiedad fundamental que nos permite manipularla."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b02",
+                "role": "DEFINITION",
+                "text": "Una ecuación de primer grado con una incógnita es una igualdad matemática entre dos expresiones algebraicas donde interviene una cantidad desconocida llamada incógnita, cuyo exponente es 1. Resolver la ecuación significa encontrar el valor entero de la incógnita que hace verdadera la igualdad."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b03",
+                "role": "EXPLANATION",
+                "text": "Toda ecuación consta de partes bien definidas: el primer miembro es la expresión situada a la izquierda del signo igual, y el segundo miembro es la expresión situada a la derecha. Cada miembro está formado por términos separados por signos de suma o resta. Por ejemplo, en 2x + 3 = 11, el primer miembro es 2x + 3, el segundo miembro es 11, la incógnita es x y el coeficiente numérico que la multiplica es 2. Para transformar y simplificar una ecuación se aplica la propiedad uniforme de la igualdad: si sumamos, restamos, multiplicamos o dividimos (por un número distinto de cero) la misma cantidad entera en ambos miembros, la igualdad matemática se mantiene inalterada."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_01_02_b04",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "BRANCH",
+                  "nodes": [
+                    {
+                      "key": "ecuacion",
+                      "label": "Ecuación: 2x + 3 = 11",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "miembro1",
+                      "label": "Primer miembro: 2x + 3",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "miembro2",
+                      "label": "Segundo miembro: 11",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "incognita",
+                      "label": "Término con incógnita: 2x (x es la variable)",
+                      "shape": "END"
+                    },
+                    {
+                      "key": "constante",
+                      "label": "Término constante: +3",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "ecuacion",
+                      "target": "miembro1",
+                      "label": "lado izquierdo"
+                    },
+                    {
+                      "source": "ecuacion",
+                      "target": "miembro2",
+                      "label": "lado derecho"
+                    },
+                    {
+                      "source": "miembro1",
+                      "target": "incognita",
+                      "label": "descompone en"
+                    },
+                    {
+                      "source": "miembro1",
+                      "target": "constante",
+                      "label": "descompone en"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama conceptual que descompone la estructura de la ecuación 2x + 3 = 11 en miembros y términos.",
+                    "long_description": "Esquema jerárquico tipo árbol que inicia en la ecuación 2x + 3 = 11 y se divide en dos ramas: a la izquierda el primer miembro 2x + 3, que a su vez se divide en el término con incógnita 2x y el término constante 3; a la derecha se ubica el segundo miembro con el valor numérico 11."
+                  }
+                }
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b05",
+                "role": "SUMMARY",
+                "text": "Una ecuación es una igualdad condicionada entre dos miembros. Reconocer sus términos y comprender que la propiedad uniforme conserva el equilibrio nos proporciona la herramienta base para aislar la incógnita y resolver ecuaciones con números enteros."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Resolución de ecuaciones de primer grado en Z",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "resolucion_ecuaciones_enteros",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve la siguiente ecuación de primer grado en el conjunto de los números enteros: 3x + 5 = -16. Hallaremos el valor de x aplicando operaciones inversas en ambos miembros de la ecuación y verificaremos la solución.\n\nCancelar el término independiente: Para aislar el término con x, aplicamos la operación inversa de sumar 5, que es restar 5 en ambos miembros: 3x + 5 - 5 = -16 - 5. Al restar enteros con el mismo signo, sumamos sus valores absolutos conservando el signo negativo.\n3x = -21\nDespejar la incógnita: Como el 3 está multiplicando a x, aplicamos la operación inversa dividiendo ambos miembros entre 3: 3x / 3 = -21 / 3. Por la ley de signos, un número negativo dividido entre uno positivo da como resultado un número negativo.\nx = -7\nVerificar la igualdad: Reemplazamos x = -7 en la ecuación original para confirmar que ambos miembros tengan el mismo valor: 3(-7) + 5 = -21 + 5 = -16.\n-16 = -16\nResultado: x = -7\n\nUn error común al despejar es cambiar de lado un término sin invertir su operación, escribiendo por ejemplo 3x = -16 + 5 (lo que daría -11), o restar 3 en lugar de dividir en el paso final (escribiendo x = -21 - 3). Cada operación debe cancelarse estrictamente con su operación inversa en ambos lados.\n\nPara resolver una ecuación de la forma ax + b = c en Z, primero se cancela la suma o resta del término independiente aplicando su operación inversa, y luego se divide para el coeficiente de la incógnita cuidando la ley de signos.",
+            "hints": [
+              "Identifica qué operación afecta primero a toda la expresión antes de despejar la incógnita.",
+              "Recuerda que la operación inversa de la suma es la resta y la de la multiplicación es la división."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_worked_inv",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para despejar el término, recuerda que {rule}. ¿Qué operación inversa debes aplicar?",
+                "variables": [
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve la siguiente ecuación de primer grado en el conjunto de los números enteros: 3x + 5 = -16. Hallaremos el valor de x aplicando operaciones inversas en ambos miembros de la ecuación y verificaremos la solución."
+              },
+              {
+                "kind": "STEPS",
+                "block_id": "art_02_01_b02",
+                "steps": [
+                  {
+                    "label": "Cancelar el término independiente",
+                    "text": "Para aislar el término con x, aplicamos la operación inversa de sumar 5, que es restar 5 en ambos miembros: 3x + 5 - 5 = -16 - 5. Al restar enteros con el mismo signo, sumamos sus valores absolutos conservando el signo negativo.",
+                    "expression": "3x = -21"
+                  },
+                  {
+                    "label": "Despejar la incógnita",
+                    "text": "Como el 3 está multiplicando a x, aplicamos la operación inversa dividiendo ambos miembros entre 3: 3x / 3 = -21 / 3. Por la ley de signos, un número negativo dividido entre uno positivo da como resultado un número negativo.",
+                    "expression": "x = -7"
+                  },
+                  {
+                    "label": "Verificar la igualdad",
+                    "text": "Reemplazamos x = -7 en la ecuación original para confirmar que ambos miembros tengan el mismo valor: 3(-7) + 5 = -21 + 5 = -16.",
+                    "expression": "-16 = -16"
+                  }
+                ],
+                "final_answer": "x = -7"
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b03",
+                "role": "COMMON_MISTAKE",
+                "text": "Un error común al despejar es cambiar de lado un término sin invertir su operación, escribiendo por ejemplo 3x = -16 + 5 (lo que daría -11), o restar 3 en lugar de dividir en el paso final (escribiendo x = -21 - 3). Cada operación debe cancelarse estrictamente con su operación inversa en ambos lados."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b04",
+                "role": "SUMMARY",
+                "text": "Para resolver una ecuación de la forma ax + b = c en Z, primero se cancela la suma o resta del término independiente aplicando su operación inversa, y luego se divide para el coeficiente de la incógnita cuidando la ley de signos."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "En una estación meteorológica de la sierra ecuatoriana, el doble de la temperatura mínima registrada x (en grados Celsius), aumentada en 6 grados, equivale exactamente a -10 grados Celsius. Esta situación se representa mediante la ecuación: 2x + 6 = -10.\n\n¿Cuál es el valor de x que resuelve la ecuación 2x + 6 = -10?",
+            "hints": [
+              "Primero resta 6 en ambos lados de la igualdad para aislar el término 2x.",
+              "Luego divide el resultado entre 2 y aplica la ley de signos para la división de números enteros."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el valor de x que resuelve la ecuación 2x + 6 = -10?",
+              "options": [
+                {
+                  "option_id": "opt_correct",
+                  "text": "x = -8",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Al restar 6 en ambos miembros obtenemos 2x = -10 - 6 = -16. Luego, dividimos ambos miembros entre 2: x = -16 / 2 = -8.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_sign_error",
+                  "text": "x = -2",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Transpusiste el 6 sumando al miembro derecho en lugar de restarlo, calculando erróneamente 2x = -10 + 6 = -4.",
+                  "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR"
+                },
+                {
+                  "option_id": "opt_op_error",
+                  "text": "x = -18",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Tras obtener 2x = -16, restaste 2 en lugar de dividir entre 2, aplicando una operación equivocada para despejar la multiplicación.",
+                  "misconception_type": "INVERSE_OPERATION_ERROR"
+                },
+                {
+                  "option_id": "opt_negative_error",
+                  "text": "x = 8",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Realizaste las operaciones numéricas pero omitiste la ley de signos: al dividir un entero negativo (-16) entre uno positivo (2), el resultado debe ser negativo.",
+                  "misconception_type": "NEGATIVE_SIGN_ERROR"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_practice_remediation",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Observamos que ocurrió un error: {student_error}. Ten presente que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_practice_hint",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para hallar el valor de {concept}, reflexiona: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_02_b01",
+                "role": "PROBLEM",
+                "text": "En una estación meteorológica de la sierra ecuatoriana, el doble de la temperatura mínima registrada x (en grados Celsius), aumentada en 6 grados, equivale exactamente a -10 grados Celsius. Esta situación se representa mediante la ecuación: 2x + 6 = -10."
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_02_02_b02",
+                "rubric": {
+                  "question_prompt": "¿Cuál es el valor de x que resuelve la ecuación 2x + 6 = -10?",
+                  "options": [
+                    {
+                      "option_id": "opt_correct",
+                      "text": "x = -8",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Correcto. Al restar 6 en ambos miembros obtenemos 2x = -10 - 6 = -16. Luego, dividimos ambos miembros entre 2: x = -16 / 2 = -8.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_sign_error",
+                      "text": "x = -2",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Transpusiste el 6 sumando al miembro derecho en lugar de restarlo, calculando erróneamente 2x = -10 + 6 = -4.",
+                      "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR"
+                    },
+                    {
+                      "option_id": "opt_op_error",
+                      "text": "x = -18",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Tras obtener 2x = -16, restaste 2 en lugar de dividir entre 2, aplicando una operación equivocada para despejar la multiplicación.",
+                      "misconception_type": "INVERSE_OPERATION_ERROR"
+                    },
+                    {
+                      "option_id": "opt_negative_error",
+                      "text": "x = 8",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Realizaste las operaciones numéricas pero omitiste la ley de signos: al dividir un entero negativo (-16) entre uno positivo (2), el resultado debe ser negativo.",
+                      "misconception_type": "NEGATIVE_SIGN_ERROR"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Refuerzo en operaciones inversas y signos al despejar",
+      "node_type": "REMEDIATION",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "resolucion_ecuaciones_enteros",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Al resolver ecuaciones en los números enteros, a veces se memoriza la frase 'pasa al otro lado con signo contrario'. Esta idea incompleta suele provocar errores al dividir entre números negativos. En este nodo reforzaremos el principio matemático real: la propiedad uniforme y las operaciones inversas.\n\nLa propiedad uniforme establece que si aplicamos exactamente la misma operación con el mismo número en ambos miembros de una igualdad, la igualdad se conserva. Por ello, para aislar una incógnita usamos la operación inversa correspondiente: la resta neutraliza a la suma, la suma a la resta, la división a la multiplicación y la multiplicación a la división.\n\nEl diagrama presenta una cadena de cuatro pasos: primero identificar la operación principal, segundo neutralizar términos aditivos en ambos miembros, tercero neutralizar coeficientes conservando su signo mediante división o multiplicación, y cuarto verificar la solución en la ecuación inicial.\n\nObserva con atención la diferencia entre sumar/restar y multiplicar/dividir. Si tienes x + 4 = 10, restas 4 en ambos lados porque restar es lo inverso de sumar: x + 4 - 4 = 10 - 4, lo que da x = 6. En cambio, si tienes -3x = 12, el número -3 está multiplicando a la x. La operación inversa no es sumar 3, sino dividir ambos miembros entre exactamente -3: -3x / (-3) = 12 / (-3). Aplicando la ley de signos en la división, obtenemos x = -4. El coeficiente que divide mantiene su propio signo negativo.\n\nEn resumen: al cancelar una suma o resta, cambiamos el signo del término porque usamos la suma o resta opuesta. Al cancelar una multiplicación o división, dividimos o multiplicamos por el mismo número conservando íntegro su signo.",
+            "hints": [
+              "Recuerda que al dividir para despejar un coeficiente, este conserva su propio signo negativo o positivo."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_regla_signos_inversas",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Cuidado: al despejar se aplicó {student_error}. Recuerda que la regla establece: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b01",
+                "role": "INTRO",
+                "text": "Al resolver ecuaciones en los números enteros, a veces se memoriza la frase 'pasa al otro lado con signo contrario'. Esta idea incompleta suele provocar errores al dividir entre números negativos. En este nodo reforzaremos el principio matemático real: la propiedad uniforme y las operaciones inversas."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b02",
+                "role": "DEFINITION",
+                "text": "La propiedad uniforme establece que si aplicamos exactamente la misma operación con el mismo número en ambos miembros de una igualdad, la igualdad se conserva. Por ello, para aislar una incógnita usamos la operación inversa correspondiente: la resta neutraliza a la suma, la suma a la resta, la división a la multiplicación y la multiplicación a la división."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_03_01_b03",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "identificar",
+                      "label": "Identificar la operación que afecta a la incógnita",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "inv_aditiva",
+                      "label": "Neutralizar sumas o restas sumando o restando en ambos miembros",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "inv_multiplica",
+                      "label": "Neutralizar coeficientes multiplicando o dividiendo por el mismo entero y su signo",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "verificacion",
+                      "label": "Comprobar el valor obtenido en la igualdad original",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "identificar",
+                      "target": "inv_aditiva",
+                      "label": "Paso 1"
+                    },
+                    {
+                      "source": "inv_aditiva",
+                      "target": "inv_multiplica",
+                      "label": "Paso 2"
+                    },
+                    {
+                      "source": "inv_multiplica",
+                      "target": "verificacion",
+                      "label": "Paso 3"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama de flujo lineal con los pasos para aplicar operaciones inversas al despejar una incógnita.",
+                    "long_description": "El diagrama presenta una cadena de cuatro pasos: primero identificar la operación principal, segundo neutralizar términos aditivos en ambos miembros, tercero neutralizar coeficientes conservando su signo mediante división o multiplicación, y cuarto verificar la solución en la ecuación inicial."
+                  }
+                }
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b04",
+                "role": "EXPLANATION",
+                "text": "Observa con atención la diferencia entre sumar/restar y multiplicar/dividir. Si tienes x + 4 = 10, restas 4 en ambos lados porque restar es lo inverso de sumar: x + 4 - 4 = 10 - 4, lo que da x = 6. En cambio, si tienes -3x = 12, el número -3 está multiplicando a la x. La operación inversa no es sumar 3, sino dividir ambos miembros entre exactamente -3: -3x / (-3) = 12 / (-3). Aplicando la ley de signos en la división, obtenemos x = -4. El coeficiente que divide mantiene su propio signo negativo."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b05",
+                "role": "SUMMARY",
+                "text": "En resumen: al cancelar una suma o resta, cambiamos el signo del término porque usamos la suma o resta opuesta. Al cancelar una multiplicación o división, dividimos o multiplicamos por el mismo número conservando íntegro su signo."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Resolución de problemas en contextos cotidianos y verificación",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "modelado_problemas_verificacion",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_01",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "En una estación meteorológica del páramo andino, la temperatura registrada a la medianoche fue de -3 °C. Durante la madrugada descendió varios grados hasta marcar -11 °C al amanecer. Si modelamos este cambio con la ecuación -3 + x = -11, observa la recta numérica que representa las dos temperaturas y el salto x hacia la izquierda para determinar la variación térmica producida.\n\nLa recta numérica va de -15 a 5 con marcas cada unidad. Presenta un punto en -3 rotulado como Inicio y un punto en -11 rotulado como Final, unidos por un salto rotulado x hacia la izquierda.\n\n¿Cuál es el valor de x que resuelve la ecuación -3 + x = -11 y cómo se comprueba dicho resultado?",
+            "hints": [
+              "Para neutralizar el -3 en el miembro izquierdo, aplica la operación inversa sumando 3 en ambos lados.",
+              "Al resolver -11 + 3, recuerda conservar el signo del número con mayor valor absoluto."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el valor de x que resuelve la ecuación -3 + x = -11 y cómo se comprueba dicho resultado?",
+              "options": [
+                {
+                  "option_id": "opt_correct",
+                  "text": "x = -8 °C, comprobando que -3 + (-8) = -11.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Para despejar x sumamos 3 en ambos miembros (-11 + 3 = -8). Al sustituir x por -8 en la expresión inicial, la igualdad se comprueba con exactitud.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_sign_error",
+                  "text": "x = -14 °C, comprobando que -3 + (-14) = -11.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se restó 3 en lugar de sumar el opuesto aditivo (+3), conservando erróneamente el signo negativo al despejar.",
+                  "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR"
+                },
+                {
+                  "option_id": "opt_inv_op_error",
+                  "text": "x = 8 °C, comprobando que -3 + 8 = -11.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se sumaron las magnitudes sin respetar las reglas de adición en Z: -11 + 3 da un resultado negativo, no positivo.",
+                  "misconception_type": "NEGATIVE_SIGN_ERROR"
+                },
+                {
+                  "option_id": "opt_magnitude_error",
+                  "text": "x = 14 °C, comprobando que -3 + 14 = -11.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se ignoraron los signos negativos de las temperaturas originales al plantear el cálculo aritmético.",
+                  "misconception_type": "NEGATIVE_SIGN_ERROR"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_practice_hint",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para despejar {concept}, debes aplicar la propiedad uniforme: {rule}. Pregúntate: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_01_b01",
+                "role": "PROBLEM",
+                "text": "En una estación meteorológica del páramo andino, la temperatura registrada a la medianoche fue de -3 °C. Durante la madrugada descendió varios grados hasta marcar -11 °C al amanecer. Si modelamos este cambio con la ecuación -3 + x = -11, observa la recta numérica que representa las dos temperaturas y el salto x hacia la izquierda para determinar la variación térmica producida."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_04_01_b02",
+                "spec": {
+                  "kind": "NUMBER_LINE",
+                  "spec_version": 1,
+                  "x_min": -15.0,
+                  "x_max": 5.0,
+                  "tick_step": 1.0,
+                  "points": [
+                    {
+                      "value": -3.0,
+                      "label": "Inicio (-3)",
+                      "filled": true
+                    },
+                    {
+                      "value": -11.0,
+                      "label": "Final (-11)",
+                      "filled": true
+                    }
+                  ],
+                  "intervals": [],
+                  "jumps": [
+                    {
+                      "start": -3.0,
+                      "end": -11.0,
+                      "label": "x"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Recta numérica que muestra el desplazamiento térmico x desde -3 hasta -11.",
+                    "long_description": "La recta numérica va de -15 a 5 con marcas cada unidad. Presenta un punto en -3 rotulado como Inicio y un punto en -11 rotulado como Final, unidos por un salto rotulado x hacia la izquierda."
+                  }
+                }
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_04_01_b03",
+                "rubric": {
+                  "question_prompt": "¿Cuál es el valor de x que resuelve la ecuación -3 + x = -11 y cómo se comprueba dicho resultado?",
+                  "options": [
+                    {
+                      "option_id": "opt_correct",
+                      "text": "x = -8 °C, comprobando que -3 + (-8) = -11.",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Correcto. Para despejar x sumamos 3 en ambos miembros (-11 + 3 = -8). Al sustituir x por -8 en la expresión inicial, la igualdad se comprueba con exactitud.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_sign_error",
+                      "text": "x = -14 °C, comprobando que -3 + (-14) = -11.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se restó 3 en lugar de sumar el opuesto aditivo (+3), conservando erróneamente el signo negativo al despejar.",
+                      "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR"
+                    },
+                    {
+                      "option_id": "opt_inv_op_error",
+                      "text": "x = 8 °C, comprobando que -3 + 8 = -11.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se sumaron las magnitudes sin respetar las reglas de adición en Z: -11 + 3 da un resultado negativo, no positivo.",
+                      "misconception_type": "NEGATIVE_SIGN_ERROR"
+                    },
+                    {
+                      "option_id": "opt_magnitude_error",
+                      "text": "x = 14 °C, comprobando que -3 + 14 = -11.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se ignoraron los signos negativos de las temperaturas originales al plantear el cálculo aritmético.",
+                      "misconception_type": "NEGATIVE_SIGN_ERROR"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_02",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Un comerciante inició su jornada con una deuda de 15 dólares (-15). Durante la tarde cobró 4 cuotas idénticas de igual valor c a clientes morosos, finalizando el día con un saldo favorable de 25 dólares (+25). Esta situación se modela con la ecuación lineal: 4c - 15 = 25. El diagrama esquematiza los pasos necesarios para resolver y verificar la ecuación.\n\nDiagrama en cadena lineal de cuatro pasos: inicio con el planteamiento 4c - 15 = 25, neutralización del término independiente sumando 15, división entre el coeficiente 4, y finalización con la verificación por sustitución numérica.\n\n¿Cuál es el valor monetario de cada cuota cobrada c y cuál es el procedimiento completo que lo verifica?",
+            "hints": [
+              "Suma 15 en ambos miembros de la ecuación para dejar únicamente el término 4c a la izquierda.",
+              "Sustituye el valor hallado en el miembro izquierdo de la ecuación original para verificar que resulte 25."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el valor monetario de cada cuota cobrada c y cuál es el procedimiento completo que lo verifica?",
+              "options": [
+                {
+                  "option_id": "opt_eval_correct",
+                  "text": "c = 10 dólares. Al sumar 15 queda 4c = 40, luego se divide entre 4 (c = 10). Se comprueba calculando 4(10) - 15 = 40 - 15 = 25.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Excelente. Neutralizaste la resta sumando 15 en ambos miembros, luego despejaste c dividiendo para 4 y confirmaste la solución por sustitución numérica directa.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_eval_sign",
+                  "text": "c = 2.5 dólares. Al restar 15 queda 4c = 10, luego se divide entre 4 (c = 2.5). Se comprueba calculando 4(2.5) + 15 = 25.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Error de transposición de signo: para neutralizar -15 se debe sumar 15 en el segundo miembro, no restarlo.",
+                  "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR"
+                },
+                {
+                  "option_id": "opt_eval_op",
+                  "text": "c = 36 dólares. Al sumar 15 queda 4c = 40, luego se resta 4 (c = 36). Se comprueba calculando 4(36) - 15 = 25.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Error de operación inversa: el coeficiente 4 multiplica a la incógnita c, por lo que debe dividirse entre 4 y no restarse.",
+                  "misconception_type": "INVERSE_OPERATION_ERROR"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_assessment_feedback",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Se ha detectado el siguiente error: {student_error}. Recuerda que la regla fundamental es: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_02_b01",
+                "role": "PROBLEM",
+                "text": "Un comerciante inició su jornada con una deuda de 15 dólares (-15). Durante la tarde cobró 4 cuotas idénticas de igual valor c a clientes morosos, finalizando el día con un saldo favorable de 25 dólares (+25). Esta situación se modela con la ecuación lineal: 4c - 15 = 25. El diagrama esquematiza los pasos necesarios para resolver y verificar la ecuación."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_04_02_b02",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "n1",
+                      "label": "Planteamiento: 4c - 15 = 25",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "n2",
+                      "label": "Sumar 15 en ambos lados",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "n3",
+                      "label": "Dividir entre 4 ambos lados",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "n4",
+                      "label": "Verificar sustituyendo c",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "n1",
+                      "target": "n2",
+                      "label": "Paso 1"
+                    },
+                    {
+                      "source": "n2",
+                      "target": "n3",
+                      "label": "Paso 2"
+                    },
+                    {
+                      "source": "n3",
+                      "target": "n4",
+                      "label": "Paso 3"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama de bloques con el proceso de resolución y verificación de la ecuación 4c - 15 = 25.",
+                    "long_description": "Diagrama en cadena lineal de cuatro pasos: inicio con el planteamiento 4c - 15 = 25, neutralización del término independiente sumando 15, división entre el coeficiente 4, y finalización con la verificación por sustitución numérica."
+                  }
+                }
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_04_02_b03",
+                "rubric": {
+                  "question_prompt": "¿Cuál es el valor monetario de cada cuota cobrada c y cuál es el procedimiento completo que lo verifica?",
+                  "options": [
+                    {
+                      "option_id": "opt_eval_correct",
+                      "text": "c = 10 dólares. Al sumar 15 queda 4c = 40, luego se divide entre 4 (c = 10). Se comprueba calculando 4(10) - 15 = 40 - 15 = 25.",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Excelente. Neutralizaste la resta sumando 15 en ambos miembros, luego despejaste c dividiendo para 4 y confirmaste la solución por sustitución numérica directa.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_eval_sign",
+                      "text": "c = 2.5 dólares. Al restar 15 queda 4c = 10, luego se divide entre 4 (c = 2.5). Se comprueba calculando 4(2.5) + 15 = 25.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Error de transposición de signo: para neutralizar -15 se debe sumar 15 en el segundo miembro, no restarlo.",
+                      "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR"
+                    },
+                    {
+                      "option_id": "opt_eval_op",
+                      "text": "c = 36 dólares. Al sumar 15 queda 4c = 40, luego se resta 4 (c = 36). Se comprueba calculando 4(36) - 15 = 25.",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Error de operación inversa: el coeficiente 4 multiplica a la incógnita c, por lo que debe dividirse entre 4 y no restarse.",
+                      "misconception_type": "INVERSE_OPERATION_ERROR"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": {
+        "operator": "LT",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    }
+  ]
+}

@@ -1,0 +1,1155 @@
+{
+  "run_id": "run_2",
+  "started_at": "2026-12-05T05:38:52.905127+00:00",
+  "config": {
+    "objective_id": "math-pythagorean-theorem-8no",
+    "objective": "Aplicar el teorema de Pitágoras para calcular la longitud desconocida de la hipotenusa o de un cateto en triángulos rectángulos.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_8VO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 2,
+    "cache_state": "warm_expected",
+    "arm_order": "skeleton_first",
+    "arms": "both",
+    "code": {
+      "commit": "01f9abfa1edfa029f783510da708346c27b390dc",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v2"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v2",
+        "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      },
+      "cloud.feedback_reformulation": {
+        "prompt_id": "cloud.feedback_reformulation",
+        "prompt_version": "feedback-reformulation-v1",
+        "prompt_sha256": "277d3b66f44bef05dd2cee9adf7eebcc715ad3dd734a5bf2eeefb64f3cef8a05"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 2,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.2.15",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 393. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.4791,
+        "documented_misconceptions": [
+          {
+            "type": "PYTHAGORAS_FOR_ANY_TRIANGLE",
+            "description": "Usar la relación pitagórica para decidir si tres longitudes forman cualquier triángulo, aunque el teorema solo describe triángulos rectángulos.",
+            "source": "Taamneh, Díez-Palomar & Mallart-Solaz (2025), Examining the errors made by high school students while applying the Pythagorean Theorem, Bolema 39, e240229, sección 4.3. https://doi.org/10.1590/1980-4415v39a240229"
+          },
+          {
+            "type": "HYPOTENUSE_LEG_CONFUSION",
+            "description": "Confundir la hipotenusa con un cateto (sumar los cuadrados cuando el lado desconocido es un cateto).",
+            "source": "Taamneh, Díez-Palomar & Mallart-Solaz (2025), sección 2 (revisión de estudios previos). https://doi.org/10.1590/1980-4415v39a240229"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.2.15: Aplicar el teorema de Pitágoras en la resolución de triángulos rectángulos. Criterio de evaluación CE.M.4.6: Utiliza estrategias de descomposición en triángulos en el cálculo de áreas de figuras compuestas, y en el cálculo de cuerpos compuestos; aplica el teorema de Pitágoras y las relaciones trigonométricas para el cálculo de longitudes desconocidas de elementos de polígonos o cuerpos geométricos, como requerimiento previo a calcular áreas de polígon"
+      },
+      {
+        "curriculum_standard_code": "M.4.2.18",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 394. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.2504,
+        "documented_misconceptions": [
+          {
+            "type": "AREA_AS_PRODUCT_OF_SIDES",
+            "description": "Calcular el área de un triángulo o de un paralelogramo multiplicando las longitudes de sus lados, por analogía con el rectángulo, en lugar de usar base y altura.",
+            "source": "Herendiné-Kónya (2015), The level of understanding geometric measurement, CERME 9, pp. 540-541. https://hal.science/hal-01287005"
+          },
+          {
+            "type": "AREA_PERIMETER_CONFLICT",
+            "description": "Mezclar área y perímetro: aplicar el procedimiento del área para calcular el perímetro o tratar el perímetro como una cantidad que se suma por partes.",
+            "source": "Herendiné-Kónya (2015), p. 539. https://hal.science/hal-01287005"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.2.18: Calcular el área de polígonos regulares por descomposición en triángulos. Criterio de evaluación CE.M.4.6: Utiliza estrategias de descomposición en triángulos en el cálculo de áreas de figuras compuestas, y en el cálculo de cuerpos compuestos; aplica el teorema de Pitágoras y las relaciones trigonométricas para el cálculo de longitudes desconocidas de elementos de polígonos o cuerpos geométricos, como requerimiento previo a calcular áreas de polígonos"
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 5207,
+    "prompt": {
+      "message_count": 4,
+      "characters": 9496,
+      "sha256": "d5a9daafb7e5ee514601dab8c42bee6748aa575d88f99d2c2bd53509e014a1c0"
+    },
+    "metrics": {
+      "total_tokens_consumed": 3492,
+      "prompt_tokens": 2522,
+      "completion_tokens": 970,
+      "reasoning_tokens": 182,
+      "text_completion_tokens": 788,
+      "estimated_cost_usd": 0.000737,
+      "total_generation_time_ms": 5179,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 2522,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 970,
+      "validation_warnings": [
+        "El nodo 'Calcular la longitud de la hipotenusa' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Calcular la longitud de un cateto' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 5182
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "eda0cd41-1751-4bed-8c0b-b6bc26cdb74a",
+      "title": "Aplicación del teorema de Pitágoras en triángulos rectángulos",
+      "node_count": 3,
+      "edge_count": 2,
+      "artifact_count": 8,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Reconocer los elementos del triángulo rectángulo",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "elementos_triangulo_rectangulo",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar los elementos del triángulo rectángulo y la relación entre sus lados."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Vincular la identificación de hipotenusa y catetos con situaciones geométricas cotidianas."
+            },
+            {
+              "artifact_id": "art_01_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar la identificación del triángulo rectángulo, la hipotenusa y los catetos."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Calcular la longitud de la hipotenusa",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "calculo_hipotenusa_pitagoras",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la resolución ordenada de un caso con hipotenusa desconocida."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar el cálculo de hipotenusas en triángulos rectángulos."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Calcular la longitud de un cateto",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "calculo_cateto_pitagoras",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la resolución ordenada de un caso con un cateto desconocido."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar el cálculo de catetos en triángulos rectángulos."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la elección y aplicación del procedimiento según el lado desconocido."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.2.15",
+        "M.4.2.18"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 5207,
+      "prompt": {
+        "message_count": 4,
+        "characters": 9496,
+        "sha256": "d5a9daafb7e5ee514601dab8c42bee6748aa575d88f99d2c2bd53509e014a1c0"
+      },
+      "metrics": {
+        "total_tokens_consumed": 3492,
+        "prompt_tokens": 2522,
+        "completion_tokens": 970,
+        "reasoning_tokens": 182,
+        "text_completion_tokens": 788,
+        "estimated_cost_usd": 0.000737,
+        "total_generation_time_ms": 5179,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 2522,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 970,
+        "validation_warnings": [
+          "El nodo 'Calcular la longitud de la hipotenusa' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Calcular la longitud de un cateto' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 5182
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "eda0cd41-1751-4bed-8c0b-b6bc26cdb74a",
+        "title": "Aplicación del teorema de Pitágoras en triángulos rectángulos",
+        "node_count": 3,
+        "edge_count": 2,
+        "artifact_count": 8,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Reconocer los elementos del triángulo rectángulo",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "elementos_triangulo_rectangulo",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar los elementos del triángulo rectángulo y la relación entre sus lados."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Vincular la identificación de hipotenusa y catetos con situaciones geométricas cotidianas."
+              },
+              {
+                "artifact_id": "art_01_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar la identificación del triángulo rectángulo, la hipotenusa y los catetos."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Calcular la longitud de la hipotenusa",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "calculo_hipotenusa_pitagoras",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la resolución ordenada de un caso con hipotenusa desconocida."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar el cálculo de hipotenusas en triángulos rectángulos."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Calcular la longitud de un cateto",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "calculo_cateto_pitagoras",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la resolución ordenada de un caso con un cateto desconocido."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar el cálculo de catetos en triángulos rectángulos."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la elección y aplicación del procedimiento según el lado desconocido."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.2.15",
+          "M.4.2.18"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 18804,
+      "job_id": "b7124ba1-59bc-4cd2-a4e2-1a0dc2c8de10",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 3,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 3,
+        "prompt_tokens": 10412,
+        "completion_tokens": 2918,
+        "reasoning_tokens": 1054,
+        "text_completion_tokens": 1864,
+        "total_tokens": 13330,
+        "total_generation_time_ms": 18773,
+        "estimated_cost_usd": 0.002501,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 10412
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02",
+            "art_01_03"
+          ],
+          "wall_ms": 7147,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12717,
+            "sha256": "14b219106d206d52aaf6dda7735f1feb1e23f1f082a3ec734d1e080c76bafec7"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4386,
+            "prompt_tokens": 3306,
+            "completion_tokens": 1080,
+            "reasoning_tokens": 494,
+            "text_completion_tokens": 586,
+            "estimated_cost_usd": 0.000871,
+            "total_generation_time_ms": 7141,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3306,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1080,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7141
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 3773,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13539,
+            "sha256": "1486c112f27d09c3fedb80332e82ffea85e87a03c0735cac9f154eea446e3567"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4083,
+            "prompt_tokens": 3567,
+            "completion_tokens": 516,
+            "reasoning_tokens": 172,
+            "text_completion_tokens": 344,
+            "estimated_cost_usd": 0.000615,
+            "total_generation_time_ms": 3767,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3567,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 516,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 3768
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "elementos_triangulo_rectangulo"
+            ],
+            "misconceptions": [
+              "HYPOTENUSE_LEG_CONFUSION"
+            ],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 851
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 7872,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13377,
+            "sha256": "77f73e48b7d73cf3ed41aa55512ae2ca40268449d9966eba0ec312c7ddf0a08e"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4861,
+            "prompt_tokens": 3539,
+            "completion_tokens": 1322,
+            "reasoning_tokens": 388,
+            "text_completion_tokens": 934,
+            "estimated_cost_usd": 0.001015,
+            "total_generation_time_ms": 7865,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3539,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1322,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7866
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "elementos_triangulo_rectangulo",
+              "calculo_hipotenusa_pitagoras"
+            ],
+            "misconceptions": [
+              "HYPOTENUSE_LEG_CONFUSION"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 660
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "078f4baf-b031-4f4b-8f49-a06025e976f2",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "eda0cd41-1751-4bed-8c0b-b6bc26cdb74a",
+        "bundle": {
+          "bundle_id": "204ec233-c8da-488e-9014-217b542d52a9",
+          "version": 1,
+          "node_count": 3,
+          "edge_count": 2,
+          "artifact_count": 8,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 388,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Reconocer los elementos del triángulo rectángulo",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "elementos_triangulo_rectangulo",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 329
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 305
+                },
+                {
+                  "artifact_id": "art_01_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 109
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Calcular la longitud de la hipotenusa",
+              "bloom_level": "APPLY",
+              "concept_key": "calculo_hipotenusa_pitagoras",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 395
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 203
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Calcular la longitud de un cateto",
+              "bloom_level": "APPLY",
+              "concept_key": "calculo_cateto_pitagoras",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 438
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 227
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 92
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 28,
+          "mean_jaccard": 0.2051,
+          "max_jaccard": 0.7297,
+          "pairs_over_0_5": 2,
+          "pairs_over_0_5_rate": 0.0714,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Un triángulo rectángulo es aquel que tiene un ángulo recto, de 90°. Los dos lados que forman ese ángulo se llaman catetos. El lado opuesto al ángulo recto se llama hipotenusa y es el lado más largo. En un triángulo rectángulo, si los catetos miden a y b y la hipotenusa mide c, sus longitudes se relacionan mediante a² + b² = c²."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina una escalera apoyada contra una pared, con su base sobre el piso. La pared y el piso forman un ángulo recto; por eso, junto con la escalera delimitan un triángulo rectángulo. La parte de pared y el tramo de piso son los catetos, mientras que la escalera, opuesta al ángulo recto, es la hipotenusa."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_03",
+            "artifact_type": "FORMATIVE_ASSESSMENT",
+            "excerpt": "Usa la situación de la escalera apoyada contra una pared para identificar los lados del triángulo rectángulo."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 2,
+        "status": "APPROVED",
+        "published_sha256": "057430868deb9706adef7c4a68a59bcad65936b73a500e9fa6213c35e534499c"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 56348,
+    "prompt": {
+      "message_count": 4,
+      "characters": 12864,
+      "sha256": "5a45e1706f1ceb69a8c6929c1c6bdd0a51dfb0f9032c03872f10d9d1644f33f0"
+    },
+    "metrics": {
+      "total_tokens_consumed": 23729,
+      "prompt_tokens": 11802,
+      "completion_tokens": 11927,
+      "reasoning_tokens": 1988,
+      "text_completion_tokens": 9939,
+      "estimated_cost_usd": 0.006732,
+      "total_generation_time_ms": 56332,
+      "cache_hit_tokens": 4574,
+      "cache_miss_tokens": 7228,
+      "regeneration_attempts": 2,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v2",
+      "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop",
+        "stop"
+      ],
+      "price_periods": [
+        null,
+        null
+      ],
+      "max_call_completion_tokens": 6011,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 56342
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'nodes.0.artifacts.0.content_payload.assessment_rubric': {'question_prompt': 'Esta explicación presenta la relación entre los catetos y la hipotenusa en un triángulo rectángulo.', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.0.artifacts.1.content_payload.assessment_rubric': {'question_prompt': 'La analogía relaciona una escalera, una pared y el suelo con los lados de un triángulo rectángulo.', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.1.artifacts.0.content_payload.assessment_rubric': {'question_prompt': 'El ejemplo muestra cómo calcular la hipotenusa conociendo ambos catetos.', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.1.artifacts.1.content_payload.assessment_rubric': {'question_prompt': 'Ejercicio de práctica: calcula la hipotenusa de un triángulo rectángulo cuyos catetos miden 6 cm y 8 cm.', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.3.artifacts.0.content_payload.assessment_rubric': {'question_prompt': 'Repasa la identificación de catetos e hipotenusa para seleccionar la operación apropiada.', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.3.artifacts.1.content_payload.assessment_rubric': {'question_prompt': 'Calcula el cateto desconocido de un triángulo rectángulo con hipotenusa de 10 cm y cateto de 6 cm.', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.4.artifacts.0.content_payload.assessment_rubric': {'question_prompt': 'Calcula la longitud de una rampa que forma la hipotenusa de un triángulo rectángulo con catetos de 8 m y 15 m.', 'options': []} is not valid under any of the given schemas"
+          ],
+          "total_tokens": 9513,
+          "generation_time_ms": 30008,
+          "completion_tokens": 6011,
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "7b8a2c41-6d93-4f20-ae51-839c0b6d4f12",
+      "version": 1,
+      "node_count": 5,
+      "edge_count": 4,
+      "artifact_count": 9,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 403,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Reconocer la relación pitagórica",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "teorema_pitagoras_triangulo_rectangulo",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 399
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 371
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Calcular la hipotenusa",
+          "bloom_level": "APPLY",
+          "concept_key": "calculo_hipotenusa",
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 257
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 193
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Checkpoint: calcular un cateto y validar cuándo aplicar el teorema",
+          "bloom_level": "APPLY",
+          "concept_key": "evaluacion_aplicacion_pitagoras",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 108
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 117
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Refuerzo: distinguir hipotenusa y catetos",
+          "bloom_level": "APPLY",
+          "concept_key": "refuerzo_identificacion_lados",
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 401
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 170
+            }
+          ]
+        },
+        {
+          "node_id": "node_05",
+          "title": "Ampliación: resolver una situación geométrica",
+          "bloom_level": "APPLY",
+          "concept_key": "aplicacion_contextual_pitagoras",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 287
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_03",
+          "target": "node_05",
+          "type": "ACCELERATION_SHORTCUT"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 36,
+      "mean_jaccard": 0.1647,
+      "max_jaccard": 0.4098,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01",
+        "artifact_id": "art_01_01",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "El teorema de Pitágoras se aplica únicamente a triángulos rectángulos. Si a y b son las longitudes de los catetos y c es la longitud de la hipotenusa, entonces a² + b² = c². La hipotenusa está frente al ángulo recto. Para calcularla, se suman los cuadrados de los catetos y se extrae la raíz cuadrada. Para calcular un cateto, se resta de c² el cuadrado del otro cateto y se extrae la raíz cuadrada."
+      },
+      {
+        "node_id": "node_01",
+        "artifact_id": "art_01_02",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina una escalera apoyada contra una pared y el suelo. La pared y el suelo forman un ángulo recto; por eso, la escalera, la pared y el suelo delimitan un triángulo rectángulo. La escalera es la hipotenusa porque queda frente al ángulo recto. Si conoces las distancias vertical y horizontal, puedes calcular la longitud de la escalera aplicando el teorema de Pitágoras."
+      },
+      {
+        "node_id": "node_02",
+        "artifact_id": "art_02_01",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Ejemplo resuelto: un triángulo rectángulo tiene catetos de 9 cm y 12 cm. Para hallar la hipotenusa c, aplica c² = 9² + 12². Entonces c² = 81 + 144 = 225 y c = √225 = 15. La hipotenusa mide 15 cm. La respuesta es coherente porque 15 es mayor que cada cateto."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 16822,
+      "prompt_tokens": 12934,
+      "completion_tokens": 3888,
+      "reasoning_tokens": 1236,
+      "cost_usd": 0.003238,
+      "cost_breakdown": {
+        "prompt_usd": 0.001293,
+        "completion_usd": 0.001944,
+        "total_usd": 0.003237,
+        "output_share": 0.6005
+      },
+      "generation_ms": 23952,
+      "wall_ms": 24011,
+      "attempts": 4,
+      "path_first_pass": true,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 12934,
+      "node_count": 3,
+      "artifact_count": 8,
+      "words": 388,
+      "words_per_artifact": 48.5,
+      "cost_per_artifact": 0.000405,
+      "cost_per_1k_words": 0.008345,
+      "avg_node_ms": 6257.7,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 5207,
+      "slowest_node_ms": 7872
+    },
+    "one_shot": {
+      "tokens": 23729,
+      "prompt_tokens": 11802,
+      "completion_tokens": 11927,
+      "reasoning_tokens": 1988,
+      "cost_usd": 0.006732,
+      "cost_breakdown": {
+        "prompt_usd": 0.000769,
+        "completion_usd": 0.005964,
+        "total_usd": 0.006732,
+        "output_share": 0.8858
+      },
+      "generation_ms": 56332,
+      "wall_ms": 56348,
+      "attempts": 2,
+      "path_first_pass": false,
+      "cache_hit_tokens": 4574,
+      "cache_miss_tokens": 7228,
+      "node_count": 5,
+      "artifact_count": 9,
+      "words": 403,
+      "words_per_artifact": 44.8,
+      "cost_per_artifact": 0.000748,
+      "cost_per_1k_words": 0.016705
+    },
+    "ratios": {
+      "tokens": 0.7089,
+      "cost_usd": 0.481,
+      "generation_ms": 0.4252,
+      "wall_ms": 0.4261,
+      "cost_per_1k_words": 0.4996,
+      "cost_per_artifact": 0.5414
+    }
+  },
+  "finished_at": "2026-12-05T05:40:13.307007+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "3a9be49bddb106b43a878e2ec7b44a2713678d67c2e166bf3c0c83edd583bbf0"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "17b637b09cf390af3e28242da90d4e38e27cb239295dfda6a4ade487b11af014"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "3f70116d7d84a41610b345f9cfbfd7de452526b51a096d2b1360841b6ed6200f"
+    }
+  }
+}

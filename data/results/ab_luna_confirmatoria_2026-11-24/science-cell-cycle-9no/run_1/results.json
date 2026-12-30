@@ -1,0 +1,1254 @@
+{
+  "run_id": "run_1",
+  "started_at": "2026-11-25T02:34:17.661294+00:00",
+  "config": {
+    "objective_id": "science-cell-cycle-9no",
+    "objective": "Describir el ciclo celular, la mitosis y la meiosis, y explicar su importancia en la proliferación celular y en la formación de gametos.",
+    "subject": "NATURAL_SCIENCES",
+    "grade_level": "EGB_SUPERIOR_9NO",
+    "bloom_target": "UNDERSTAND",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 1,
+    "cache_state": "cold_expected",
+    "arm_order": "baseline_first",
+    "arms": "both",
+    "code": {
+      "commit": "8b4934a29ae949ebd3b98f128b008f5c66329833",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.5-2-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 2,
+    "fragments": [
+      {
+        "curriculum_standard_code": "CN.4.1.6",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 204. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.6502,
+        "documented_misconceptions": [
+          {
+            "type": "CHROMATIDS_HOMOLOGS_CONFUSION",
+            "description": "No distinguir entre cromátidas hermanas y cromosomas homólogos.",
+            "source": "Kalas, O'Neill, Pollock & Birol (2013), Development of a Meiosis Concept Inventory, CBE—Life Sciences Education 12(4), introducción. https://doi.org/10.1187/cbe.12-10-0174"
+          },
+          {
+            "type": "DNA_REPLICATION_TIMING",
+            "description": "Confundir el momento en que se replica el ADN: no ubicarlo en la interfase, antes de la mitosis o la meiosis.",
+            "source": "Kalas et al. (2013), introducción (citando a Dikmenli, 2010). https://doi.org/10.1187/cbe.12-10-0174"
+          },
+          {
+            "type": "PLOIDY_BY_CHROMOSOME_COUNT",
+            "description": "Definir si una célula es haploide o diploide por el número de cromosomas o por la presencia de cromátidas hermanas, y no por los juegos de cromosomas homólogos.",
+            "source": "Kalas et al. (2013), resultados y tabla 2. https://doi.org/10.1187/cbe.12-10-0174"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.1.6: Analizar el proceso del ciclo celular e investigar experimentalmente los ciclos celulares mitótico y meiótico, describirlos y establecer su importancia en la proliferación celular y en la formación de gametos."
+      },
+      {
+        "curriculum_standard_code": "CN.4.4.7",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), pp. 208-209. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.2675,
+        "documented_misconceptions": [
+          {
+            "type": "PLANTS_FOOD_FROM_SOIL",
+            "description": "Creer que las plantas obtienen toda su materia del suelo y no principalmente del dióxido de carbono atmosférico fijado en la fotosíntesis.",
+            "source": "Parker et al. (2012), Exploring Undergraduates' Understanding of Photosynthesis, Background ('plants obtain all of their nutrients from the soil'). https://pmc.ncbi.nlm.nih.gov/articles/PMC3292062/"
+          },
+          {
+            "type": "PHOTOSYNTHESIS_RESPIRATION_CONFUSION",
+            "description": "Creer que las plantas no respiran, que la fotosíntesis es su forma de respirar, o que la fotosíntesis ocurre solo de día y la respiración solo de noche.",
+            "source": "Parker et al. (2012), Background (misconceptions about photosynthesis and cellular respiration). https://pmc.ncbi.nlm.nih.gov/articles/PMC3292062/"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.4.7: Describir, con apoyo de modelos, los ciclos del oxígeno, el carbono, el nitrógeno y el fósforo, y explicar la importancia de estos para el reciclaje de los compuestos que mantienen la vida en el planeta."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 7551,
+    "prompt": {
+      "message_count": 4,
+      "characters": 9026,
+      "sha256": "0ff24fa3737665b2d3cffda7b5498de44d37f2819b31f78a3538bb2914688029"
+    },
+    "metrics": {
+      "total_tokens_consumed": 3548,
+      "prompt_tokens": 2401,
+      "completion_tokens": 1147,
+      "reasoning_tokens": 299,
+      "text_completion_tokens": 848,
+      "estimated_cost_usd": 0.000814,
+      "total_generation_time_ms": 7491,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 2401,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1147,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 7499
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "c3b76fb2-a817-4f0f-89a3-f02326463d24",
+      "title": "Ciclo celular, mitosis y meiosis",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 7,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Etapas del ciclo celular",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "ciclo_celular",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar las etapas del ciclo celular y la función general de la interfase."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Apoyar la comprensión del ciclo celular mediante una comparación cotidiana."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Mitosis y proliferación celular",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "mitosis_proliferacion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Guiar la interpretación de un modelo sencillo de las etapas de la mitosis."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la descripción de la mitosis y relacionarla con la proliferación celular."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Meiosis y formación de gametos",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "meiosis_gametos",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar las etapas generales de la meiosis y su relación con la formación de gametos."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Reforzar la descripción de la meiosis mediante la interpretación de un modelo."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Importancia y diferencias entre mitosis y meiosis",
+          "node_type": "CHECKPOINT",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "importancia_divisiones_celulares",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la descripción del ciclo celular y la explicación de la importancia de mitosis y meiosis."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "CN.4.1.6",
+        "CN.4.4.7"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 7551,
+      "prompt": {
+        "message_count": 4,
+        "characters": 9026,
+        "sha256": "0ff24fa3737665b2d3cffda7b5498de44d37f2819b31f78a3538bb2914688029"
+      },
+      "metrics": {
+        "total_tokens_consumed": 3548,
+        "prompt_tokens": 2401,
+        "completion_tokens": 1147,
+        "reasoning_tokens": 299,
+        "text_completion_tokens": 848,
+        "estimated_cost_usd": 0.000814,
+        "total_generation_time_ms": 7491,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 2401,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1147,
+        "validation_warnings": [],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 7499
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "c3b76fb2-a817-4f0f-89a3-f02326463d24",
+        "title": "Ciclo celular, mitosis y meiosis",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 7,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Etapas del ciclo celular",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "ciclo_celular",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar las etapas del ciclo celular y la función general de la interfase."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Apoyar la comprensión del ciclo celular mediante una comparación cotidiana."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Mitosis y proliferación celular",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "mitosis_proliferacion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Guiar la interpretación de un modelo sencillo de las etapas de la mitosis."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la descripción de la mitosis y relacionarla con la proliferación celular."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Meiosis y formación de gametos",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "meiosis_gametos",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar las etapas generales de la meiosis y su relación con la formación de gametos."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Reforzar la descripción de la meiosis mediante la interpretación de un modelo."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Importancia y diferencias entre mitosis y meiosis",
+            "node_type": "CHECKPOINT",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "importancia_divisiones_celulares",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la descripción del ciclo celular y la explicación de la importancia de mitosis y meiosis."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "CN.4.1.6",
+          "CN.4.4.7"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 27385,
+      "job_id": "16643ffc-1cee-40f3-b16a-d530c18c8f89",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 13561,
+        "completion_tokens": 3934,
+        "reasoning_tokens": 2148,
+        "text_completion_tokens": 1786,
+        "total_tokens": 17495,
+        "total_generation_time_ms": 27346,
+        "estimated_cost_usd": 0.003324,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 13561
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 4856,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12330,
+            "sha256": "14205ceccef113b51f31643acc0e3895c9f9f7a682c1bb8ccaf66d2ad28d251c"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3859,
+            "prompt_tokens": 3204,
+            "completion_tokens": 655,
+            "reasoning_tokens": 333,
+            "text_completion_tokens": 322,
+            "estimated_cost_usd": 0.000648,
+            "total_generation_time_ms": 4854,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3204,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 655,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 4854
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 8410,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13308,
+            "sha256": "fd8982a927f0a67d2635a423f8e05293aecc56af098043c626b8dae7729bdd25"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4663,
+            "prompt_tokens": 3444,
+            "completion_tokens": 1219,
+            "reasoning_tokens": 778,
+            "text_completion_tokens": 441,
+            "estimated_cost_usd": 0.000954,
+            "total_generation_time_ms": 8408,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3444,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1219,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 8408
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "ciclo_celular"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 900
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02"
+          ],
+          "wall_ms": 6865,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13396,
+            "sha256": "c1fe55529bbb2b1a1b29105edc79fdc20f6f7d6de0b3113d04444744e6302bed"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4455,
+            "prompt_tokens": 3485,
+            "completion_tokens": 970,
+            "reasoning_tokens": 591,
+            "text_completion_tokens": 379,
+            "estimated_cost_usd": 0.000834,
+            "total_generation_time_ms": 6862,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3485,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 970,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 6863
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "ciclo_celular",
+              "mitosis_proliferacion"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01"
+          ],
+          "wall_ms": 7224,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13181,
+            "sha256": "12f85cd312b6de0840fbb029b860b3f59a3ea5f95d113ae4581ca26aa0206f8c"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4518,
+            "prompt_tokens": 3428,
+            "completion_tokens": 1090,
+            "reasoning_tokens": 446,
+            "text_completion_tokens": 644,
+            "estimated_cost_usd": 0.000888,
+            "total_generation_time_ms": 7222,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3428,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1090,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7223
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "ciclo_celular",
+              "mitosis_proliferacion",
+              "meiosis_gametos"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "fb55290a-c89a-49c7-84ca-95715be72d45",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "c3b76fb2-a817-4f0f-89a3-f02326463d24",
+        "bundle": {
+          "bundle_id": "c00d05d6-cfd6-4639-abb3-42a179fbef8a",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 7,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 519,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Etapas del ciclo celular",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "ciclo_celular",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 580
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 450
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Mitosis y proliferación celular",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "mitosis_proliferacion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 558
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 345
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Meiosis y formación de gametos",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "meiosis_gametos",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 581
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 383
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Importancia y diferencias entre mitosis y meiosis",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "importancia_divisiones_celulares",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 157
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 21,
+          "mean_jaccard": 0.2033,
+          "max_jaccard": 0.3372,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "El ciclo celular es la secuencia de etapas por las que pasa una célula desde que se forma hasta que se divide. Tiene dos momentos generales: la interfase y la división celular. Durante la interfase, la célula crece, realiza sus funciones y se prepara para dividirse. En esta etapa también replica su ADN, es decir, hace una copia de su información genética antes de la división. Después ocurre la división celular, en la que se distribuye el material genético y se forman células nuevas. Por eso, la interfase no es un periodo de inactividad: prepara a la célula para la división."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Piensa en una biblioteca que se prepara para abrir una segunda sede. Antes de repartir sus libros, revisa el inventario y hace copias de los documentos que necesita en ambos lugares. De manera parecida, durante la interfase la célula crece, cumple sus funciones y replica su ADN antes de dividirse. La comparación ayuda a recordar que la copia del ADN ocurre antes de la división, aunque una célula no es una biblioteca y el ADN no es un libro común."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Ejemplo guiado: interpreta un modelo de mitosis. Una célula ya replicó su ADN durante la interfase. En el modelo se observa: 1) los cromosomas se hacen visibles; 2) se alinean en el centro de la célula; 3) las cromátidas hermanas se separan hacia lados opuestos; 4) se forman dos núcleos y se divide el citoplasma. Así se originan dos células nuevas con la misma información genética y el mismo número de cromosomas que la célula inicial. La mitosis permite producir células para la proliferación celular, como ocurre cuando un tejido crece o repone células."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 4,
+        "status": "APPROVED",
+        "published_sha256": "7f8c334609ce142b2475baf7d9dd43d6bb1d8d6408fcf44610aed510e79a7cf0"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 47958,
+    "prompt": {
+      "message_count": 4,
+      "characters": 9501,
+      "sha256": "6fd299b11a9ae79d08e9a7c293667b97e60736e8f0dc5eb0d85c9a2a60bcc3f2"
+    },
+    "metrics": {
+      "total_tokens_consumed": 17100,
+      "prompt_tokens": 8972,
+      "completion_tokens": 8128,
+      "reasoning_tokens": 1442,
+      "text_completion_tokens": 6686,
+      "estimated_cost_usd": 0.004721,
+      "total_generation_time_ms": 47943,
+      "cache_hit_tokens": 2668,
+      "cache_miss_tokens": 6304,
+      "regeneration_attempts": 2,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v1",
+      "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop",
+        "stop"
+      ],
+      "price_periods": [
+        null,
+        null
+      ],
+      "max_call_completion_tokens": 4210,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 47956
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'edges.3.edge_type': 'ADAPTIVE' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'nodes.0.artifacts.0.content_payload.static_templates.0.feedback_category': 'CONCEPT_CLARIFICATION' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.0.node_type': 'LEARNING' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']",
+            "Campo 'nodes.1.node_type': 'LEARNING' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']",
+            "Campo 'nodes.2.artifacts.0.content_payload.static_templates.0.feedback_category': 'GUIDED_REASONING' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.2.node_type': 'LEARNING' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']",
+            "Campo 'nodes.3.node_type': 'ASSESSMENT' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']",
+            "Campo 'nodes.4.artifacts.0.content_payload': 'text_content' is a required property",
+            "Campo 'nodes.4.artifacts.0.content_payload.static_templates.0.feedback_category': 'ADAPTIVE_GUIDANCE' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.4.node_type': 'ADAPTIVE_SUPPORT' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']"
+          ],
+          "total_tokens": 6881,
+          "generation_time_ms": 26413,
+          "completion_tokens": 4210,
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "cn4-1-6-ciclo-celular-9no",
+      "version": 1,
+      "node_count": 6,
+      "edge_count": 5,
+      "artifact_count": 7,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 331,
+      "nodes": [
+        {
+          "node_id": "n1_ciclo_celular",
+          "title": "Comprender el ciclo celular",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "cell_cycle_overview",
+          "artifacts": [
+            {
+              "artifact_id": "a1_explicacion_ciclo",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 449
+            }
+          ]
+        },
+        {
+          "node_id": "n2_analogia",
+          "title": "Representar la preparación y la división celular",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "cell_cycle_analogy",
+          "artifacts": [
+            {
+              "artifact_id": "a2_analogia_copia",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 372
+            }
+          ]
+        },
+        {
+          "node_id": "n3_comparacion_y_practica",
+          "title": "Relacionar mitosis y meiosis con su importancia",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "mitosis_meiosis_comparison",
+          "artifacts": [
+            {
+              "artifact_id": "a3_ejemplo_resuelto",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 395
+            },
+            {
+              "artifact_id": "a3_ejercicio_practica",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 168
+            }
+          ]
+        },
+        {
+          "node_id": "n4_evaluacion",
+          "title": "Comprobar la comprensión del ciclo celular",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "cell_cycle_mitosis_meiosis_understanding",
+          "artifacts": [
+            {
+              "artifact_id": "a4_evaluacion_formativa",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 94
+            }
+          ]
+        },
+        {
+          "node_id": "n5_remediacion",
+          "title": "Revisar las ideas que requieren apoyo",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "cell_cycle_remediation",
+          "artifacts": [
+            {
+              "artifact_id": "a5_repaso_adaptativo",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 302
+            }
+          ]
+        },
+        {
+          "node_id": "n6_consolidacion",
+          "title": "Consolidar la explicación",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "cell_cycle_consolidation",
+          "artifacts": [
+            {
+              "artifact_id": "a6_sintesis",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 297
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "n1_ciclo_celular",
+          "target": "n2_analogia",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "n2_analogia",
+          "target": "n3_comparacion_y_practica",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "n3_comparacion_y_practica",
+          "target": "n4_evaluacion",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "n4_evaluacion",
+          "target": "n5_remediacion",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "n4_evaluacion",
+          "target": "n6_consolidacion",
+          "type": "ACCELERATION_SHORTCUT"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 21,
+      "mean_jaccard": 0.2304,
+      "max_jaccard": 0.4,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "n1_ciclo_celular",
+        "artifact_id": "a1_explicacion_ciclo",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "El ciclo celular es el conjunto de etapas por las que pasa una célula. Durante la interfase, la célula crece y se prepara para dividirse; en esta etapa se replica el ADN. Después ocurre la división celular. La mitosis participa en la proliferación celular, es decir, en el aumento del número de células. La meiosis interviene en la formación de gametos. La replicación del ADN sucede antes de la mitosis o de la meiosis, no durante estas divisiones."
+      },
+      {
+        "node_id": "n2_analogia",
+        "artifact_id": "a2_analogia_copia",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina que una célula prepara una copia de sus instrucciones antes de repartirlas. La preparación representa la interfase, cuando se replica el ADN; el reparto representa la división celular que ocurre después. Esta analogía ayuda a recordar el orden de los procesos, pero no significa que el ADN sea literalmente un documento ni que una célula funcione como una oficina."
+      },
+      {
+        "node_id": "n3_comparacion_y_practica",
+        "artifact_id": "a3_ejemplo_resuelto",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Ejemplo resuelto: una descripción menciona un proceso relacionado con el aumento del número de células. Primero, identifica la función: se trata de proliferación celular. Luego, relaciona esa función con la mitosis. Si una segunda descripción menciona la formación de gametos, relaciónala con la meiosis. En ambos casos, recuerda que el ADN se replica durante la interfase, antes de la división."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 21043,
+      "prompt_tokens": 15962,
+      "completion_tokens": 5081,
+      "reasoning_tokens": 2447,
+      "cost_usd": 0.004138,
+      "cost_breakdown": {
+        "prompt_usd": 0.001596,
+        "completion_usd": 0.00254,
+        "total_usd": 0.004137,
+        "output_share": 0.6141
+      },
+      "generation_ms": 34837,
+      "wall_ms": 34936,
+      "attempts": 5,
+      "path_first_pass": true,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 15962,
+      "node_count": 4,
+      "artifact_count": 7,
+      "words": 519,
+      "words_per_artifact": 74.1,
+      "cost_per_artifact": 0.000591,
+      "cost_per_1k_words": 0.007973,
+      "avg_node_ms": 6836.5,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 7551,
+      "slowest_node_ms": 8410
+    },
+    "one_shot": {
+      "tokens": 17100,
+      "prompt_tokens": 8972,
+      "completion_tokens": 8128,
+      "reasoning_tokens": 1442,
+      "cost_usd": 0.004721,
+      "cost_breakdown": {
+        "prompt_usd": 0.000657,
+        "completion_usd": 0.004064,
+        "total_usd": 0.004721,
+        "output_share": 0.8608
+      },
+      "generation_ms": 47943,
+      "wall_ms": 47958,
+      "attempts": 2,
+      "path_first_pass": false,
+      "cache_hit_tokens": 2668,
+      "cache_miss_tokens": 6304,
+      "node_count": 6,
+      "artifact_count": 7,
+      "words": 331,
+      "words_per_artifact": 47.3,
+      "cost_per_artifact": 0.000674,
+      "cost_per_1k_words": 0.014263
+    },
+    "ratios": {
+      "tokens": 1.2306,
+      "cost_usd": 0.8765,
+      "generation_ms": 0.7266,
+      "wall_ms": 0.7285,
+      "cost_per_1k_words": 0.559,
+      "cost_per_artifact": 0.8769
+    }
+  },
+  "finished_at": "2026-11-25T02:35:40.657027+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "679f8e3b0556e66748625c8229ad9295104abc756f9626dec17aac986174cdd0"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "47be236e4e7b80a63ffb2d75aa9e282f6991f611bc4405333a090747aaa3205e"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "8f5271f4780d0572839ef256a98364660e3ed9c77493e5dbc84a8035cfbd9834"
+    }
+  }
+}

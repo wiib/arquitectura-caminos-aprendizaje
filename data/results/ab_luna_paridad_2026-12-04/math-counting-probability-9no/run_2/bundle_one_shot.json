@@ -1,0 +1,532 @@
+{
+  "bundle_id": "7f3a9c2e-6b14-4d85-a0c7-2e91f5b6384a",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Conteo, permutaciones, combinaciones y probabilidad",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_9NO",
+    "learning_objective": "Aplicar el principio de multiplicación, las permutaciones y las combinaciones para contar los resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.3.10"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Contar resultados con el principio de multiplicación",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "principio_multiplicacion",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_theory",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "El principio de multiplicación permite contar resultados posibles cuando una actividad ocurre en etapas sucesivas. Si la primera etapa puede realizarse de m maneras y, para cada una, la segunda de n maneras, hay m × n resultados posibles. Por ejemplo, con 3 camisetas y 2 pantalones se pueden formar 3 × 2 = 6 conjuntos, si se elige una prenda de cada tipo.",
+            "hints": [
+              "Identifica las etapas de la elección.",
+              "Cuenta las opciones de cada etapa y multiplica sus cantidades."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_01_theory",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para aplicar {concept}, identifica primero cada etapa. ¿Cuántas opciones hay en cada una y qué operación permite contar todas las elecciones?",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_analogy",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Imagina que recorres un menú con dos decisiones: eliges una bebida y luego un sándwich. Si hay 2 bebidas y 3 sándwiches, cada bebida puede combinarse con cada sándwich. Se cuentan 2 × 3 = 6 pedidos posibles. El orden de las etapas ayuda a organizar el conteo; no significa que un pedido sea distinto solo por nombrar primero la bebida.",
+            "hints": [
+              "Piensa en cada bebida como el inicio de varias combinaciones.",
+              "Comprueba que cada opción de la primera etapa se empareja con todas las de la segunda."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_01_analogy",
+                "feedback_category": "GENERAL_ENCOURAGEMENT",
+                "raw_template_text": "Usa la situación de {concept} para organizar las opciones por etapas. ¿Cada opción inicial puede combinarse con todas las opciones siguientes?",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Permutaciones: cuando el orden importa",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "permutaciones_orden_importa",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "En un grupo de 5 estudiantes se eligen una persona para presidencia y otra para vicepresidencia, sin repetir personas. Hay 5 opciones para presidencia y, después, 4 para vicepresidencia: 5 × 4 = 20 asignaciones. El orden importa porque intercambiar los cargos produce una asignación distinta. También puede expresarse como P(5,2) = 5!/(5−2)! = 20.",
+            "hints": [
+              "Pregunta si intercambiar a las dos personas cambia los cargos.",
+              "Como no se repiten personas, después de la primera elección quedan 4 opciones."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_02_example",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "En {concept}, verifica si cambiar el orden produce un resultado distinto. ¿Cuántas opciones quedan después de la primera elección?",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Aplica el conteo de permutaciones a una elección de dos cargos distintos entre cinco personas, sin repetir a ninguna.",
+            "hints": [
+              "Los cargos son diferentes, así que intercambiar a las personas cambia el resultado.",
+              "Cuenta las opciones para el primer cargo y luego para el segundo."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuántas asignaciones distintas de presidencia y vicepresidencia se pueden hacer entre 5 personas, sin repetir a ninguna?",
+              "options": [
+                {
+                  "option_id": "opt_02_1",
+                  "text": "20 asignaciones",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: hay 5 opciones para presidencia y 4 para vicepresidencia; 5 × 4 = 20. El orden importa porque los cargos son distintos.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02_2",
+                  "text": "10 asignaciones",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado trata las dos personas como un grupo sin distinguir cargos. En este problema intercambiar presidencia y vicepresidencia produce otra asignación.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02_3",
+                  "text": "25 asignaciones",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este conteo usa 5 opciones para cada cargo, como si una persona pudiera ocupar ambos cargos. El enunciado indica que no se repite a ninguna.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_02_assessment",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu respuesta {student_error} puede indicar una confusión sobre {concept}. Revisa {rule}: ¿el orden cambia los cargos o se permite repetir personas?",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_02_correct",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Correcto: aplicaste {rule} y contaste las opciones sin repetir elementos.",
+                "variables": [
+                  "rule"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Combinaciones: cuando el orden no importa",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "combinaciones_orden_no_importa",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "De un grupo de 5 estudiantes se eligen 2 para formar un equipo, sin asignar cargos. Como elegir a Ana y luego a Luis representa el mismo equipo que elegir a Luis y luego a Ana, el orden no importa. El número de equipos es C(5,2) = 5!/(2! × 3!) = 10.",
+            "hints": [
+              "Compara el equipo formado por A y B con el formado por B y A.",
+              "Si ambos representan el mismo resultado, el orden no debe contarse como una opción nueva."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_03_example",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para decidir si usar {concept}, pregúntate: ¿intercambiar los elementos crea un grupo diferente?",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_03_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Resuelve una situación de selección de un grupo en la que no se asignan cargos ni posiciones.",
+            "hints": [
+              "Un equipo con las mismas dos personas cuenta una sola vez.",
+              "Usa el coeficiente binomial para seleccionar 2 elementos de un conjunto de 5."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuántos equipos de 2 estudiantes distintos se pueden formar con un grupo de 5, si no hay cargos y no se repiten integrantes?",
+              "options": [
+                {
+                  "option_id": "opt_03_1",
+                  "text": "10 equipos",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: el orden no importa, por lo que C(5,2) = 5!/(2! × 3!) = 10.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03_2",
+                  "text": "20 equipos",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado cuenta cada pareja dos veces, una por cada orden de selección. En un equipo sin cargos, intercambiar a sus integrantes no crea otro equipo.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03_3",
+                  "text": "25 equipos",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado permite elegir dos veces a la misma persona, aunque el problema pide integrantes distintos.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_03_assessment",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Revisa tu respuesta {student_error}. Para {concept}, considera {rule}: ¿el orden cambia el grupo y se permite repetir integrantes?",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "rule"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Aplicar el conteo al cálculo de probabilidades",
+      "node_type": "CHECKPOINT",
+      "bloom_level": "APPLY",
+      "concept_key": "probabilidad_conteo",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Se extraen al azar 2 fichas distintas de un conjunto con los números del 1 al 5, sin devolver la primera ficha. Se considera que el resultado es el par obtenido, sin importar el orden. Calcula la probabilidad de obtener el par {1,2}. Primero cuenta los pares posibles con C(5,2); luego compara los casos favorables con el total.",
+            "hints": [
+              "Como el resultado se registra como un par, {1,2} y {2,1} no son resultados distintos.",
+              "Hay un par favorable entre todos los pares posibles."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_04_practice",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para calcular {concept}, identifica los resultados igualmente posibles y los favorables. ¿Cómo afecta el orden al espacio de resultados?",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Utiliza combinaciones para contar los resultados posibles del experimento y calcular la probabilidad solicitada.",
+            "hints": [
+              "El total de pares posibles es C(5,2) = 10.",
+              "Solo uno de esos pares es {1,2}; divide los casos favorables para el total."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Al extraer 2 fichas distintas de las numeradas del 1 al 5 y considerar el resultado como un par sin orden, ¿cuál es la probabilidad de obtener {1,2}?",
+              "options": [
+                {
+                  "option_id": "opt_04_1",
+                  "text": "1/10",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: hay C(5,2) = 10 pares igualmente posibles y solo uno es {1,2}. La probabilidad es 1/10.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04_2",
+                  "text": "1/20",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado cuenta pares ordenados, aunque el experimento define cada resultado como un par sin orden. Así se duplica el total de resultados respecto del espacio planteado.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04_3",
+                  "text": "1/25",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado trata las dos extracciones como si cada una tuviera nuevamente 5 opciones. La primera ficha no se devuelve, por lo que no se permite repetirla.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_04_assessment",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu respuesta {student_error} puede reflejar una confusión sobre {concept}. Revisa {rule} y pregúntate: {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "rule",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_04_correct",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Bien aplicado: comparaste los casos favorables con los posibles usando {concept}.",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_05",
+      "title": "Refuerzo: decidir qué método de conteo utilizar",
+      "node_type": "REMEDIATION",
+      "bloom_level": "APPLY",
+      "concept_key": "seleccion_metodo_conteo",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_05_explanation",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Antes de contar, identifica si el resultado se construye en etapas, si se ordenan elementos o si se forma un grupo. Para etapas sucesivas, el principio de multiplicación cuenta las opciones de cada etapa. Si se seleccionan elementos distintos y el orden cambia el resultado, se cuentan permutaciones. Si se forma un grupo y el orden no cambia el resultado, se cuentan combinaciones. Lee también si se permite repetir elementos.",
+            "hints": [
+              "Pregunta si cambiar el orden produce un resultado diferente.",
+              "Comprueba si el enunciado permite repetir elementos."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_05_remediation",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Vamos a revisar {concept}. Usa esta pregunta guía: {guiding_question}. Después, identifica si hay repetición y aplica {rule}.",
+                "variables": [
+                  "concept",
+                  "guiding_question",
+                  "rule"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_05_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Distingue entre una selección que asigna funciones diferentes y una selección que solo forma un grupo.",
+            "hints": [
+              "Compara qué significa elegir a A para presidencia y a B para vicepresidencia con formar un equipo de A y B.",
+              "En ambos casos no se repiten personas, pero el significado del orden cambia."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Se eligen 2 estudiantes de un grupo de 5 para formar un equipo sin cargos. ¿Qué método permite contar correctamente los equipos?",
+              "options": [
+                {
+                  "option_id": "opt_05_1",
+                  "text": "Combinaciones, porque el orden de los integrantes no cambia el equipo",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: en un equipo sin cargos, elegir primero a una persona u otra no produce un equipo diferente. Se utiliza C(5,2).",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05_2",
+                  "text": "Permutaciones, porque cualquier cambio de orden forma otro equipo",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este razonamiento cuenta como distintos los órdenes de las mismas personas. En un equipo sin cargos, intercambiar integrantes no cambia el resultado.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05_3",
+                  "text": "Elecciones con repetición, porque cada estudiante puede ser elegido dos veces",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El enunciado pide elegir dos estudiantes para formar un equipo; no permite que una misma persona ocupe ambos lugares del grupo.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_05_assessment",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Piensa en {concept}: {guiding_question} Si las mismas personas forman el mismo grupo, ¿qué método corresponde?",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_03",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_04",
+      "target_node_id": "node_05",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": {
+        "operator": "LT",
+        "mastery_value": 0.7
+      }
+    }
+  ]
+}

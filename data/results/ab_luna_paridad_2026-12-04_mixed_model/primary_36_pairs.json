@@ -1,0 +1,55 @@
+{
+  "first_pass_definition": "esqueleto-primero: regeneration_attempts == 1 en el esqueleto y en cada nodo, attempts == 1 en cada nodo y materialización completa; one-shot: regeneration_attempts == 1 y validation_passed",
+  "n_pairs": 36,
+  "n_objectives": 12,
+  "objectives": [
+    "math-central-dispersion-9no",
+    "math-counting-probability-9no",
+    "math-pythagorean-theorem-8no",
+    "math-quadratic-equations-10mo",
+    "math-quadratic-function-10mo",
+    "math-rational-powers-8no",
+    "science-balanced-forces-9no",
+    "science-cell-cycle-9no",
+    "science-food-webs-8no",
+    "science-rock-cycle-10mo",
+    "science-velocity-8no",
+    "science-viruses-10mo"
+  ],
+  "first_pass_counts": {
+    "one_shot": 26,
+    "skeleton_first": 36
+  },
+  "statsmodels_version": "0.15.0",
+  "primary": {
+    "model": "MixedLM first_pass ~ arm, intercepto aleatorio por objetivo, REML",
+    "estimate": 0.2777777777777778,
+    "ci95_low": 0.13114172185249898,
+    "ci95_high": 0.42441383370305663,
+    "scale": "diferencia en la probabilidad de primera pasada (esqueleto-primero − one-shot)",
+    "random_intercept_variance": 0.002568441220828334,
+    "residual_variance": 0.1007529717790524,
+    "converged": true,
+    "warnings": [
+      "ConvergenceWarning: The MLE may be on the boundary of the parameter space."
+    ],
+    "includes_zero": false
+  },
+  "secondary": {
+    "model": "BinomialBayesMixedGLM first_pass ~ arm, intercepto aleatorio por objetivo, Bayes variacional",
+    "log_odds_mean": 3.3389487341327118,
+    "log_odds_sd": 1.0047843439642503,
+    "ci95_low": 1.3696076077330754,
+    "ci95_high": 5.308289860532348,
+    "odds_ratio": 28.189476488559688,
+    "odds_ratio_ci95": [
+      3.9338067972166115,
+      202.0044770021029
+    ],
+    "random_intercept_log_sd_mean": -0.3609166282827726,
+    "warnings": [],
+    "includes_zero": false
+  },
+  "selection": "/home/wiib/Projects/ArquitecturaCaminosAprendizaje/data/results/ab_luna_paridad_2026-12-04_paired_selection.json",
+  "excluded_objectives": []
+}

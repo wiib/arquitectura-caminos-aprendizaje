@@ -1,0 +1,885 @@
+{
+  "bundle_id": "7b2d5e91-4c63-4a8d-9f20-1e6b3c5a7d84",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Ecuaciones de segundo grado: métodos y problemas",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_10MO",
+    "learning_objective": "Resolver problemas mediante ecuaciones de segundo grado con una incógnita, aplicando factoreo, completación de cuadrados o la fórmula general para hallar sus raíces.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.1.59",
+      "CE.M.4.3",
+      "M.4.1.56"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Reconocer y plantear una ecuación de segundo grado",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "planteamiento_ecuacion_cuadratica",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_theory",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Una ecuación de segundo grado con una incógnita contiene una igualdad y una expresión cuadrática. Para resolver un problema, identifica qué cantidad representa la incógnita, expresa la relación descrita y plantea una igualdad. Por ejemplo, si un rectángulo tiene lados x y x + 5, y su área es 24, la relación se expresa como x(x + 5) = 24, equivalente a x² + 5x − 24 = 0. La expresión x² + 5x − 24, sin signo igual, no es por sí sola una ecuación que se pueda resolver.",
+            "hints": [
+              "¿Qué cantidad desconocida representa x en el enunciado?",
+              "¿Qué dato del problema permite escribir una igualdad?"
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál afirmación distingue correctamente una ecuación de una expresión cuadrática?",
+              "options": [
+                {
+                  "option_id": "opt_01t_correct",
+                  "text": "Una ecuación incluye una igualdad, por ejemplo x² + 5x − 24 = 0.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "El signo igual expresa la relación que debe cumplirse y permite plantear la resolución de la ecuación.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01t_expression",
+                  "text": "La expresión x² + 5x − 24, aunque no tenga signo igual, ya es una ecuación.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La expresión no establece una igualdad. Confundir una expresión cuadrática con una ecuación impide identificar qué relación debe resolverse.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01t_variable",
+                  "text": "La letra x siempre representa un valor fijo conocido, aunque el problema no lo indique.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La incógnita representa una cantidad desconocida que debe determinarse con los datos del problema, no una etiqueta con valor fijo.",
+                  "misconception_type": "VARIABLE_SINGLE_VALUE",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_01_theory",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para plantear {concept}, identifica qué representa la incógnita y pregúntate: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_analogy",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Plantear una ecuación se parece a describir con precisión una situación: la incógnita nombra lo que no conocemos y el signo igual muestra qué dos cantidades tienen el mismo valor. En el problema del rectángulo, x nombra un lado, x + 5 el otro y 24 el área; por eso la igualdad que modela la situación es x(x + 5) = 24.",
+            "hints": [
+              "Comprueba que cada parte de la igualdad corresponde a un dato del problema.",
+              "¿La situación describe una expresión o afirma que dos cantidades son iguales?"
+            ],
+            "assessment_rubric": {
+              "question_prompt": "En la analogía del rectángulo, ¿qué función cumple el signo igual en x(x + 5) = 24?",
+              "options": [
+                {
+                  "option_id": "opt_01a_correct",
+                  "text": "Indica que el producto de las longitudes es igual al área dada.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "El producto de los lados representa el área y la igualdad lo relaciona con el valor 24.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01a_operator",
+                  "text": "Indica que se deben efectuar operaciones de izquierda a derecha sin conservar una relación entre ambos lados.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El signo igual expresa equivalencia entre dos cantidades; no es una señal para encadenar operaciones sin mantener esa relación.",
+                  "misconception_type": "EQUALS_AS_OPERATOR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01a_expression",
+                  "text": "Es opcional, porque la expresión x(x + 5) ya informa que el área es 24.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La expresión del producto no contiene el dato de que el área vale 24. La igualdad es necesaria para incorporar esa información.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_01_analogy",
+                "feedback_category": "GENERAL_ENCOURAGEMENT",
+                "raw_template_text": "Conecta la situación con {concept}: define la incógnita y revisa si la igualdad representa los datos.",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Comprueba si puedes traducir una situación a una ecuación antes de resolverla.",
+            "hints": [
+              "El área se representa multiplicando las longitudes de los dos lados.",
+              "La ecuación debe relacionar el área calculada con 24."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Un rectángulo tiene lados x y x + 5, y su área es 24. ¿Cuál es el planteamiento correcto?",
+              "options": [
+                {
+                  "option_id": "opt_01f_correct",
+                  "text": "x(x + 5) = 24",
+                  "is_correct": true,
+                  "pedagogical_explanation": "La igualdad expresa que el producto de las longitudes de los lados, que es el área, vale 24.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01f_expression",
+                  "text": "x² + 5x − 24, sin signo igual",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta opción presenta una expresión, no una ecuación: falta la igualdad que relaciona el área con 24.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01f_variable",
+                  "text": "x = 5, porque x es solo una etiqueta para el lado más corto",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El enunciado dice que un lado supera al otro en 5 unidades; no afirma que x mida 5. La longitud desconocida debe determinarse con los datos.",
+                  "misconception_type": "VARIABLE_SINGLE_VALUE",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_01_assessment",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu respuesta sugiere {student_error}. Revisa qué representa {concept} y pregúntate: {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Resolver por factoreo cuando es conveniente",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "resolucion_por_factoreo",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve x² + 5x − 24 = 0 por factoreo. Busca dos números cuyo producto sea −24 y cuya suma sea 5: 8 y −3. Entonces x² + 5x − 24 = (x + 8)(x − 3) = 0. Para que el producto sea cero, x + 8 = 0 o x − 3 = 0. Por tanto, las raíces son x = −8 y x = 3. Comprueba sustituyendo cada valor en la ecuación original.",
+            "hints": [
+              "Busca dos números que multipliquen −24 y sumen 5.",
+              "Una vez factorizada la expresión, iguala cada factor a cero."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuáles son las raíces de x² + 5x − 24 = 0 después de factorizar?",
+              "options": [
+                {
+                  "option_id": "opt_02e_correct",
+                  "text": "x = −8 y x = 3",
+                  "is_correct": true,
+                  "pedagogical_explanation": "La factorización es (x + 8)(x − 3) = 0; al igualar cada factor a cero se obtienen esas dos raíces.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02e_sign",
+                  "text": "x = 8 y x = −3",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Al igualar x + 8 a cero se obtiene x = −8, y al igualar x − 3 a cero se obtiene x = 3. Se han invertido incorrectamente los signos.",
+                  "misconception_type": "EQUALS_AS_OPERATOR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02e_one",
+                  "text": "Solo x = 3",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La ecuación factorizada tiene dos factores. Cada factor puede ser cero, por lo que deben considerarse las dos raíces.",
+                  "misconception_type": "FACTORING_ONLY_METHOD",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_02_example",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Aplicaste {rule} para transformar {concept} en factores; comprueba las raíces en la ecuación original.",
+                "variables": [
+                  "rule",
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Resuelve por factoreo la ecuación x² − x − 12 = 0. Escribe la factorización, iguala cada factor a cero y verifica las dos raíces sustituyéndolas en la ecuación original.",
+            "hints": [
+              "Busca dos números cuyo producto sea −12 y cuya suma sea −1.",
+              "Después de factorizar, usa que si un producto es cero, al menos uno de sus factores debe ser cero."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Qué factorización permite resolver x² − x − 12 = 0?",
+              "options": [
+                {
+                  "option_id": "opt_02p_correct",
+                  "text": "(x − 4)(x + 3) = 0",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Los números −4 y 3 tienen producto −12 y suma −1; al expandir se obtiene x² − x − 12.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02p_sign",
+                  "text": "(x + 4)(x − 3) = 0",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta factorización produce x² + x − 12, con término lineal positivo, y no reproduce la ecuación original.",
+                  "misconception_type": "EQUALS_AS_OPERATOR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02p_expression",
+                  "text": "x² − x − 12, sin igualdad ni factores",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La ecuación dada debe conservar la igualdad a cero; la expresión sola no muestra las condiciones que deben satisfacer las raíces.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_02_practice",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Si te atascas con {concept}, revisa {rule}. ¿Qué dos números cumplen {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Elige una estrategia adecuada para una ecuación cuadrática que no se factoriza fácilmente con números enteros.",
+            "hints": [
+              "El factoreo es un método posible, pero no es el único método analítico indicado para estas ecuaciones.",
+              "Considera qué método podrías aplicar cuando no encuentras factores enteros adecuados."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Si no encuentras una factorización adecuada con números enteros para una ecuación de segundo grado, ¿qué decisión es apropiada?",
+              "options": [
+                {
+                  "option_id": "opt_02f_correct",
+                  "text": "Continuar con otro método, como la completación de cuadrados o la fórmula general.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "La destreza M.4.1.59 contempla resolver analíticamente mediante factoreo, completación de cuadrados o fórmula binomial; no es necesario abandonar la resolución si el factoreo no resulta conveniente.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02f_factoring",
+                  "text": "Abandonar el problema, porque toda ecuación de segundo grado debe resolverse por factoreo.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta opción limita la resolución al factoreo. Si no se encuentran factores adecuados, se puede aplicar completación de cuadrados o fórmula general.",
+                  "misconception_type": "FACTORING_ONLY_METHOD",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02f_expression",
+                  "text": "Resolver solo la expresión cuadrática, aunque no se haya planteado una igualdad.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Para resolver una ecuación se necesita una igualdad que indique qué relación debe cumplirse; una expresión aislada no determina sus raíces.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_02_assessment",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Elegiste {student_error}. Recuerda que {rule}. ¿Qué método alternativo permite continuar con {concept}?",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Aplicar completación de cuadrados o fórmula general",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "metodos_alternativos_cuadratica",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_theory",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Cuando el factoreo no es conveniente, se puede resolver una ecuación de segundo grado por completación de cuadrados o mediante la fórmula general, denominada fórmula binomial en la destreza M.4.1.59. En la completación de cuadrados, se reorganiza la ecuación para formar un trinomio cuadrado perfecto. Con la fórmula general, se sustituyen los coeficientes de la ecuación escrita como ax² + bx + c = 0. En ambos casos, conserva la igualdad durante las transformaciones y verifica las raíces obtenidas en la ecuación original.",
+            "hints": [
+              "Antes de aplicar un método, escribe la ecuación de modo que puedas identificar sus términos.",
+              "¿Qué método puedes usar si no encuentras factores apropiados?"
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Qué métodos puedes elegir si el factoreo no resulta conveniente?",
+              "options": [
+                {
+                  "option_id": "opt_03t_correct",
+                  "text": "Completación de cuadrados o fórmula general (fórmula binomial).",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Ambos son métodos analíticos incluidos en la destreza curricular M.4.1.59.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03t_factoring",
+                  "text": "Solo insistir en el factoreo, porque no existen otros métodos.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El currículo contempla también completación de cuadrados y fórmula binomial para resolver ecuaciones de segundo grado.",
+                  "misconception_type": "FACTORING_ONLY_METHOD",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03t_expression",
+                  "text": "Aplicar un método a una expresión sin escribir una igualdad.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Una expresión sin igualdad no establece una ecuación que pueda resolverse para hallar sus raíces.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_03_theory",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para aplicar {concept}, identifica primero {rule}. ¿Qué método puedes usar si {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_03_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve x² + 4x + 1 = 0 completando cuadrados. Agrupa los términos con x: x² + 4x = −1. Añade 4 a ambos lados, porque la mitad de 4 es 2 y 2² = 4: x² + 4x + 4 = 3. El lado izquierdo es (x + 2)², así que (x + 2)² = 3. Al tomar las dos posibilidades, x + 2 = √3 o x + 2 = −√3. Por tanto, x = −2 + √3 o x = −2 − √3. Sustituye cada raíz en la ecuación original para verificarla.",
+            "hints": [
+              "Toma la mitad del coeficiente de x y elévala al cuadrado.",
+              "Añade el mismo valor a ambos lados para conservar la igualdad."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Al completar cuadrados en x² + 4x + 1 = 0, ¿qué igualdad se obtiene después de añadir 4 a ambos lados de x² + 4x = −1?",
+              "options": [
+                {
+                  "option_id": "opt_03e_correct",
+                  "text": "(x + 2)² = 3",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Añadir 4 a ambos lados da x² + 4x + 4 = 3, y el lado izquierdo es (x + 2)².",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03e_equality",
+                  "text": "x² + 4x + 4 = −1",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se añadió 4 al lado izquierdo, pero no al derecho; eso cambia el equilibrio de la igualdad. También debe sumarse 4 a −1.",
+                  "misconception_type": "EQUALS_AS_OPERATOR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03e_factoring",
+                  "text": "No se puede continuar porque la ecuación no se factoriza fácilmente con enteros.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La completación de cuadrados es una alternativa al factoreo y permite continuar la resolución sin abandonar el problema.",
+                  "misconception_type": "FACTORING_ONLY_METHOD",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_03_example",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Al aplicar {rule}, conservaste la igualdad y pudiste expresar {concept} como un cuadrado perfecto.",
+                "variables": [
+                  "rule",
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_03_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Selecciona la afirmación que describe una estrategia válida para continuar la resolución analítica de una ecuación cuadrática.",
+            "hints": [
+              "La elección del método no depende de que todas las ecuaciones se puedan factorizar con enteros.",
+              "En la completación de cuadrados, se debe preservar la igualdad."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál afirmación sobre los métodos de resolución es correcta?",
+              "options": [
+                {
+                  "option_id": "opt_03f_correct",
+                  "text": "Si el factoreo no resulta conveniente, puedo usar completación de cuadrados o fórmula general.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "La destreza curricular M.4.1.59 reconoce estos métodos analíticos para resolver ecuaciones de segundo grado.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03f_factoring",
+                  "text": "Si no obtengo factores enteros de inmediato, la ecuación no se puede resolver.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "No encontrar factores enteros adecuados no obliga a abandonar la resolución; la completación de cuadrados y la fórmula general son alternativas.",
+                  "misconception_type": "FACTORING_ONLY_METHOD",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03f_expression",
+                  "text": "Puedo aplicar un método de resolución a x² + 4x + 1 aunque no escriba ninguna igualdad.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "x² + 4x + 1, sin signo igual, es una expresión. Para resolver una ecuación se necesita una igualdad que indique qué relación debe cumplirse.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_03_assessment",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu respuesta indica {student_error}. Revisa {rule} y decide qué método permite resolver {concept}.",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Aplicar y verificar una solución en un problema contextual",
+      "node_type": "CHECKPOINT",
+      "bloom_level": "APPLY",
+      "concept_key": "aplicacion_y_verificacion_de_raices",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Un rectángulo tiene lados x y x + 5, y su área es 24 unidades cuadradas. Plantea la ecuación x(x + 5) = 24, escríbela como x² + 5x − 24 = 0 y resuélvela por factoreo. Comprueba las raíces en la ecuación y decide cuál representa una longitud positiva para el lado x.",
+            "hints": [
+              "La ecuación se obtiene igualando el producto de los lados con el área.",
+              "Tras hallar las raíces algebraicas, comprueba cuáles tienen sentido para la longitud descrita."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Qué raíces algebraicas se obtienen al resolver x² + 5x − 24 = 0 por factoreo?",
+              "options": [
+                {
+                  "option_id": "opt_04p_correct",
+                  "text": "x = 3 y x = −8; para la longitud del lado x se toma x = 3.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "La factorización es (x + 8)(x − 3) = 0. Las dos raíces satisfacen la ecuación, pero una longitud positiva corresponde a x = 3.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04p_negative",
+                  "text": "Solo x = −8, porque es una de las raíces de la ecuación.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La ecuación tiene dos raíces, x = −8 y x = 3. Además, una longitud de lado no puede ser negativa en este contexto.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04p_variable",
+                  "text": "x = 5, porque el enunciado menciona una diferencia de 5 unidades.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El 5 expresa la diferencia entre las longitudes, no el valor de x. El valor de la incógnita se determina resolviendo la ecuación del área.",
+                  "misconception_type": "VARIABLE_SINGLE_VALUE",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_04_practice",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Conecta {concept} con el enunciado: ¿qué representa {variable} y qué pregunta te ayuda a verificar la respuesta?",
+                "variables": [
+                  "concept",
+                  "variable"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_assessment",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Usa el contexto para seleccionar el planteamiento que permite hallar las raíces de la ecuación del problema.",
+            "hints": [
+              "El producto de las longitudes del rectángulo representa su área.",
+              "Mantén la igualdad entre el área calculada y el área indicada."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Un rectángulo tiene lados x y x + 5, y área 24. ¿Qué planteamiento permite resolver el problema mediante una ecuación de segundo grado?",
+              "options": [
+                {
+                  "option_id": "opt_04f_correct",
+                  "text": "x(x + 5) = 24, que se puede escribir como x² + 5x − 24 = 0.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "El producto de las longitudes representa el área. Al igualarlo a 24 y llevar todos los términos a un lado, se obtiene una ecuación de segundo grado con una incógnita.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04f_expression",
+                  "text": "x² + 5x − 24, sin signo igual.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La expresión no establece una igualdad y por sí sola no permite determinar qué valores debe satisfacer x.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04f_variable",
+                  "text": "x = 5, porque x representa siempre el número 5.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El valor 5 describe cuánto más mide un lado que el otro; no fija el valor de x. La incógnita representa una longitud desconocida.",
+                  "misconception_type": "VARIABLE_SINGLE_VALUE",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_04_feedback",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Buen trabajo al traducir el contexto a {concept}. Comprueba {rule} y verifica que la respuesta tenga sentido en el problema.",
+                "variables": [
+                  "concept",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_04_remediation",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu respuesta puede reflejar {student_error}. Vuelve al enunciado y responde: {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_05",
+      "title": "Remediación: conservar la igualdad y elegir un método",
+      "node_type": "REMEDIATION",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "remediacion_metodos_y_ecuacion",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_05_explanation",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Revisa dos ideas antes de avanzar: una ecuación debe contener una igualdad, y el factoreo no es el único método para resolver una ecuación de segundo grado. Si no puedes factorizar de forma conveniente, puedes continuar por completación de cuadrados o por la fórmula general (fórmula binomial). Al transformar una ecuación, realiza operaciones que mantengan equivalentes sus dos lados. Después, sustituye las raíces en la ecuación original para comprobarlas.",
+            "hints": [
+              "¿La escritura incluye el signo igual?",
+              "Si el factoreo no funciona de manera conveniente, ¿qué método alternativo puedes elegir?"
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Qué debes hacer si una ecuación cuadrática no se factoriza de forma conveniente?",
+              "options": [
+                {
+                  "option_id": "opt_05_correct",
+                  "text": "Continuar con completación de cuadrados o fórmula general y conservar la igualdad.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Estos son métodos analíticos válidos según M.4.1.59, y las transformaciones deben mantener la equivalencia de los dos lados.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05_factoring",
+                  "text": "Abandonarla, porque solo se permite resolver por factoreo.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El factoreo no es el único método indicado; también se puede usar completación de cuadrados o fórmula general.",
+                  "misconception_type": "FACTORING_ONLY_METHOD",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05_equals",
+                  "text": "Operar sobre un solo lado de la igualdad y conservar el otro sin cambios.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Transformar solo un lado puede alterar la igualdad. Las operaciones deben preservar la equivalencia entre ambos lados.",
+                  "misconception_type": "EQUALS_AS_OPERATOR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_05_remediation",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Vuelve a revisar {concept}. Si aparece {student_error}, aplica {rule} y responde: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "student_error",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_05_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Considera x² + 2x − 1 = 0. Escribe qué método alternativo al factoreo usarías para resolverla y explica por qué no se debe abandonar el problema solo porque no se encuentra de inmediato una factorización con números enteros. Revisa que tu procedimiento conserve la igualdad.",
+            "hints": [
+              "Puedes elegir completación de cuadrados o fórmula general.",
+              "Al hacer una transformación, revisa qué operación se realiza en cada lado de la igualdad."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es una elección válida si no encuentras de inmediato una factorización con números enteros para x² + 2x − 1 = 0?",
+              "options": [
+                {
+                  "option_id": "opt_05p_correct",
+                  "text": "Usar completación de cuadrados o fórmula general, manteniendo la igualdad.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Ambos métodos permiten continuar la resolución analítica de la ecuación y conservar su equivalencia.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05p_factoring",
+                  "text": "Abandonar el problema porque solo el factoreo puede hallar raíces.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La completación de cuadrados y la fórmula general son alternativas al factoreo.",
+                  "misconception_type": "FACTORING_ONLY_METHOD",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05p_expression",
+                  "text": "Quitar el signo igual y resolver únicamente x² + 2x − 1.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Sin la igualdad se pierde la condición que deben cumplir las raíces; una expresión sola no es una ecuación por resolver.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_05_practice",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para superar {student_error}, recuerda {rule}. ¿Qué alternativa aplicarías a {concept}?",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_05",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": {
+        "operator": "LT",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_05",
+      "target_node_id": "node_03",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_03",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    }
+  ]
+}

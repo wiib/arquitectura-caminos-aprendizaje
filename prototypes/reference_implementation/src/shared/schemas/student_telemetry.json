@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thesis.edu/schemas/student_telemetry_payload.json",
+  "title": "StudentTelemetryPayload",
+  "description": "Esquema de telemetría de aprendizaje estudiantil y deltas de sincronización offline-to-cloud.",
+  "type": "object",
+  "required": ["client_id", "sync_timestamp", "sessions", "concept_masteries", "task_attempts"],
+  "properties": {
+    "client_id": { "type": "string", "format": "uuid" },
+    "sync_timestamp": { "type": "string", "format": "date-time" },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["session_id", "bundle_id", "started_at", "nodes_completed"],
+        "properties": {
+          "session_id": { "type": "string", "format": "uuid" },
+          "bundle_id": { "type": "string" },
+          "started_at": { "type": "string", "format": "date-time" },
+          "ended_at": { "type": ["string", "null"], "format": "date-time" },
+          "nodes_completed": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "concept_masteries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["concept_key", "mastery_score", "total_attempts", "successful_attempts"],
+        "properties": {
+          "concept_key": { "type": "string" },
+          "mastery_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "total_attempts": { "type": "integer", "minimum": 0 },
+          "successful_attempts": { "type": "integer", "minimum": 0 },
+          "last_evaluated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "task_attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["attempt_id", "session_id", "node_id", "concept_key", "raw_score", "created_at"],
+        "properties": {
+          "attempt_id": { "type": "string", "format": "uuid" },
+          "session_id": { "type": "string", "format": "uuid" },
+          "node_id": { "type": "string" },
+          "artifact_id": { "type": "string" },
+          "concept_key": { "type": "string" },
+          "raw_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "hints_used": { "type": "integer", "minimum": 0 },
+          "time_spent_seconds": { "type": "integer", "minimum": 0 },
+          "selected_option_id": { "type": ["string", "null"] },
+          "diagnosed_misconception": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

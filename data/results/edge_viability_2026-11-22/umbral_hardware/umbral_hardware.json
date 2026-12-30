@@ -1,0 +1,509 @@
+{
+  "procedencia": {
+    "fecha_utc": "2026-11-24T01:50:22Z",
+    "commit": "a1a3b6f3a51760490fab4c70cf959cf06aced669",
+    "analisis": "analisis_consolidado_con_gpu/analisis.json (SHA-256 b880c78206c940a1ff2b0c261c7d1e62b8bf0571f7b84d75413f3364321ddf2a)",
+    "perfil": "perfil_hardware/perfil_hardware.csv (SHA-256 4cc05e9cf64af0bbd109577eaa6bb19cfb41fc7b071653967b01c90067c89a6a)",
+    "umbrales": "umbrales_viabilidad.json (SHA-256 e21a0e5afe68025c311a65b4c78aa891783aeac6ed9637a7719df3d81798efb7, congelado (v1.0))"
+  },
+  "umbral_de_activacion": {
+    "celdas_que_activan": 0,
+    "resultado": "ninguna celda activa el módulo: no hay modelo elegido (§5.2) ni umbral suficiente (§5.3); RF-19 deja el módulo desactivado en todos los teléfonos medidos"
+  },
+  "condiciones_necesarias": {
+    "cpu_llama_cpp": {
+      "regla": "§5.3: si ninguna celda armv80 pasa EV-G3, el umbral de CPU queda en ARMv8.2 con dotprod (asimddp)",
+      "celdas_armv80": [
+        {
+          "telefono": "Samsung Galaxy A21s (SM-A217M)",
+          "modelo": "Qwen3-1.7B-Q4_0.gguf",
+          "a_tiempo": "0/90",
+          "EV-G3": "no cumple",
+          "fija_el_umbral": true
+        },
+        {
+          "telefono": "Samsung Galaxy A21s (SM-A217M)",
+          "modelo": "Ternary Bonsai 2 2B",
+          "a_tiempo": "0/90",
+          "EV-G3": "no cumple",
+          "fija_el_umbral": true
+        },
+        {
+          "telefono": "HONOR X7b (CLK-LX3)",
+          "modelo": "Qwen3-1.7B-Q4_0.gguf",
+          "a_tiempo": "0/90",
+          "EV-G3": "no cumple",
+          "fija_el_umbral": false
+        },
+        {
+          "telefono": "HONOR X7b (CLK-LX3)",
+          "modelo": "Ternary Bonsai 2 2B",
+          "a_tiempo": "0/90",
+          "EV-G3": "no cumple",
+          "fija_el_umbral": false
+        }
+      ],
+      "se_aplica": true,
+      "condicion": "ARMv8.2 con dotprod (asimddp)",
+      "suficiente": [
+        {
+          "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+          "modelo": "Qwen3-1.7B-Q4_0.gguf",
+          "a_tiempo": "90/90",
+          "EV-G3": "cumple",
+          "aceptadas": "23/90",
+          "EV-G5": "no cumple",
+          "activacion": "no cumple"
+        },
+        {
+          "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+          "modelo": "Ternary Bonsai 2 2B",
+          "a_tiempo": "43/90",
+          "EV-G3": "no cumple",
+          "aceptadas": "11/90",
+          "EV-G5": "no cumple",
+          "activacion": "no cumple"
+        }
+      ]
+    },
+    "cpu_litert_lm": {
+      "regla": "la §5.3 no fija una regla de CPU para LiteRT-LM; se informa EV-G3 por celda",
+      "celdas": [
+        {
+          "telefono": "Samsung Galaxy A21s (SM-A217M)",
+          "backend": "CPU",
+          "a_tiempo": "0/90",
+          "EV-G3": "no cumple",
+          "aceptadas": "0/90"
+        },
+        {
+          "telefono": "Samsung Galaxy A21s (SM-A217M)",
+          "backend": "GPU",
+          "a_tiempo": "0/90",
+          "EV-G3": "no cumple",
+          "aceptadas": "0/90"
+        },
+        {
+          "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+          "backend": "CPU",
+          "a_tiempo": "0/90",
+          "EV-G3": "no cumple",
+          "aceptadas": "0/90"
+        },
+        {
+          "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+          "backend": "GPU",
+          "a_tiempo": "31/90",
+          "EV-G3": "no cumple",
+          "aceptadas": "29/90"
+        },
+        {
+          "telefono": "HONOR X7b (CLK-LX3)",
+          "backend": "CPU",
+          "a_tiempo": "0/90",
+          "EV-G3": "no cumple",
+          "aceptadas": "0/90"
+        },
+        {
+          "telefono": "HONOR X7b (CLK-LX3)",
+          "backend": "GPU",
+          "a_tiempo": "0/90",
+          "EV-G3": "no cumple",
+          "aceptadas": "0/90"
+        }
+      ],
+      "alguna_pasa_EV-G3": false
+    },
+    "ram": {
+      "regla": "RAM disponible al cargar ≥ RAM pico × 1,25 (VE-D5)",
+      "por_modelo": [
+        {
+          "modelo": "Gemma 4 E2B",
+          "runtime": "LiteRT-LM",
+          "backend": "CPU",
+          "pico_telefono_que_fija_mb": [
+            1250.0
+          ],
+          "pico_telefono_que_fija_sin_primer_token": true,
+          "disponible_min_por_telefono_que_fija_mb": [
+            1562.5
+          ],
+          "pico_maximo_mb": 1852.0,
+          "disponible_min_por_pico_maximo_mb": 2315.0,
+          "pico_con_primer_token_mb": 1544.0
+        },
+        {
+          "modelo": "Gemma 4 E2B",
+          "runtime": "LiteRT-LM",
+          "backend": "GPU",
+          "pico_telefono_que_fija_mb": [
+            2008.0
+          ],
+          "pico_telefono_que_fija_sin_primer_token": false,
+          "disponible_min_por_telefono_que_fija_mb": [
+            2510.0
+          ],
+          "pico_maximo_mb": 2299.0,
+          "disponible_min_por_pico_maximo_mb": 2873.8,
+          "pico_con_primer_token_mb": 2299.0
+        },
+        {
+          "modelo": "Qwen3-1.7B-Q4_0.gguf",
+          "runtime": "llama.cpp",
+          "backend": "CPU",
+          "pico_telefono_que_fija_mb": [
+            1327.0
+          ],
+          "pico_telefono_que_fija_sin_primer_token": true,
+          "disponible_min_por_telefono_que_fija_mb": [
+            1658.8
+          ],
+          "pico_maximo_mb": 2411.0,
+          "disponible_min_por_pico_maximo_mb": 3013.8,
+          "pico_con_primer_token_mb": 2411.0
+        },
+        {
+          "modelo": "Ternary Bonsai 2 2B",
+          "runtime": "llama.cpp",
+          "backend": "CPU",
+          "pico_telefono_que_fija_mb": [
+            759.0
+          ],
+          "pico_telefono_que_fija_sin_primer_token": true,
+          "disponible_min_por_telefono_que_fija_mb": [
+            948.8
+          ],
+          "pico_maximo_mb": 855.0,
+          "disponible_min_por_pico_maximo_mb": 1068.8,
+          "pico_con_primer_token_mb": 855.0
+        }
+      ],
+      "ram_total": "no aplicable: la regla usa el teléfono más pequeño donde la celda activó el módulo"
+    },
+    "almacenamiento": {
+      "regla": "pesos + caché del runtime (EV-S8); el margen no se fijó en VE-D5",
+      "por_modelo": [
+        {
+          "modelo": "Gemma 4 E2B",
+          "runtime": "LiteRT-LM",
+          "backend": "CPU",
+          "pesos_mas_cache_mb": 2474.0
+        },
+        {
+          "modelo": "Gemma 4 E2B",
+          "runtime": "LiteRT-LM",
+          "backend": "GPU",
+          "pesos_mas_cache_mb": 2468.0
+        },
+        {
+          "modelo": "Qwen3-1.7B-Q4_0.gguf",
+          "runtime": "llama.cpp",
+          "backend": "CPU",
+          "pesos_mas_cache_mb": 1008.0
+        },
+        {
+          "modelo": "Ternary Bonsai 2 2B",
+          "runtime": "llama.cpp",
+          "backend": "CPU",
+          "pesos_mas_cache_mb": 521.0
+        }
+      ]
+    },
+    "android_minimo_sin_cierres": {
+      "regla": "versión mínima de Android con la que el runtime funcionó (EV-G1)",
+      "por_runtime": {
+        "LiteRT-LM": "12 (API 31)",
+        "llama.cpp": "12 (API 31)"
+      }
+    }
+  },
+  "puerta_de_la_app": {
+    "fuente": "HardwareProfiler.kt (SlmThresholds.forModel), valores de ADR-003",
+    "valores": {
+      "llama.cpp": {
+        "ram_total_min_mb": 3072,
+        "ram_disponible_min_mb": 1536,
+        "exige_asimddp": "solo en la compilación armv82"
+      },
+      "LiteRT-LM": {
+        "ram_total_min_mb": 4096,
+        "ram_disponible_min_mb": 2048,
+        "exige_asimddp": "no"
+      }
+    },
+    "por_telefono": [
+      {
+        "telefono": "Samsung Galaxy A21s (SM-A217M)",
+        "runtime": "llama.cpp",
+        "memtotal_mb": 3710.7,
+        "asimddp": false,
+        "puerta_app_admite_por_ram_total": true,
+        "condicion_cpu_necesaria": false,
+        "alguna_celda_activa": false
+      },
+      {
+        "telefono": "Samsung Galaxy A21s (SM-A217M)",
+        "runtime": "LiteRT-LM",
+        "memtotal_mb": 3710.7,
+        "asimddp": false,
+        "puerta_app_admite_por_ram_total": false,
+        "condicion_cpu_necesaria": null,
+        "alguna_celda_activa": false
+      },
+      {
+        "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+        "runtime": "llama.cpp",
+        "memtotal_mb": 7443.9,
+        "asimddp": true,
+        "puerta_app_admite_por_ram_total": true,
+        "condicion_cpu_necesaria": true,
+        "alguna_celda_activa": false
+      },
+      {
+        "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+        "runtime": "LiteRT-LM",
+        "memtotal_mb": 7443.9,
+        "asimddp": true,
+        "puerta_app_admite_por_ram_total": true,
+        "condicion_cpu_necesaria": null,
+        "alguna_celda_activa": false
+      },
+      {
+        "telefono": "HONOR X7b (CLK-LX3)",
+        "runtime": "llama.cpp",
+        "memtotal_mb": 7656.1,
+        "asimddp": false,
+        "puerta_app_admite_por_ram_total": true,
+        "condicion_cpu_necesaria": false,
+        "alguna_celda_activa": false
+      },
+      {
+        "telefono": "HONOR X7b (CLK-LX3)",
+        "runtime": "LiteRT-LM",
+        "memtotal_mb": 7656.1,
+        "asimddp": false,
+        "puerta_app_admite_por_ram_total": true,
+        "condicion_cpu_necesaria": null,
+        "alguna_celda_activa": false
+      }
+    ]
+  },
+  "celdas": [
+    {
+      "telefono": "Samsung Galaxy A21s (SM-A217M)",
+      "modelo": "Gemma 4 E2B",
+      "runtime": "LiteRT-LM",
+      "backend": "CPU",
+      "a_tiempo": "0/90",
+      "aceptadas": "0/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 1250.0,
+      "hubo_primer_token": false,
+      "almacenamiento_mb": 2468.0,
+      "asimddp": false,
+      "fija_el_umbral": true,
+      "device_id": "4581751f3ddfc5aa"
+    },
+    {
+      "telefono": "Samsung Galaxy A21s (SM-A217M)",
+      "modelo": "Gemma 4 E2B",
+      "runtime": "LiteRT-LM",
+      "backend": "GPU",
+      "a_tiempo": "0/90",
+      "aceptadas": "0/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 2008.0,
+      "hubo_primer_token": true,
+      "almacenamiento_mb": 2468.0,
+      "asimddp": false,
+      "fija_el_umbral": true,
+      "device_id": "4581751f3ddfc5aa"
+    },
+    {
+      "telefono": "Samsung Galaxy A21s (SM-A217M)",
+      "modelo": "Qwen3-1.7B-Q4_0.gguf",
+      "runtime": "llama.cpp",
+      "backend": "CPU",
+      "a_tiempo": "0/90",
+      "aceptadas": "0/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 1327.0,
+      "hubo_primer_token": false,
+      "almacenamiento_mb": 1008.0,
+      "asimddp": false,
+      "fija_el_umbral": true,
+      "device_id": "4581751f3ddfc5aa"
+    },
+    {
+      "telefono": "Samsung Galaxy A21s (SM-A217M)",
+      "modelo": "Ternary Bonsai 2 2B",
+      "runtime": "llama.cpp",
+      "backend": "CPU",
+      "a_tiempo": "0/90",
+      "aceptadas": "0/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 759.0,
+      "hubo_primer_token": false,
+      "almacenamiento_mb": 521.0,
+      "asimddp": false,
+      "fija_el_umbral": true,
+      "device_id": "4581751f3ddfc5aa"
+    },
+    {
+      "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+      "modelo": "Gemma 4 E2B",
+      "runtime": "LiteRT-LM",
+      "backend": "CPU",
+      "a_tiempo": "0/90",
+      "aceptadas": "0/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 1544.0,
+      "hubo_primer_token": true,
+      "almacenamiento_mb": 2474.0,
+      "asimddp": true,
+      "fija_el_umbral": false,
+      "device_id": "64aeb65c411df2b3"
+    },
+    {
+      "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+      "modelo": "Gemma 4 E2B",
+      "runtime": "LiteRT-LM",
+      "backend": "GPU",
+      "a_tiempo": "31/90",
+      "aceptadas": "29/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 2299.0,
+      "hubo_primer_token": true,
+      "almacenamiento_mb": 2468.0,
+      "asimddp": true,
+      "fija_el_umbral": false,
+      "device_id": "64aeb65c411df2b3"
+    },
+    {
+      "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+      "modelo": "Qwen3-1.7B-Q4_0.gguf",
+      "runtime": "llama.cpp",
+      "backend": "CPU",
+      "a_tiempo": "90/90",
+      "aceptadas": "23/90",
+      "EV-G1": "cumple",
+      "EV-G3": "cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 2411.0,
+      "hubo_primer_token": true,
+      "almacenamiento_mb": 1008.0,
+      "asimddp": true,
+      "fija_el_umbral": false,
+      "device_id": "64aeb65c411df2b3"
+    },
+    {
+      "telefono": "Samsung Galaxy Note 20 Ultra (SM-N985F)",
+      "modelo": "Ternary Bonsai 2 2B",
+      "runtime": "llama.cpp",
+      "backend": "CPU",
+      "a_tiempo": "43/90",
+      "aceptadas": "11/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 855.0,
+      "hubo_primer_token": true,
+      "almacenamiento_mb": 521.0,
+      "asimddp": true,
+      "fija_el_umbral": false,
+      "device_id": "64aeb65c411df2b3"
+    },
+    {
+      "telefono": "HONOR X7b (CLK-LX3)",
+      "modelo": "Gemma 4 E2B",
+      "runtime": "LiteRT-LM",
+      "backend": "CPU",
+      "a_tiempo": "0/90",
+      "aceptadas": "0/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 1852.0,
+      "hubo_primer_token": false,
+      "almacenamiento_mb": 2468.0,
+      "asimddp": false,
+      "fija_el_umbral": false,
+      "device_id": "763ad71ebd74783d"
+    },
+    {
+      "telefono": "HONOR X7b (CLK-LX3)",
+      "modelo": "Gemma 4 E2B",
+      "runtime": "LiteRT-LM",
+      "backend": "GPU",
+      "a_tiempo": "0/90",
+      "aceptadas": "0/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 1952.0,
+      "hubo_primer_token": false,
+      "almacenamiento_mb": 2468.0,
+      "asimddp": false,
+      "fija_el_umbral": false,
+      "device_id": "763ad71ebd74783d"
+    },
+    {
+      "telefono": "HONOR X7b (CLK-LX3)",
+      "modelo": "Qwen3-1.7B-Q4_0.gguf",
+      "runtime": "llama.cpp",
+      "backend": "CPU",
+      "a_tiempo": "0/90",
+      "aceptadas": "0/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 1334.0,
+      "hubo_primer_token": false,
+      "almacenamiento_mb": 1008.0,
+      "asimddp": false,
+      "fija_el_umbral": false,
+      "device_id": "763ad71ebd74783d"
+    },
+    {
+      "telefono": "HONOR X7b (CLK-LX3)",
+      "modelo": "Ternary Bonsai 2 2B",
+      "runtime": "llama.cpp",
+      "backend": "CPU",
+      "a_tiempo": "0/90",
+      "aceptadas": "0/90",
+      "EV-G1": "cumple",
+      "EV-G3": "no cumple",
+      "EV-G5": "no cumple",
+      "activacion": "no cumple",
+      "ram_pico_mb": 782.0,
+      "hubo_primer_token": false,
+      "almacenamiento_mb": 521.0,
+      "asimddp": false,
+      "fija_el_umbral": false,
+      "device_id": "763ad71ebd74783d"
+    }
+  ]
+}

@@ -1,0 +1,1180 @@
+{
+  "run_id": "openai__gpt-6-luna",
+  "started_at": "2026-11-04T06:57:27.261862+00:00",
+  "config": {
+    "objective_id": "math-systems-algebraic-10mo",
+    "objective": "Resolver sistemas de dos ecuaciones lineales con dos incógnitas mediante sustitución, igualación y eliminación, verificando la solución en ambas ecuaciones.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_10MO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 3,
+    "cache_state": "warm_expected",
+    "arm_order": "skeleton_first",
+    "arms": "skeleton_first",
+    "code": {
+      "commit": "cba0de4a39d1e9db0bf40ca207aa9daedebd8633",
+      "dirty": true
+    },
+    "python": "3.14.8",
+    "platform": "Linux-7.2.11-1-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": null,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v3",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v3",
+        "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v2",
+        "prompt_sha256": "98d80eea92712bf51f087085c9dbe9e8dbfce49dc4edcb8491182ecf87660a1e"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 3,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.1.55",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 391. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.5948,
+        "documented_misconceptions": [
+          {
+            "type": "SOLVE_FOR_ONE_VARIABLE_ONLY",
+            "description": "Resolver solo una de las dos incógnitas y no completar el par ordenado que satisface ambas ecuaciones.",
+            "source": "Booth et al. (2014), Table 3 (variable errors: 'solving for only one variable' in systems). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "ELIMINATION_SIGN_ERROR",
+            "description": "Eliminar términos sin alinear las variables o sin cambiar el signo de toda la ecuación, y obtener un valor que no satisface el sistema original.",
+            "source": "Booth et al. (2014), Table 3 (negative sign errors were the most frequent in systems of equations). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.55: Resolver un sistema de dos ecuaciones lineales con dos incógnitas de manera algebraica, utilizando los métodos de determinante (Cramer), de igualación, y de eliminación gaussiana. Criterio de evaluación CE.M.4.3: Define funciones elementales (función real, función cuadrática), reconoce sus representaciones, propiedades y fórmulas algebraicas, analiza la importancia de ejes, unidades, dominio y escalas, y resuelve problemas que pueden ser modelados a t"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.56",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 391. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.4629,
+        "documented_misconceptions": [
+          {
+            "type": "VARIABLE_SINGLE_VALUE",
+            "description": "Tratar la variable como una etiqueta o un valor fijo, sin definir qué cantidad representa en el enunciado ni permitir que tome distintos valores.",
+            "source": "Booth et al. (2014), p. 1 and Table 3 (variable errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "EQUALS_AS_OPERATOR",
+            "description": "Plantear una igualdad como una secuencia de operaciones sin mantener la equivalencia entre las dos expresiones del enunciado.",
+            "source": "Booth et al. (2014), Table 3 (equality/inequality errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.56: Resolver y plantear problemas de texto con enunciados que involucren funciones lineales y sistemas de dos ecuaciones lineales con dos incógnitas; e interpretar y juzgar la validez de las soluciones obtenidas dentro del contexto del problema. Criterio de evaluación CE.M.4.3: Define funciones elementales (función real, función cuadrática), reconoce sus representaciones, propiedades y fórmulas algebraicas, analiza la importancia de ejes, unidades, domini"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.20",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.1976,
+        "documented_misconceptions": [
+          {
+            "type": "FRACTION_OPERATION_ERROR",
+            "description": "Combinar numerador y denominador o eliminar un denominador sumando en lugar de multiplicar toda la ecuación.",
+            "source": "Booth et al. (2014), Table 3 (fraction errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "NEGATIVE_SIGN_ERROR",
+            "description": "Perder o añadir un signo negativo al operar con términos negativos o al distribuir un signo menos.",
+            "source": "Booth et al. (2014), Table 3 (negative sign errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "DISTRIBUTIVE_OMISSION_ERROR",
+            "description": "Aplicar la propiedad distributiva solo al primer término: 2(x + 3) se convierte en 2x + 3.",
+            "source": "Booth et al. (2014), Table 4 ('Does not distribute entire binomial'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.20: Resolver ecuaciones de primer grado con una incógnita en Q en la solución de problemas sencillos. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de c"
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 14916,
+    "prompt": {
+      "message_count": 4,
+      "characters": 11359,
+      "sha256": "08f330d5261615878c518c010b1d9e23ee8294efdf2a4fd2a699825adf04b4b9"
+    },
+    "metrics": {
+      "total_tokens_consumed": 4658,
+      "prompt_tokens": 2909,
+      "completion_tokens": 1749,
+      "reasoning_tokens": 606,
+      "text_completion_tokens": 1143,
+      "estimated_cost_usd": 0.000904,
+      "total_generation_time_ms": 14888,
+      "cache_hit_tokens": 2906,
+      "cache_miss_tokens": 3,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1749,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 14894
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "6787e7a6-099c-406c-85d0-198aa2cb5e9f",
+      "title": "Resolución y verificación de sistemas de dos ecuaciones lineales",
+      "node_count": 5,
+      "edge_count": 4,
+      "artifact_count": 10,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Comprender un sistema de dos ecuaciones",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "sistemas_dos_ecuaciones",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar la estructura de un sistema lineal de dos ecuaciones con dos incógnitas."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Relacionar las dos condiciones de un sistema con una situación cotidiana de cantidades desconocidas."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Resolver por sustitución",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "metodo_sustitucion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la aplicación ordenada del método de sustitución en un sistema."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la resolución de sistemas mediante sustitución."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Resolver por igualación",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "metodo_igualacion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar los pasos para expresar e igualar las dos expresiones de una incógnita."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Ejercitar la resolución de sistemas mediante igualación."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Resolver por eliminación",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "metodo_eliminacion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la eliminación de una incógnita y el control de signos en el procedimiento."
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar eliminación y completar el par de valores que resuelve el sistema."
+            }
+          ]
+        },
+        {
+          "node_id": "node_05",
+          "title": "Verificar e interpretar la solución",
+          "node_type": "CHECKPOINT",
+          "bloom_level": "APPLY",
+          "concept_key": "verificacion_solucion_sistema",
+          "mastery_threshold": 0.75,
+          "artifacts": [
+            {
+              "artifact_id": "art_05_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la resolución, la obtención de ambas incógnitas y la verificación en las dos ecuaciones."
+            },
+            {
+              "artifact_id": "art_05_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Aplicar un método de resolución y validar la solución obtenida en ambas ecuaciones."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_04",
+          "target": "node_05",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.1.55",
+        "M.4.1.56",
+        "M.4.1.20"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 14916,
+      "prompt": {
+        "message_count": 4,
+        "characters": 11359,
+        "sha256": "08f330d5261615878c518c010b1d9e23ee8294efdf2a4fd2a699825adf04b4b9"
+      },
+      "metrics": {
+        "total_tokens_consumed": 4658,
+        "prompt_tokens": 2909,
+        "completion_tokens": 1749,
+        "reasoning_tokens": 606,
+        "text_completion_tokens": 1143,
+        "estimated_cost_usd": 0.000904,
+        "total_generation_time_ms": 14888,
+        "cache_hit_tokens": 2906,
+        "cache_miss_tokens": 3,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1749,
+        "validation_warnings": [],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 14894
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "6787e7a6-099c-406c-85d0-198aa2cb5e9f",
+        "title": "Resolución y verificación de sistemas de dos ecuaciones lineales",
+        "node_count": 5,
+        "edge_count": 4,
+        "artifact_count": 10,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Comprender un sistema de dos ecuaciones",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "sistemas_dos_ecuaciones",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar la estructura de un sistema lineal de dos ecuaciones con dos incógnitas."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Relacionar las dos condiciones de un sistema con una situación cotidiana de cantidades desconocidas."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Resolver por sustitución",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "metodo_sustitucion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la aplicación ordenada del método de sustitución en un sistema."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la resolución de sistemas mediante sustitución."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Resolver por igualación",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "metodo_igualacion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar los pasos para expresar e igualar las dos expresiones de una incógnita."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Ejercitar la resolución de sistemas mediante igualación."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Resolver por eliminación",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "metodo_eliminacion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la eliminación de una incógnita y el control de signos en el procedimiento."
+              },
+              {
+                "artifact_id": "art_04_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar eliminación y completar el par de valores que resuelve el sistema."
+              }
+            ]
+          },
+          {
+            "node_id": "node_05",
+            "title": "Verificar e interpretar la solución",
+            "node_type": "CHECKPOINT",
+            "bloom_level": "APPLY",
+            "concept_key": "verificacion_solucion_sistema",
+            "mastery_threshold": 0.75,
+            "artifacts": [
+              {
+                "artifact_id": "art_05_01",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la resolución, la obtención de ambas incógnitas y la verificación en las dos ecuaciones."
+              },
+              {
+                "artifact_id": "art_05_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Aplicar un método de resolución y validar la solución obtenida en ambas ecuaciones."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_04",
+            "target": "node_05",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.1.55",
+          "M.4.1.56",
+          "M.4.1.20"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 62062,
+      "job_id": "4ff74774-c148-4212-a3a4-a6401ff4720c",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 5,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 5,
+        "prompt_tokens": 31969,
+        "completion_tokens": 6758,
+        "reasoning_tokens": 2790,
+        "text_completion_tokens": 3968,
+        "total_tokens": 38727,
+        "total_generation_time_ms": 62005,
+        "estimated_cost_usd": 0.005362,
+        "cache_hit_tokens": 13480,
+        "cache_miss_tokens": 18489
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 11082,
+          "prompt": {
+            "message_count": 4,
+            "characters": 22706,
+            "sha256": "7fe5fa1b72429c3fb5fec17f77752445f192e3c2aa62d0c6def96598c14490fd"
+          },
+          "metrics": {
+            "total_tokens_consumed": 7305,
+            "prompt_tokens": 6136,
+            "completion_tokens": 1169,
+            "reasoning_tokens": 725,
+            "text_completion_tokens": 444,
+            "estimated_cost_usd": 0.000955,
+            "total_generation_time_ms": 11080,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 3440,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1169,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 11081
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 10176,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23600,
+            "sha256": "5362d1f7a4566634d4ef9b8c852e68dbd62171d016e670a4b113e4d28405517f"
+          },
+          "metrics": {
+            "total_tokens_consumed": 7545,
+            "prompt_tokens": 6338,
+            "completion_tokens": 1207,
+            "reasoning_tokens": 377,
+            "text_completion_tokens": 830,
+            "estimated_cost_usd": 0.000995,
+            "total_generation_time_ms": 10174,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 3642,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1207,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 10175
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "sistemas_dos_ecuaciones"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 900
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02"
+          ],
+          "wall_ms": 10472,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23767,
+            "sha256": "c785cc537c21ffdf8ea8c9772afc77b2088e7ea0706fe783732af33cf921cde6"
+          },
+          "metrics": {
+            "total_tokens_consumed": 7576,
+            "prompt_tokens": 6488,
+            "completion_tokens": 1088,
+            "reasoning_tokens": 358,
+            "text_completion_tokens": 730,
+            "estimated_cost_usd": 0.00095,
+            "total_generation_time_ms": 10470,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 3792,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1088,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 10471
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "sistemas_dos_ecuaciones",
+              "metodo_sustitucion"
+            ],
+            "misconceptions": [
+              "SOLVE_FOR_ONE_VARIABLE_ONLY",
+              "VARIABLE_ORDER_CONFUSION",
+              "SUBSTITUTION_ARITHMETIC_ERROR"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01",
+            "art_04_02"
+          ],
+          "wall_ms": 10832,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23955,
+            "sha256": "f190cf14786996713ee4ffadd19504629a136b1492f4d46cd97b8131e59c734d"
+          },
+          "metrics": {
+            "total_tokens_consumed": 7769,
+            "prompt_tokens": 6451,
+            "completion_tokens": 1318,
+            "reasoning_tokens": 306,
+            "text_completion_tokens": 1012,
+            "estimated_cost_usd": 0.001061,
+            "total_generation_time_ms": 10830,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 3755,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1318,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 10831
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "sistemas_dos_ecuaciones",
+              "metodo_sustitucion",
+              "metodo_igualacion"
+            ],
+            "misconceptions": [
+              "SOLVE_FOR_ONE_VARIABLE_ONLY",
+              "VARIABLE_ORDER_CONFUSION",
+              "SUBSTITUTION_ARITHMETIC_ERROR",
+              "SIGN_ERROR_WHEN_SOLVING",
+              "INCOMPLETE_SOLUTION_PAIR"
+            ],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 900
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_05",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_05_01",
+            "art_05_02"
+          ],
+          "wall_ms": 19453,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23924,
+            "sha256": "14b87b65d3d11bf2a396c978aca588fcd3c2a60244a329a06de25d1a43dba143"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8532,
+            "prompt_tokens": 6556,
+            "completion_tokens": 1976,
+            "reasoning_tokens": 1024,
+            "text_completion_tokens": 952,
+            "estimated_cost_usd": 0.001401,
+            "total_generation_time_ms": 19451,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 3860,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1976,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 19452
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "sistemas_dos_ecuaciones",
+              "metodo_sustitucion",
+              "metodo_igualacion",
+              "metodo_eliminacion"
+            ],
+            "misconceptions": [
+              "SOLVE_FOR_ONE_VARIABLE_ONLY",
+              "VARIABLE_ORDER_CONFUSION",
+              "SUBSTITUTION_ARITHMETIC_ERROR",
+              "SIGN_ERROR_WHEN_SOLVING",
+              "INCOMPLETE_SOLUTION_PAIR",
+              "SIGN_ERROR"
+            ],
+            "prerequisite_edge_count": 4,
+            "previous_node_id": "node_04",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "08e04795-f910-460e-a90b-56d75c1ffb39",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "6787e7a6-099c-406c-85d0-198aa2cb5e9f",
+        "bundle": {
+          "bundle_id": "a69f40f2-8d1c-4659-9243-72fa4a7094e8",
+          "version": 1,
+          "node_count": 5,
+          "edge_count": 4,
+          "artifact_count": 10,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 874,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Comprender un sistema de dos ecuaciones",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "sistemas_dos_ecuaciones",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 691
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 547
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Resolver por sustitución",
+              "bloom_level": "APPLY",
+              "concept_key": "metodo_sustitucion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 852
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 142
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Resolver por igualación",
+              "bloom_level": "APPLY",
+              "concept_key": "metodo_igualacion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 789
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 154
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Resolver por eliminación",
+              "bloom_level": "APPLY",
+              "concept_key": "metodo_eliminacion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 888
+                },
+                {
+                  "artifact_id": "art_04_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 162
+                }
+              ]
+            },
+            {
+              "node_id": "node_05",
+              "title": "Verificar e interpretar la solución",
+              "bloom_level": "APPLY",
+              "concept_key": "verificacion_solucion_sistema",
+              "artifacts": [
+                {
+                  "artifact_id": "art_05_01",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 309
+                },
+                {
+                  "artifact_id": "art_05_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 201
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_04",
+              "target": "node_05",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 45,
+          "mean_jaccard": 0.2381,
+          "max_jaccard": 0.5926,
+          "pairs_over_0_5": 2,
+          "pairs_over_0_5_rate": 0.0444,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "A veces, dos cantidades desconocidas deben cumplir dos condiciones al mismo tiempo. Un sistema de dos ecuaciones lineales permite representar esas condiciones.\n\nUn sistema de dos ecuaciones lineales con dos incógnitas es un par de ecuaciones que relacionan las mismas dos variables, por ejemplo x e y. Cada ecuación expresa una condición distinta.\n\nLa solución del sistema es un par ordenado (x, y) cuyos valores hacen verdaderas ambas ecuaciones a la vez. No basta con que el par cumpla solo una de ellas: debe representar cantidades que satisfacen las dos condiciones simultáneamente.\n\nEn un sistema, las mismas dos incógnitas aparecen en dos ecuaciones y la solución debe cumplir las dos."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "En un juego de pistas, una caja contiene fichas rojas y azules. Una pista informa cuántas fichas hay en total; otra indica la diferencia entre las fichas rojas y las azules. Para descubrir cuántas hay de cada color, una respuesta debe concordar con ambas pistas, no solo con una.\n\nLas pistas se parecen a las dos ecuaciones de un sistema: cada una expresa una condición sobre las mismas cantidades desconocidas. Si x representa las fichas rojas e y las azules, un par (x, y) es solución únicamente si satisface las dos condiciones al mismo tiempo."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Resuelve por sustitución el sistema: x + y = 11; y = 2x - 1. Encuentra el par ordenado que satisface ambas ecuaciones.\n\nSustituir una expresión: Como la segunda ecuación expresa y en función de x, reemplazamos y por 2x - 1 en la primera ecuación.\nx + (2x - 1) = 11\nResolver para x: Reducimos términos semejantes y sumamos 1 a ambos miembros para aislar el término con x.\n3x - 1 = 11; 3x = 12; x = 4\nEncontrar y: Sustituimos x = 4 en la expresión y = 2x - 1.\ny = 2(4) - 1 = 7\nVerificar en ambas ecuaciones: Comprobamos el par (4, 7) en cada ecuación original: la suma es 11 y la segunda igualdad también se cumple.\n4 + 7 = 11; 7 = 2(4) - 1\nResultado: La solución es el par ordenado (4, 7).\n\nNo basta c"
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 36,
+        "status": "APPROVED",
+        "published_sha256": "e5c02f1bdf71ea4f45439423b0cee4765f1dbf8cb3d067d4304abe9b57432647"
+      }
+    }
+  },
+  "baseline": {
+    "ok": null,
+    "skipped": true
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 43385,
+      "prompt_tokens": 34878,
+      "completion_tokens": 8507,
+      "reasoning_tokens": 3396,
+      "cost_usd": 0.006266,
+      "cost_breakdown": {
+        "prompt_usd": 0.002013,
+        "completion_usd": 0.004254,
+        "total_usd": 0.006267,
+        "output_share": 0.6788
+      },
+      "generation_ms": 76893,
+      "wall_ms": 76978,
+      "attempts": 6,
+      "path_first_pass": true,
+      "cache_hit_tokens": 16386,
+      "cache_miss_tokens": 18492,
+      "node_count": 5,
+      "artifact_count": 10,
+      "words": 874,
+      "words_per_artifact": 87.4,
+      "cost_per_artifact": 0.000627,
+      "cost_per_1k_words": 0.007169,
+      "avg_node_ms": 12401.0,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 14916,
+      "slowest_node_ms": 19453
+    },
+    "one_shot": null,
+    "ratios": null
+  },
+  "finished_at": "2026-11-04T06:58:44.309056+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "5ce7c89866e157fee48538f8751d5cf36b920f1eacb476f18aaa8713325f002b"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "d951c5953ea516f3937806bcd404c2f271dc558fba922e96ad27d840e32a17be"
+    }
+  }
+}

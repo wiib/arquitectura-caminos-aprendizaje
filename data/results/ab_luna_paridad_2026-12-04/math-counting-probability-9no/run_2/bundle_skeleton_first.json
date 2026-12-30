@@ -1,0 +1,363 @@
+{
+  "bundle_id": "85de165b-a4bf-4fbb-a082-73633bb16f4c",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Conteo y probabilidad de experimentos aleatorios sencillos",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_9NO",
+    "learning_objective": "Aplicar el principio de multiplicación, las permutaciones y las combinaciones para contar los resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.3.10",
+      "M.4.1.20",
+      "M.4.1.21"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Reconocer situaciones de conteo",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "situaciones_de_conteo",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_01",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Piensa en preparar una merienda y en organizar un concurso. Al elegir dos bolas de helado, puedes repetir un sabor si el menú lo permite; por eso, fíjate si las reglas permiten repetir. En cambio, al asignar los cargos de capitán y secretario entre dos estudiantes, importa quién ocupa cada cargo: cambiar a las personas de lugar produce una asignación distinta. En una situación de conteo, primero identifica qué se elige, si el orden cambia el resultado y si se permite repetir elementos.",
+            "hints": [
+              "Compara si intercambiar los elementos produce un resultado diferente y revisa las reglas para saber si se pueden volver a elegir."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_02",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Reconoce qué influye en el conteo de esta situación: se forman números de dos cifras con las tarjetas 1, 2 y 3, sin usar una tarjeta más de una vez. ¿Qué afirmación es correcta?",
+            "hints": [
+              "Piensa si cambiar la posición de las cifras crea un número distinto y observa qué indica la regla sobre volver a usar una tarjeta."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Al formar números de dos cifras con las tarjetas 1, 2 y 3, sin repetir tarjetas, ¿qué afirmación describe correctamente la situación?",
+              "options": [
+                {
+                  "option_id": "opt_1",
+                  "text": "El orden importa y no se permite repetir una tarjeta.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Cambiar el orden de las cifras forma un número distinto, y la condición indica que cada tarjeta se usa como máximo una vez.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_2",
+                  "text": "El orden no importa y no se permite repetir una tarjeta.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Aunque no se repitan tarjetas, cambiar su posición forma un número distinto; por ejemplo, 12 y 21 no son el mismo número.",
+                  "misconception_type": "ORDER_IGNORED",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_3",
+                  "text": "El orden importa y se permite repetir una tarjeta.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "El orden sí cambia el número, pero la regla de no usar una tarjeta más de una vez impide repetirla.",
+                  "misconception_type": "REPETITION_ALLOWED_IN_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_4",
+                  "text": "El orden no importa y se permite repetir una tarjeta.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta opción ignora que cambiar la posición cambia el número y también contradice la regla que prohíbe repetir tarjetas.",
+                  "misconception_type": "ORDER_AND_REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Aplicar el principio de multiplicación",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "principio_de_multiplicacion",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "El principio de multiplicación permite contar resultados formados por varias elecciones consecutivas. Si una primera elección puede hacerse de m maneras y, para cada una, una segunda elección puede hacerse de n maneras, el total de resultados posibles es m × n. Para aplicarlo, identifica las etapas, cuenta las opciones disponibles en cada etapa y multiplica esas cantidades. Si hay más etapas, se multiplica la cantidad de opciones de cada una. Este método funciona cuando cada resultado se forma eligiendo una opción en cada etapa; revisa las reglas para saber si alguna elección limita las siguientes.",
+            "hints": [],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_02",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Ejemplo: para una salida, se puede elegir 1 de 3 camisetas y 1 de 2 pantalones. Cada camiseta puede combinarse con cualquiera de los pantalones. 1. Identificamos las etapas: elegir camiseta y elegir pantalón. 2. Contamos las opciones: 3 camisetas y 2 pantalones. 3. Aplicamos el principio de multiplicación: 3 × 2 = 6. Hay 6 atuendos posibles. Podemos comprobarlo enumerando: cada una de las 3 camisetas forma 2 atuendos, y 2 + 2 + 2 = 6.",
+            "hints": [],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_03",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "En una cafetería se puede escoger una bebida entre 4 opciones y un sándwich entre 3 opciones. Cada bebida se puede acompañar con cualquiera de los sándwiches. ¿Cuántas combinaciones de bebida y sándwich se pueden formar? Escribe qué representa cada factor y muestra la multiplicación que usaste.",
+            "hints": [
+              "Separa la elección en dos etapas: primero una opción y luego la otra.",
+              "Piensa cuántos resultados se forman con cada opción de la primera etapa."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Aplicar permutaciones y combinaciones",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "permutaciones_y_combinaciones",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Para contar selecciones, primero decide si el orden importa. Si se eligen elementos distintos y cada posición tiene un papel diferente, el orden importa y se usan permutaciones: P(n,r) = n!/(n-r)!, donde n es el total de elementos y r la cantidad elegida. Si solo importa qué elementos se eligen y no su orden, se usan combinaciones: C(n,r) = n!/[r!(n-r)!]. El factorial de un número, n!, es el producto de los enteros positivos desde n hasta 1; por ejemplo, 4! = 4 × 3 × 2 × 1. En ambos métodos, verifica las condiciones: si no se permite repetir, un elemento no puede elegirse más de una vez.",
+            "hints": [],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_03_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Antes de elegir una fórmula, pregúntate: {guiding_question}.",
+                "variables": [
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_03_02",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Ejemplo 1: De 5 estudiantes distintos se eligen 3 para ocupar los puestos de presidenta, secretaria y tesorera. Como los puestos son diferentes, el orden importa. Usamos permutaciones: P(5,3) = 5!/(5-3)! = 5!/2! = 5 × 4 × 3 = 60 maneras. Ejemplo 2: De los mismos 5 estudiantes se eligen 3 para formar un equipo, sin cargos distintos. Como solo importa quiénes integran el equipo, el orden no importa. Usamos combinaciones: C(5,3) = 5!/[3!(5-3)!] = 5!/(3! × 2!) = 10 equipos. La diferencia está en la condición de cada situación: puestos distintos hacen que el orden importe; formar un equipo hace que no importe.",
+            "hints": [],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_03_02",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Identificaste correctamente que {concept}; ahora comprueba si el orden cambia el resultado.",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_03_03",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "En una actividad participan 6 estudiantes distintos. Resuelve las dos situaciones, suponiendo que nadie puede ocupar más de un lugar ni ser elegido más de una vez: a) ¿De cuántas maneras se pueden asignar los puestos de coordinador, relator y portavoz? b) ¿De cuántas maneras se puede escoger un grupo de 3 estudiantes para representar al curso, sin asignar cargos? En cada caso, indica si el orden importa y escribe la técnica de conteo que utilizas.",
+            "hints": [
+              "Compara qué hace que dos resultados sean diferentes en cada situación: los puestos asignados o solo las personas elegidas.",
+              "Una vez que determines si el orden importa, identifica n y r en la fórmula correspondiente."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Calcular probabilidades mediante técnicas de conteo",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "probabilidad_mediante_conteo",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "En una bolsa hay 3 bolas rojas y 2 azules. Se extraen 2 bolas sin reemplazo. ¿Cuál es la probabilidad de que ambas sean rojas? Como solo importa cuáles bolas se extraen, usamos combinaciones. Los resultados posibles son C(5,2) = 10 pares. Los casos favorables son C(3,2) = 3 pares de bolas rojas. Entonces, P(ambas rojas) = 3/10. La probabilidad es casos favorables divididos para resultados posibles, cuando estos son igualmente probables.",
+            "hints": [],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Hay 5 tarjetas distintas, numeradas del 1 al 5. Se eligen 2 tarjetas sin reemplazo. Calcula la probabilidad de que ambas tengan números impares. Muestra cómo cuentas todos los pares posibles y los pares favorables; recuerda que el orden de elección no cambia el par obtenido.",
+            "hints": [
+              "¿Cuántos pares distintos se pueden formar con las 5 tarjetas?",
+              "¿Cuántas tarjetas impares hay y cuántos pares puedes formar solo con ellas?"
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_03",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "En una bolsa hay 4 bolas verdes y 2 amarillas. Se extraen 2 bolas sin reemplazo. Aplica una técnica de conteo para calcular la probabilidad de que las dos sean amarillas.",
+            "hints": [
+              "Cuenta primero los pares posibles al elegir 2 bolas entre las 6.",
+              "Cuenta después los pares favorables usando únicamente las bolas amarillas."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es la probabilidad de extraer 2 bolas amarillas sin reemplazo?",
+              "options": [
+                {
+                  "option_id": "opt_1",
+                  "text": "1/15",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Hay C(6,2) = 15 pares posibles y C(2,2) = 1 par favorable. La probabilidad es 1/15.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_2",
+                  "text": "1/30",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se cuenta el único par favorable como no ordenado, pero se duplica el total al contar resultados ordenados. Hay que contar los casos posibles y favorables con el mismo criterio.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_3",
+                  "text": "1/9",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado supone que una bola amarilla podría salir nuevamente en la segunda extracción. El enunciado indica que no hay reemplazo, así que no se puede repetir una bola.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_03",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    }
+  ]
+}

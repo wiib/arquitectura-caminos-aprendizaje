@@ -1,0 +1,1151 @@
+{
+  "run_id": "run_2",
+  "started_at": "2026-12-05T05:45:44.177033+00:00",
+  "config": {
+    "objective_id": "math-quadratic-function-10mo",
+    "objective": "Analizar una función cuadrática en sus representaciones algebraica y gráfica para determinar su dominio, recorrido, monotonía, paridad, vértice y máximo o mínimo.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_10MO",
+    "bloom_target": "ANALYZE",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 2,
+    "cache_state": "warm_expected",
+    "arm_order": "skeleton_first",
+    "arms": "both",
+    "code": {
+      "commit": "01f9abfa1edfa029f783510da708346c27b390dc",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v2"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v2",
+        "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      },
+      "cloud.feedback_reformulation": {
+        "prompt_id": "cloud.feedback_reformulation",
+        "prompt_version": "feedback-reformulation-v1",
+        "prompt_sha256": "277d3b66f44bef05dd2cee9adf7eebcc715ad3dd734a5bf2eeefb64f3cef8a05"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 2,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.1.57",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 392. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.5952,
+        "documented_misconceptions": [
+          {
+            "type": "LINEAR_REASONING_ON_QUADRATICS",
+            "description": "Trasladar ideas de la función lineal a la cuadrática, por ejemplo leer el coeficiente b como la «pendiente» de la parábola.",
+            "source": "Nielsen (2015), Understanding Quadratic Functions and Solving Quadratic Equations, tesis doctoral, University of Washington, p. 97 (hallazgo propio) y pp. 31-32 (citando a Zaslavsky, 1997). https://digital.lib.washington.edu/researchworks/items/d1fe62e2-00f5-4223-ac54-f4d16c8070af"
+          },
+          {
+            "type": "VISIBLE_PART_IS_WHOLE_GRAPH",
+            "description": "Suponer que la parte visible de la parábola muestra todo su comportamiento: si no se ve el corte con el eje y, concluir que no existe.",
+            "source": "Nielsen (2015), pp. 30-31 (citando a Zaslavsky, 1997). https://digital.lib.washington.edu/researchworks/items/d1fe62e2-00f5-4223-ac54-f4d16c8070af"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.57: Definir y reconocer una función cuadrática de manera algebraica y gráfica, determinando sus características: dominio, recorrido, monotonía, máximos, mínimos y paridad. Criterio de evaluación CE.M.4.3: Define funciones elementales (función real, función cuadrática), reconoce sus representaciones, propiedades y fórmulas algebraicas, analiza la importancia de ejes, unidades, dominio y escalas, y resuelve problemas que pueden ser modelados a través de fun"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.50",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 391. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.3854,
+        "documented_misconceptions": [
+          {
+            "type": "SLOPE_AS_X_COEFFICIENT_ANY_FORM",
+            "description": "Tomar el coeficiente de x como pendiente aunque la recta no esté escrita en la forma y = mx + b (por ejemplo, en ax + by + c = 0).",
+            "source": "Birgin (2012), Investigation of eighth-grade students' understanding of the slope of the linear function, Bolema 26(42A), sección 4.1. https://doi.org/10.1590/S0103-636X2012000100008"
+          },
+          {
+            "type": "SLOPE_INTERCEPT_DISCONNECTED",
+            "description": "No relacionar la pendiente con los cortes con los ejes: reconocer m en la expresión algebraica sin vincularla con la ordenada al origen ni con la gráfica.",
+            "source": "Birgin (2012), resumen y sección 4.2. https://doi.org/10.1590/S0103-636X2012000100008"
+          },
+          {
+            "type": "LINE_THROUGH_ORIGIN",
+            "description": "Dibujar la recta pasando por el origen e ignorar el valor inicial (la ordenada al origen) que da el enunciado.",
+            "source": "Hattikudur et al. (2012), Constructing Graphical Representations: Middle Schoolers' Intuitions and Developing Knowledge About Slope and Y-intercept, School Science and Mathematics 112(4), tablas 2 y 3. https://alibali.psych.wisc.edu/wp-content/uploads/sites/371/2018/02/HattikudurPratherAsquithAlibaliKnuthNathan2012.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.50: Definir y reconocer una función lineal de manera algebraica y gráfica (con o sin el empleo de la tecnología), e identificar su monotonía a partir de la gráfica o su pendiente. Criterio de evaluación CE.M.4.3: Define funciones elementales (función real, función cuadrática), reconoce sus representaciones, propiedades y fórmulas algebraicas, analiza la importancia de ejes, unidades, dominio y escalas, y resuelve problemas que pueden ser modelados a travé"
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 8517,
+    "prompt": {
+      "message_count": 4,
+      "characters": 10297,
+      "sha256": "7538b9580c8217224ed218cb6d5c0ae5783cd851d8a4d29be007924fc1742bf5"
+    },
+    "metrics": {
+      "total_tokens_consumed": 4076,
+      "prompt_tokens": 2716,
+      "completion_tokens": 1360,
+      "reasoning_tokens": 605,
+      "text_completion_tokens": 755,
+      "estimated_cost_usd": 0.000707,
+      "total_generation_time_ms": 8489,
+      "cache_hit_tokens": 2713,
+      "cache_miss_tokens": 3,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1360,
+      "validation_warnings": [
+        "El nodo 'Determinar el vértice y los extremos' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Analizar dominio, recorrido, monotonía y paridad' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 8491
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "9ff703f2-b674-4e62-b787-4052a61a096e",
+      "title": "Análisis algebraico y gráfico de la función cuadrática",
+      "node_count": 3,
+      "edge_count": 2,
+      "artifact_count": 8,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Reconocer las representaciones de una función cuadrática",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "representaciones_funcion_cuadratica",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Organizar las características que permiten reconocer sus representaciones."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Relacionar la forma gráfica de la parábola con una situación contextual."
+            },
+            {
+              "artifact_id": "art_01_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar el reconocimiento de representaciones cuadráticas y sus elementos."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Determinar el vértice y los extremos",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "vertice_y_extremos_cuadratica",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la determinación del vértice y del máximo o mínimo en ambas representaciones."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la identificación del vértice y de los extremos en funciones cuadráticas."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Analizar dominio, recorrido, monotonía y paridad",
+          "node_type": "STANDARD",
+          "bloom_level": "ANALYZE",
+          "concept_key": "propiedades_funcion_cuadratica",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Relacionar dominio, recorrido, monotonía y paridad con las representaciones de la función."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Analizar propiedades de funciones cuadráticas a partir de sus expresiones y gráficas."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar el análisis integrado de las características de una función cuadrática."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.1.57",
+        "M.4.1.50"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 8517,
+      "prompt": {
+        "message_count": 4,
+        "characters": 10297,
+        "sha256": "7538b9580c8217224ed218cb6d5c0ae5783cd851d8a4d29be007924fc1742bf5"
+      },
+      "metrics": {
+        "total_tokens_consumed": 4076,
+        "prompt_tokens": 2716,
+        "completion_tokens": 1360,
+        "reasoning_tokens": 605,
+        "text_completion_tokens": 755,
+        "estimated_cost_usd": 0.000707,
+        "total_generation_time_ms": 8489,
+        "cache_hit_tokens": 2713,
+        "cache_miss_tokens": 3,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1360,
+        "validation_warnings": [
+          "El nodo 'Determinar el vértice y los extremos' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Analizar dominio, recorrido, monotonía y paridad' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 8491
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "9ff703f2-b674-4e62-b787-4052a61a096e",
+        "title": "Análisis algebraico y gráfico de la función cuadrática",
+        "node_count": 3,
+        "edge_count": 2,
+        "artifact_count": 8,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Reconocer las representaciones de una función cuadrática",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "representaciones_funcion_cuadratica",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Organizar las características que permiten reconocer sus representaciones."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Relacionar la forma gráfica de la parábola con una situación contextual."
+              },
+              {
+                "artifact_id": "art_01_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar el reconocimiento de representaciones cuadráticas y sus elementos."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Determinar el vértice y los extremos",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "vertice_y_extremos_cuadratica",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la determinación del vértice y del máximo o mínimo en ambas representaciones."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la identificación del vértice y de los extremos en funciones cuadráticas."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Analizar dominio, recorrido, monotonía y paridad",
+            "node_type": "STANDARD",
+            "bloom_level": "ANALYZE",
+            "concept_key": "propiedades_funcion_cuadratica",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Relacionar dominio, recorrido, monotonía y paridad con las representaciones de la función."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Analizar propiedades de funciones cuadráticas a partir de sus expresiones y gráficas."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar el análisis integrado de las características de una función cuadrática."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.1.57",
+          "M.4.1.50"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 31760,
+      "job_id": "178f0237-9d16-4786-a8e5-a80346c3e408",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 3,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 3,
+        "prompt_tokens": 10921,
+        "completion_tokens": 5032,
+        "reasoning_tokens": 2316,
+        "text_completion_tokens": 2716,
+        "total_tokens": 15953,
+        "total_generation_time_ms": 31726,
+        "estimated_cost_usd": 0.003607,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 10921
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02",
+            "art_01_03"
+          ],
+          "wall_ms": 8789,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13096,
+            "sha256": "d4de4c1df2c9b64d1a71ec0ff1b09106619d5bddd0bc2c4008078d191466c55b"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4727,
+            "prompt_tokens": 3326,
+            "completion_tokens": 1401,
+            "reasoning_tokens": 542,
+            "text_completion_tokens": 859,
+            "estimated_cost_usd": 0.001033,
+            "total_generation_time_ms": 8782,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3326,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1401,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 8784
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 9392,
+          "prompt": {
+            "message_count": 4,
+            "characters": 14545,
+            "sha256": "cb0779a1891cb58603fc500b1d5fb87b6cb0f087ea31506d6f3e55b66d8e671e"
+          },
+          "metrics": {
+            "total_tokens_consumed": 5107,
+            "prompt_tokens": 3755,
+            "completion_tokens": 1352,
+            "reasoning_tokens": 818,
+            "text_completion_tokens": 534,
+            "estimated_cost_usd": 0.001051,
+            "total_generation_time_ms": 9386,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3755,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1352,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 9387
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "representaciones_funcion_cuadratica"
+            ],
+            "misconceptions": [
+              "LINEAR_REASONING_ON_QUADRATICS",
+              "LEADING_COEFFICIENT_SIGN_CONFUSION"
+            ],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 13564,
+          "prompt": {
+            "message_count": 4,
+            "characters": 14597,
+            "sha256": "10bb539a2822a79ca224f91fedcc1b2bbef516cc9c3b93487fb461d4cd361070"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6119,
+            "prompt_tokens": 3840,
+            "completion_tokens": 2279,
+            "reasoning_tokens": 956,
+            "text_completion_tokens": 1323,
+            "estimated_cost_usd": 0.001523,
+            "total_generation_time_ms": 13558,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3840,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 2279,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 13559
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "representaciones_funcion_cuadratica",
+              "vertice_y_extremos_cuadratica"
+            ],
+            "misconceptions": [
+              "LINEAR_REASONING_ON_QUADRATICS",
+              "LEADING_COEFFICIENT_SIGN_CONFUSION"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "ef2e1506-f426-4edf-9413-0e8c144218ae",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "9ff703f2-b674-4e62-b787-4052a61a096e",
+        "bundle": {
+          "bundle_id": "9763553a-3c7a-400d-8968-0f328b10134c",
+          "version": 1,
+          "node_count": 3,
+          "edge_count": 2,
+          "artifact_count": 8,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 647,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Reconocer las representaciones de una función cuadrática",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "representaciones_funcion_cuadratica",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 459
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 493
+                },
+                {
+                  "artifact_id": "art_01_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 94
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Determinar el vértice y los extremos",
+              "bloom_level": "APPLY",
+              "concept_key": "vertice_y_extremos_cuadratica",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 567
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 457
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Analizar dominio, recorrido, monotonía y paridad",
+              "bloom_level": "ANALYZE",
+              "concept_key": "propiedades_funcion_cuadratica",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 788
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 423
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 113
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 28,
+          "mean_jaccard": 0.1909,
+          "max_jaccard": 0.3571,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Una función cuadrática puede reconocerse en su representación algebraica porque tiene la forma f(x) = ax² + bx + c, donde a, b y c son números y a ≠ 0. La variable aparece elevada al cuadrado y ese término no puede desaparecer. En su representación gráfica, una función cuadrática se muestra como una parábola: si a > 0, se abre hacia arriba; si a < 0, se abre hacia abajo. El coeficiente b forma parte de la expresión, pero no es la pendiente de la parábola."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Piensa en el arco que forma el chorro de una fuente al salir y caer, si se representa su altura frente a la distancia horizontal. La curva puede parecerse a una parábola abierta hacia abajo. En el dibujo, cada punto relaciona una distancia con una altura; en la expresión algebraica de la función cuadrática, esas mismas relaciones se describen con una variable elevada al cuadrado. Es una analogía para reconocer la forma, no una afirmación de que todo chorro real siga exactamente esa curva."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_03",
+            "artifact_type": "FORMATIVE_ASSESSMENT",
+            "excerpt": "Observa la expresión f(x) = −2x² + 3x + 1. Reconoce su tipo y cómo se representa gráficamente."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 2,
+        "status": "APPROVED",
+        "published_sha256": "8a0920aadb177b843db22778f95ca6f77140a09df82cff76144c0cd6b0473587"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 59528,
+    "prompt": {
+      "message_count": 4,
+      "characters": 13593,
+      "sha256": "a1415c40400b14b322e95c6698f50c67c5ee1e4c8417420024b310326f74e961"
+    },
+    "metrics": {
+      "total_tokens_consumed": 25083,
+      "prompt_tokens": 12841,
+      "completion_tokens": 12242,
+      "reasoning_tokens": 2584,
+      "text_completion_tokens": 9658,
+      "estimated_cost_usd": 0.006747,
+      "total_generation_time_ms": 59514,
+      "cache_hit_tokens": 7306,
+      "cache_miss_tokens": 5535,
+      "regeneration_attempts": 2,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v2",
+      "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop",
+        "stop"
+      ],
+      "price_periods": [
+        null,
+        null
+      ],
+      "max_call_completion_tokens": 6633,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 59523
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'nodes.0.artifacts.0.content_payload.assessment_rubric': {'question_prompt': '¿Qué elementos permiten determinar el recorrido y el máximo o mínimo de una función cuadrática en forma de vértice?', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.1.artifacts.0.content_payload.assessment_rubric': {'question_prompt': 'En una parábola que abre hacia arriba, ¿qué representa el vértice?', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.2.artifacts.0.content_payload.assessment_rubric': {'question_prompt': 'Para f(x)=(x-2)^2-4, ¿cuál es su vértice y cuál es su valor mínimo?', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.3.artifacts.0.content_payload.assessment_rubric': {'question_prompt': '¿Qué información de la forma algebraica permite identificar el vértice de g(x)=-(x+1)^2+3?', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.5.artifacts.0.content_payload.assessment_rubric': {'question_prompt': '¿Qué dato permite separar los intervalos donde una parábola decrece y crece?', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.6.artifacts.0.content_payload.assessment_rubric': {'question_prompt': '¿Qué relación debes establecer entre la orientación de h y su extremo?', 'options': []} is not valid under any of the given schemas"
+          ],
+          "total_tokens": 10289,
+          "generation_time_ms": 33549,
+          "completion_tokens": 6633,
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "b924d72c-5f8a-4c3a-9d31-6e7f0a2b5c84",
+      "version": 1,
+      "node_count": 5,
+      "edge_count": 5,
+      "artifact_count": 6,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 379,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Reconocer características de una función cuadrática",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "caracteristicas_funcion_cuadratica",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 498
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Interpretar el vértice y la monotonía en la gráfica",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "vertice_orientacion_monotonia",
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 547
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Analizar una función desde su forma algebraica",
+          "bloom_level": "ANALYZE",
+          "concept_key": "analisis_forma_vertice",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 495
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Practicar el análisis comparado de expresión y gráfica",
+          "bloom_level": "ANALYZE",
+          "concept_key": "practica_lectura_integrada",
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 388
+            }
+          ]
+        },
+        {
+          "node_id": "node_05",
+          "title": "Evaluar el análisis de dominio, monotonía y paridad",
+          "bloom_level": "ANALYZE",
+          "concept_key": "evaluacion_caracteristicas_cuadratica",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 202
+            },
+            {
+              "artifact_id": "art_05_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 175
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_03",
+          "target": "node_05",
+          "type": "ACCELERATION_SHORTCUT"
+        },
+        {
+          "source": "node_04",
+          "target": "node_05",
+          "type": "PREREQUISITE"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 15,
+      "mean_jaccard": 0.2153,
+      "max_jaccard": 0.3571,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01",
+        "artifact_id": "art_01_01",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Una función cuadrática puede escribirse en forma de vértice como f(x)=a(x-h)^2+k, con a distinto de cero. Su gráfica es una parábola con vértice (h,k). Si a es positivo, abre hacia arriba, tiene mínimo k y recorrido [k,∞). Si a es negativo, abre hacia abajo, tiene máximo k y recorrido (-∞,k]. En ambos casos, para una función cuadrática definida en los números reales, el dominio es R. La monotonía cambia en la abscisa del vértice. Para estudiar la paridad, se compara f(-x) con f(x) y con -f(x)."
+      },
+      {
+        "node_id": "node_02",
+        "artifact_id": "art_02_01",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina una parábola que abre hacia arriba como el perfil de un recipiente en forma de U. El punto más bajo es el vértice y representa el mínimo: al avanzar desde la izquierda hacia ese punto, la función decrece; después, crece. Si la parábola abre hacia abajo, como una U invertida, el vértice es el punto más alto y representa el máximo: la función crece antes del vértice y decrece después. Esta imagen ayuda a interpretar la monotonía, pero el dominio y el recorrido corresponden a la función completa, aunque el dibujo muestre solo una parte."
+      },
+      {
+        "node_id": "node_03",
+        "artifact_id": "art_03_01",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Analicemos f(x)=(x-2)^2-4. En la forma f(x)=a(x-h)^2+k se identifica el vértice (2,-4). Como a=1>0, la parábola abre hacia arriba: tiene mínimo -4 y recorrido [-4,∞). Su dominio es R. Decrece en (-∞,2] y crece en [2,∞). Para analizar la paridad, se escribe f(x)=x²-4x y f(-x)=x²+4x. Estas expresiones no son iguales ni cumplen f(-x)=-f(x); por tanto, la función no es par ni impar. La forma algebraica permite analizar la función completa, aunque una ventana gráfica no muestre todos sus puntos."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 20029,
+      "prompt_tokens": 13637,
+      "completion_tokens": 6392,
+      "reasoning_tokens": 2921,
+      "cost_usd": 0.004314,
+      "cost_breakdown": {
+        "prompt_usd": 0.00112,
+        "completion_usd": 0.003196,
+        "total_usd": 0.004316,
+        "output_share": 0.7406
+      },
+      "generation_ms": 40215,
+      "wall_ms": 40277,
+      "attempts": 4,
+      "path_first_pass": true,
+      "cache_hit_tokens": 2713,
+      "cache_miss_tokens": 10924,
+      "node_count": 3,
+      "artifact_count": 8,
+      "words": 647,
+      "words_per_artifact": 80.9,
+      "cost_per_artifact": 0.000539,
+      "cost_per_1k_words": 0.006668,
+      "avg_node_ms": 10575.3,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 8517,
+      "slowest_node_ms": 13564
+    },
+    "one_shot": {
+      "tokens": 25083,
+      "prompt_tokens": 12841,
+      "completion_tokens": 12242,
+      "reasoning_tokens": 2584,
+      "cost_usd": 0.006747,
+      "cost_breakdown": {
+        "prompt_usd": 0.000627,
+        "completion_usd": 0.006121,
+        "total_usd": 0.006748,
+        "output_share": 0.9071
+      },
+      "generation_ms": 59514,
+      "wall_ms": 59528,
+      "attempts": 2,
+      "path_first_pass": false,
+      "cache_hit_tokens": 7306,
+      "cache_miss_tokens": 5535,
+      "node_count": 5,
+      "artifact_count": 6,
+      "words": 379,
+      "words_per_artifact": 63.2,
+      "cost_per_artifact": 0.001125,
+      "cost_per_1k_words": 0.017802
+    },
+    "ratios": {
+      "tokens": 0.7985,
+      "cost_usd": 0.6394,
+      "generation_ms": 0.6757,
+      "wall_ms": 0.6766,
+      "cost_per_1k_words": 0.3746,
+      "cost_per_artifact": 0.4791
+    }
+  },
+  "finished_at": "2026-12-05T05:47:24.023007+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "85ea3042795cad46ffa3360d2cca7cf76b8b0917e0947b463a933683fa2b58b2"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "c53f6b9376445d2cca3f254094c04b1d3e33bd13088f2f6c327da1bcbd3b7269"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "45c396e400360fddb3975fb7cc806fd3d14ae9a8024eda84adde3a62f03cc298"
+    }
+  }
+}

@@ -1,0 +1,1370 @@
+{
+  "run_id": "run_2",
+  "started_at": "2026-11-25T02:58:56.199306+00:00",
+  "config": {
+    "objective_id": "math-counting-probability-9no",
+    "objective": "Aplicar el principio de multiplicación, las permutaciones y las combinaciones para contar los resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_9NO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 2,
+    "cache_state": "warm_expected",
+    "arm_order": "baseline_first",
+    "arms": "both",
+    "code": {
+      "commit": "8b4934a29ae949ebd3b98f128b008f5c66329833",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.5-2-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 3,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.3.10",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 395. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.3818,
+        "documented_misconceptions": [
+          {
+            "type": "ORDER_ERROR",
+            "description": "Confundir combinaciones con permutaciones: tener en cuenta el orden cuando no importa u omitirlo cuando es esencial.",
+            "source": "Batanero, Navarro-Pelayo & Godino (1997), Effect of the implicit combinatorial model on combinatorial reasoning in secondary school pupils, Educational Studies in Mathematics 32, sección 5. https://www.ugr.es/~batanero/pages/ARTICULOS/Implicitmodel.htm"
+          },
+          {
+            "type": "REPETITION_ERROR",
+            "description": "No considerar la repetición de elementos cuando está permitida, o repetirlos cuando no es posible.",
+            "source": "Batanero, Navarro-Pelayo & Godino (1997), sección 5. https://www.ugr.es/~batanero/pages/ARTICULOS/Implicitmodel.htm"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.3.10: Aplicar métodos de conteo (combinaciones y permutaciones) en el cálculo de probabilidades. Criterio de evaluación CE.M.4.8: Analiza y representa un grupo de datos utilizando los elementos de la estadística descriptiva (variables, niveles de medición, medidas de tendencia central, de dispersión y de posición). Razona sobre los posibles resultados de un experimento aleatorio sencillo. Calcula probabilidades aplicando como estrategia técnicas de conteo, "
+      },
+      {
+        "curriculum_standard_code": "M.4.1.20",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.2011,
+        "documented_misconceptions": [
+          {
+            "type": "FRACTION_OPERATION_ERROR",
+            "description": "Combinar numerador y denominador o eliminar un denominador sumando en lugar de multiplicar toda la ecuación.",
+            "source": "Booth et al. (2014), Table 3 (fraction errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "NEGATIVE_SIGN_ERROR",
+            "description": "Perder o añadir un signo negativo al operar con términos negativos o al distribuir un signo menos.",
+            "source": "Booth et al. (2014), Table 3 (negative sign errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "DISTRIBUTIVE_OMISSION_ERROR",
+            "description": "Aplicar la propiedad distributiva solo al primer término: 2(x + 3) se convierte en 2x + 3.",
+            "source": "Booth et al. (2014), Table 4 ('Does not distribute entire binomial'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.20: Resolver ecuaciones de primer grado con una incógnita en Q en la solución de problemas sencillos. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de c"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.21",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.1894,
+        "documented_misconceptions": [
+          {
+            "type": "INEQUALITY_SIGN_NOT_REVERSED",
+            "description": "No invertir el sentido de la desigualdad al multiplicar o dividir ambos lados por un número negativo (por ejemplo, resolver -2y > 0 como y > 0 en lugar de y < 0).",
+            "source": "Bicer, Capraro & Capraro (2014), Pre-service Teachers' Linear and Quadratic Inequalities Understandings, pp. 2-8. https://www.cimt.org.uk/journal/bicer.pdf"
+          },
+          {
+            "type": "INEQUALITY_AS_EQUATION",
+            "description": "Resolver la inecuación con el mismo procedimiento de una ecuación y devolver un único valor, sin interpretar el conjunto solución.",
+            "source": "Bicer, Capraro & Capraro (2014), pp. 1-2. https://www.cimt.org.uk/journal/bicer.pdf"
+          },
+          {
+            "type": "SINGLE_VALUE_SOLUTION",
+            "description": "Creer que solo un valor hace verdadera la inecuación, en lugar de un intervalo o un conjunto infinito de valores.",
+            "source": "Bicer, Capraro & Capraro (2014), pp. 2-3. https://www.cimt.org.uk/journal/bicer.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.21: Resolver inecuaciones de primer grado con una incógnita en Q de manera algebraica. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apropiad"
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 9317,
+    "prompt": {
+      "message_count": 4,
+      "characters": 11766,
+      "sha256": "8317c53fa30ae161cc847962637d1deb29e1f9f277813b609c75b3d356ae9de9"
+    },
+    "metrics": {
+      "total_tokens_consumed": 4416,
+      "prompt_tokens": 3020,
+      "completion_tokens": 1396,
+      "reasoning_tokens": 355,
+      "text_completion_tokens": 1041,
+      "estimated_cost_usd": 0.000728,
+      "total_generation_time_ms": 9261,
+      "cache_hit_tokens": 3017,
+      "cache_miss_tokens": 3,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1396,
+      "validation_warnings": [
+        "El nodo 'Permutaciones y orden de los elementos' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Combinaciones y selección sin importar el orden' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Aplicar técnicas de conteo al cálculo de probabilidades' (node_04) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 9269
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "dba53708-52ab-406c-9890-0f8f1afc77b3",
+      "title": "Conteo y probabilidad de experimentos aleatorios sencillos",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 12,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Contar resultados con el principio de multiplicación",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "principio_multiplicacion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar el principio de multiplicación como una estrategia para organizar el conteo de resultados."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Vincular el conteo de opciones por etapas con una situación cotidiana familiar."
+            },
+            {
+              "artifact_id": "art_01_03",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar el conteo de resultados posibles en situaciones sencillas de varias etapas."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Permutaciones y orden de los elementos",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "permutaciones_orden",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar cómo reconocer situaciones de conteo en las que el orden es relevante."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la resolución de una situación sencilla de conteo mediante permutaciones."
+            },
+            {
+              "artifact_id": "art_02_03",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Aplicar permutaciones a nuevos problemas e identificar si el orden importa."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Combinaciones y selección sin importar el orden",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "combinaciones_seleccion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar cómo identificar situaciones de selección en las que el orden no es relevante."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar el uso del coeficiente binomial en un problema sencillo de selección."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Resolver problemas de selección y diferenciar combinaciones de permutaciones."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Aplicar técnicas de conteo al cálculo de probabilidades",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "probabilidad_conteo",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar cómo usar el conteo de resultados para resolver una situación de probabilidad sencilla."
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Aplicar principios de conteo, permutaciones o combinaciones en problemas de probabilidad."
+            },
+            {
+              "artifact_id": "art_04_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la selección y aplicación de técnicas de conteo al calcular probabilidades."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.3.10",
+        "M.4.1.20",
+        "M.4.1.21"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 9317,
+      "prompt": {
+        "message_count": 4,
+        "characters": 11766,
+        "sha256": "8317c53fa30ae161cc847962637d1deb29e1f9f277813b609c75b3d356ae9de9"
+      },
+      "metrics": {
+        "total_tokens_consumed": 4416,
+        "prompt_tokens": 3020,
+        "completion_tokens": 1396,
+        "reasoning_tokens": 355,
+        "text_completion_tokens": 1041,
+        "estimated_cost_usd": 0.000728,
+        "total_generation_time_ms": 9261,
+        "cache_hit_tokens": 3017,
+        "cache_miss_tokens": 3,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1396,
+        "validation_warnings": [
+          "El nodo 'Permutaciones y orden de los elementos' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Combinaciones y selección sin importar el orden' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Aplicar técnicas de conteo al cálculo de probabilidades' (node_04) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 9269
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "dba53708-52ab-406c-9890-0f8f1afc77b3",
+        "title": "Conteo y probabilidad de experimentos aleatorios sencillos",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 12,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Contar resultados con el principio de multiplicación",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "principio_multiplicacion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar el principio de multiplicación como una estrategia para organizar el conteo de resultados."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Vincular el conteo de opciones por etapas con una situación cotidiana familiar."
+              },
+              {
+                "artifact_id": "art_01_03",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar el conteo de resultados posibles en situaciones sencillas de varias etapas."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Permutaciones y orden de los elementos",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "permutaciones_orden",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar cómo reconocer situaciones de conteo en las que el orden es relevante."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la resolución de una situación sencilla de conteo mediante permutaciones."
+              },
+              {
+                "artifact_id": "art_02_03",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Aplicar permutaciones a nuevos problemas e identificar si el orden importa."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Combinaciones y selección sin importar el orden",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "combinaciones_seleccion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar cómo identificar situaciones de selección en las que el orden no es relevante."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar el uso del coeficiente binomial en un problema sencillo de selección."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Resolver problemas de selección y diferenciar combinaciones de permutaciones."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Aplicar técnicas de conteo al cálculo de probabilidades",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "probabilidad_conteo",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar cómo usar el conteo de resultados para resolver una situación de probabilidad sencilla."
+              },
+              {
+                "artifact_id": "art_04_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Aplicar principios de conteo, permutaciones o combinaciones en problemas de probabilidad."
+              },
+              {
+                "artifact_id": "art_04_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la selección y aplicación de técnicas de conteo al calcular probabilidades."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.3.10",
+          "M.4.1.20",
+          "M.4.1.21"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 30124,
+      "job_id": "5fc32723-2ea4-4d77-9c47-a55298d9b2ab",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 14631,
+        "completion_tokens": 4210,
+        "reasoning_tokens": 1745,
+        "text_completion_tokens": 2465,
+        "total_tokens": 18841,
+        "total_generation_time_ms": 30070,
+        "estimated_cost_usd": 0.003569,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 14631
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02",
+            "art_01_03"
+          ],
+          "wall_ms": 5562,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13709,
+            "sha256": "c39a381d31424dbc3732f9a204141882bdae9a9155e63fa5819f6c36f4e8d1a3"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4252,
+            "prompt_tokens": 3453,
+            "completion_tokens": 799,
+            "reasoning_tokens": 319,
+            "text_completion_tokens": 480,
+            "estimated_cost_usd": 0.000745,
+            "total_generation_time_ms": 5559,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3453,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 799,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 5560
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02",
+            "art_02_03"
+          ],
+          "wall_ms": 7630,
+          "prompt": {
+            "message_count": 4,
+            "characters": 14608,
+            "sha256": "58b02c265559dfe4949efc84b8b500359f59b738fa90007ea798b76f96ded3aa"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4599,
+            "prompt_tokens": 3687,
+            "completion_tokens": 912,
+            "reasoning_tokens": 347,
+            "text_completion_tokens": 565,
+            "estimated_cost_usd": 0.000825,
+            "total_generation_time_ms": 7628,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3687,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 912,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7628
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "principio_multiplicacion"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 6982,
+          "prompt": {
+            "message_count": 4,
+            "characters": 14733,
+            "sha256": "bc1fc0d56b2db3dbca3f53ef61f2ee808bde33ca51dcbb799b077f2ee4e5b0d7"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4710,
+            "prompt_tokens": 3725,
+            "completion_tokens": 985,
+            "reasoning_tokens": 405,
+            "text_completion_tokens": 580,
+            "estimated_cost_usd": 0.000865,
+            "total_generation_time_ms": 6979,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3725,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 985,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 6980
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "principio_multiplicacion",
+              "permutaciones_orden"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01",
+            "art_04_02",
+            "art_04_03"
+          ],
+          "wall_ms": 9907,
+          "prompt": {
+            "message_count": 4,
+            "characters": 14894,
+            "sha256": "d4f6f37b19dd0bbc36a58058b26f4373eb6fa18e24fd887e674fb921defdfb4d"
+          },
+          "metrics": {
+            "total_tokens_consumed": 5280,
+            "prompt_tokens": 3766,
+            "completion_tokens": 1514,
+            "reasoning_tokens": 674,
+            "text_completion_tokens": 840,
+            "estimated_cost_usd": 0.001134,
+            "total_generation_time_ms": 9904,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3766,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1514,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 9905
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "principio_multiplicacion",
+              "permutaciones_orden",
+              "combinaciones_seleccion"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "f07a83cb-e7f7-4c26-8bc2-b71d70cd6e4c",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "dba53708-52ab-406c-9890-0f8f1afc77b3",
+        "bundle": {
+          "bundle_id": "ff62e255-814f-4492-8ace-b1e5d6844dc8",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 12,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 781,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Contar resultados con el principio de multiplicación",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "principio_multiplicacion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 419
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 353
+                },
+                {
+                  "artifact_id": "art_01_03",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 263
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Permutaciones y orden de los elementos",
+              "bloom_level": "APPLY",
+              "concept_key": "permutaciones_orden",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 502
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 441
+                },
+                {
+                  "artifact_id": "art_02_03",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 265
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Combinaciones y selección sin importar el orden",
+              "bloom_level": "APPLY",
+              "concept_key": "combinaciones_seleccion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 496
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 366
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 332
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Aplicar técnicas de conteo al cálculo de probabilidades",
+              "bloom_level": "APPLY",
+              "concept_key": "probabilidad_conteo",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 576
+                },
+                {
+                  "artifact_id": "art_04_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 333
+                },
+                {
+                  "artifact_id": "art_04_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 89
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 66,
+          "mean_jaccard": 0.1593,
+          "max_jaccard": 0.36,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "El principio de multiplicación permite contar resultados cuando una situación ocurre en varias etapas. Si la primera etapa puede realizarse de m maneras y, para cada una de ellas, la segunda etapa puede realizarse de n maneras, el total de resultados posibles es m × n. Para más etapas, se multiplican las opciones disponibles en cada una. Antes de multiplicar, identifica las etapas y cuántas opciones hay en cada una."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina que preparas una merienda eligiendo una bebida y una fruta. Si puedes escoger entre 3 bebidas y 2 frutas, cada bebida puede combinarse con cada fruta. Puedes organizar las posibilidades en una tabla: por cada bebida aparecen 2 elecciones de fruta. Así, el total se cuenta multiplicando 3 × 2, sin tener que enumerar cada combinación una por una."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_03",
+            "artifact_type": "PRACTICE_EXERCISE",
+            "excerpt": "En una tienda hay 4 modelos de camiseta y 3 modelos de pantalón. Para armar un conjunto se elige una camiseta y un pantalón. ¿Cuántos conjuntos distintos se pueden formar? Representa las etapas de elección y calcula el total usando el principio de multiplicación."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 6,
+        "status": "APPROVED",
+        "published_sha256": "ea0df78a46cd6db0bbb6148af2147b6398fce335488f9efdb3aa0e351e26c522"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 58746,
+    "prompt": {
+      "message_count": 4,
+      "characters": 12229,
+      "sha256": "94df32acf1512854a15c7126718cbf267946112f6bbbd554665aa1c12da3d0fe"
+    },
+    "metrics": {
+      "total_tokens_consumed": 20514,
+      "prompt_tokens": 10570,
+      "completion_tokens": 9944,
+      "reasoning_tokens": 1644,
+      "text_completion_tokens": 8300,
+      "estimated_cost_usd": 0.005435,
+      "total_generation_time_ms": 58732,
+      "cache_hit_tokens": 6602,
+      "cache_miss_tokens": 3968,
+      "regeneration_attempts": 2,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v1",
+      "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop",
+        "stop"
+      ],
+      "price_periods": [
+        null,
+        null
+      ],
+      "max_call_completion_tokens": 5157,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 58744
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'edges.1.edge_type': 'ADAPTIVE' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'edges.2.edge_type': 'ADAPTIVE' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'edges.5.edge_type': 'ADAPTIVE' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']"
+          ],
+          "total_tokens": 8461,
+          "generation_time_ms": 32286,
+          "completion_tokens": 5157,
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "conteo-probabilidad-9no-egb-apply",
+      "version": 1,
+      "node_count": 6,
+      "edge_count": 6,
+      "artifact_count": 8,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 362,
+      "nodes": [
+        {
+          "node_id": "node_01_counting_foundations",
+          "title": "Contar resultados por etapas",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "counting_multiplication_principle",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_theoretical_explanation",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 696
+            },
+            {
+              "artifact_id": "art_02_contextual_analogy",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 342
+            }
+          ]
+        },
+        {
+          "node_id": "node_02_permutations",
+          "title": "Permutaciones: cuando el orden importa",
+          "bloom_level": "APPLY",
+          "concept_key": "permutations_factorial",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_worked_permutation",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 316
+            },
+            {
+              "artifact_id": "art_04_permutation_assessment",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 86
+            }
+          ]
+        },
+        {
+          "node_id": "node_03_permutation_remediation",
+          "title": "Práctica guiada: opciones que disminuyen",
+          "bloom_level": "APPLY",
+          "concept_key": "permutation_no_repetition_practice",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_permutation_practice",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 163
+            }
+          ]
+        },
+        {
+          "node_id": "node_04_combinations",
+          "title": "Combinaciones: cuando el orden no importa",
+          "bloom_level": "APPLY",
+          "concept_key": "combinations_binomial_coefficient",
+          "artifacts": [
+            {
+              "artifact_id": "art_06_combination_assessment",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 149
+            }
+          ]
+        },
+        {
+          "node_id": "node_05_probability",
+          "title": "Aplicar el conteo al cálculo de probabilidades",
+          "bloom_level": "APPLY",
+          "concept_key": "probability_using_combinations",
+          "artifacts": [
+            {
+              "artifact_id": "art_07_probability_assessment",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 187
+            }
+          ]
+        },
+        {
+          "node_id": "node_06_combination_remediation",
+          "title": "Práctica guiada: seleccionar sin importar el orden",
+          "bloom_level": "APPLY",
+          "concept_key": "combination_order_independent_practice",
+          "artifacts": [
+            {
+              "artifact_id": "art_08_combination_practice",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 195
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01_counting_foundations",
+          "target": "node_02_permutations",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02_permutations",
+          "target": "node_03_permutation_remediation",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_02_permutations",
+          "target": "node_04_combinations",
+          "type": "ACCELERATION_SHORTCUT"
+        },
+        {
+          "source": "node_03_permutation_remediation",
+          "target": "node_04_combinations",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_04_combinations",
+          "target": "node_05_probability",
+          "type": "ACCELERATION_SHORTCUT"
+        },
+        {
+          "source": "node_04_combinations",
+          "target": "node_06_combination_remediation",
+          "type": "REMEDIATION_BRANCH"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 28,
+      "mean_jaccard": 0.1378,
+      "max_jaccard": 0.2973,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01_counting_foundations",
+        "artifact_id": "art_01_theoretical_explanation",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Cuando un resultado se construye mediante varias etapas sucesivas, se puede contar el total multiplicando la cantidad de opciones de cada etapa. Por ejemplo, si hay 2 opciones para una primera etapa y 3 para una segunda, hay 2 × 3 = 6 resultados posibles. Para contar arreglos de elementos distintos en los que el orden importa, se usan permutaciones; el factorial n! representa el producto n × (n − 1) × … × 1. Cuando se seleccionan elementos y el orden no importa, se usan combinaciones; el coeficiente binomial C(n,k) cuenta las formas de elegir k elementos de un grupo de n. Estos métodos permiten determinar resultados posibles y calcular probabilidades de experimentos aleatorios sencillos."
+      },
+      {
+        "node_id": "node_01_counting_foundations",
+        "artifact_id": "art_02_contextual_analogy",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina que para una actividad eliges una de 2 camisetas y uno de 3 distintivos. Cada camiseta puede combinarse con cada distintivo: hay 2 × 3 = 6 atuendos posibles. Si en cambio se eligen dos estudiantes para representar al curso, intercambiar sus nombres no crea una selección diferente; allí el orden no importa y se cuentan combinaciones."
+      },
+      {
+        "node_id": "node_02_permutations",
+        "artifact_id": "art_03_worked_permutation",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Tres libros distintos se colocan en fila en tres espacios. Para el primer espacio hay 3 opciones; después quedan 2 para el segundo y 1 para el tercero. Por el principio de multiplicación, 3 × 2 × 1 = 6. También se escribe 3! = 6. El orden importa porque cambiar la posición de los libros produce un arreglo distinto."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 23257,
+      "prompt_tokens": 17651,
+      "completion_tokens": 5606,
+      "reasoning_tokens": 2100,
+      "cost_usd": 0.004297,
+      "cost_breakdown": {
+        "prompt_usd": 0.001494,
+        "completion_usd": 0.002803,
+        "total_usd": 0.004297,
+        "output_share": 0.6524
+      },
+      "generation_ms": 39331,
+      "wall_ms": 39441,
+      "attempts": 5,
+      "path_first_pass": true,
+      "cache_hit_tokens": 3017,
+      "cache_miss_tokens": 14634,
+      "node_count": 4,
+      "artifact_count": 12,
+      "words": 781,
+      "words_per_artifact": 65.1,
+      "cost_per_artifact": 0.000358,
+      "cost_per_1k_words": 0.005502,
+      "avg_node_ms": 7517.5,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 9317,
+      "slowest_node_ms": 9907
+    },
+    "one_shot": {
+      "tokens": 20514,
+      "prompt_tokens": 10570,
+      "completion_tokens": 9944,
+      "reasoning_tokens": 1644,
+      "cost_usd": 0.005435,
+      "cost_breakdown": {
+        "prompt_usd": 0.000463,
+        "completion_usd": 0.004972,
+        "total_usd": 0.005435,
+        "output_share": 0.9148
+      },
+      "generation_ms": 58732,
+      "wall_ms": 58746,
+      "attempts": 2,
+      "path_first_pass": false,
+      "cache_hit_tokens": 6602,
+      "cache_miss_tokens": 3968,
+      "node_count": 6,
+      "artifact_count": 8,
+      "words": 362,
+      "words_per_artifact": 45.2,
+      "cost_per_artifact": 0.000679,
+      "cost_per_1k_words": 0.015014
+    },
+    "ratios": {
+      "tokens": 1.1337,
+      "cost_usd": 0.7906,
+      "generation_ms": 0.6697,
+      "wall_ms": 0.6714,
+      "cost_per_1k_words": 0.3665,
+      "cost_per_artifact": 0.5272
+    }
+  },
+  "finished_at": "2026-11-25T03:00:34.496471+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "ddda11bdd78e0f75f30ba1ebd24f74f11a554dd837913f02d527561a7c7bad68"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "3afef155cdf8ff86248606559f67a79af6d27fc384ed961c3701d3bff2751831"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "4c32bd503c09b5e7a239ab52154d2ac150988319d86cf4ff238b7acc960d05ca"
+    }
+  }
+}

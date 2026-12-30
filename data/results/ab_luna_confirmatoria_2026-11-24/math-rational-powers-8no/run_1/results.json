@@ -1,0 +1,1267 @@
+{
+  "run_id": "run_1",
+  "started_at": "2026-11-25T03:15:02.066089+00:00",
+  "config": {
+    "objective_id": "math-rational-powers-8no",
+    "objective": "Calcular potencias de números racionales con exponentes enteros, positivos y negativos, determinando correctamente el signo del resultado.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_8VO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 1,
+    "cache_state": "cold_expected",
+    "arm_order": "baseline_first",
+    "arms": "both",
+    "code": {
+      "commit": "8b4934a29ae949ebd3b98f128b008f5c66329833",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.5-2-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 3,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.1.18",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.562,
+        "documented_misconceptions": [
+          {
+            "type": "NEGATIVE_SIGN_ERROR",
+            "description": "Perder o añadir un signo negativo al operar con potencias, por ejemplo interpretar -2^2 como (-2)^2.",
+            "source": "Booth et al. (2014), Table 3 (negative sign errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.18: Calcular potencias de números racionales con exponentes enteros. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apropiada e interpretando "
+      },
+      {
+        "curriculum_standard_code": "M.4.1.10",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 388. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.2152,
+        "documented_misconceptions": [
+          {
+            "type": "SIGN_CHANGE_TRANSPOSITION_ERROR",
+            "description": "Mover un término al otro lado de la igualdad sin cambiar su signo (por ejemplo, 9z = -18 se convierte en 9z = 18).",
+            "source": "Booth et al. (2014), Tables 3-4 ('9z is moved without changing the sign'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "INVERSE_OPERATION_ERROR",
+            "description": "Aplicar la operación equivocada al despejar: por ejemplo, en 3x = 12 restar 3 en lugar de dividir para 3.",
+            "source": "Booth et al. (2014), Table 3 (operation errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.10: Resolver ecuaciones de primer grado con una incógnita en Z en la solución de problemas. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de cálculo apr"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.20",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 389. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.2269,
+        "documented_misconceptions": [
+          {
+            "type": "FRACTION_OPERATION_ERROR",
+            "description": "Combinar numerador y denominador o eliminar un denominador sumando en lugar de multiplicar toda la ecuación.",
+            "source": "Booth et al. (2014), Table 3 (fraction errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "NEGATIVE_SIGN_ERROR",
+            "description": "Perder o añadir un signo negativo al operar con términos negativos o al distribuir un signo menos.",
+            "source": "Booth et al. (2014), Table 3 (negative sign errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "DISTRIBUTIVE_OMISSION_ERROR",
+            "description": "Aplicar la propiedad distributiva solo al primer término: 2(x + 3) se convierte en 2x + 3.",
+            "source": "Booth et al. (2014), Table 4 ('Does not distribute entire binomial'). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.20: Resolver ecuaciones de primer grado con una incógnita en Q en la solución de problemas sencillos. Criterio de evaluación CE.M.4.1: Emplea las relaciones de orden, las propiedades algebraicas (adición y multiplicación), las operaciones con distintos tipos de números (Z, Q, I) y expresiones algebraicas, para afrontar inecuaciones y ecuaciones con soluciones de diferentes campos numéricos, y resolver problemas de la vida real, seleccionando la forma de c"
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 9488,
+    "prompt": {
+      "message_count": 4,
+      "characters": 10641,
+      "sha256": "0c8953686f09bf464d0328781f9b21617099fb27d936c1deac0850f47e5d05cb"
+    },
+    "metrics": {
+      "total_tokens_consumed": 4121,
+      "prompt_tokens": 2766,
+      "completion_tokens": 1355,
+      "reasoning_tokens": 453,
+      "text_completion_tokens": 902,
+      "estimated_cost_usd": 0.000705,
+      "total_generation_time_ms": 9430,
+      "cache_hit_tokens": 2763,
+      "cache_miss_tokens": 3,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1355,
+      "validation_warnings": [
+        "El nodo 'Calcular potencias con exponentes positivos' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Calcular potencias con exponentes negativos' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 9438
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "ae43d108-99ce-4a70-97fb-b497f159bbdf",
+      "title": "Potencias de números racionales con exponentes enteros",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 8,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Comprender la notación de las potencias",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "notacion_potencias_racionales",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar la notación de potencias de números racionales con exponentes enteros."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Relacionar la repetición de factores iguales con una situación cotidiana."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Calcular potencias con exponentes positivos",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "potencias_exponentes_positivos",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar el cálculo de potencias positivas con bases racionales y distintos signos."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar cálculos de potencias positivas y determinar el signo del resultado."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Calcular potencias con exponentes negativos",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "potencias_exponentes_negativos",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar el procedimiento para calcular potencias con exponentes negativos."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Mostrar el cálculo ordenado de potencias con exponentes negativos y bases de distinto signo."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar potencias negativas cuidando el recíproco y el signo del resultado."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Aplicar potencias y verificar el signo",
+          "node_type": "CHECKPOINT",
+          "bloom_level": "APPLY",
+          "concept_key": "calculo_integrado_potencias_racionales",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar cálculos de potencias racionales y la determinación correcta del signo."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.1.18",
+        "M.4.1.10",
+        "M.4.1.20"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 9488,
+      "prompt": {
+        "message_count": 4,
+        "characters": 10641,
+        "sha256": "0c8953686f09bf464d0328781f9b21617099fb27d936c1deac0850f47e5d05cb"
+      },
+      "metrics": {
+        "total_tokens_consumed": 4121,
+        "prompt_tokens": 2766,
+        "completion_tokens": 1355,
+        "reasoning_tokens": 453,
+        "text_completion_tokens": 902,
+        "estimated_cost_usd": 0.000705,
+        "total_generation_time_ms": 9430,
+        "cache_hit_tokens": 2763,
+        "cache_miss_tokens": 3,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1355,
+        "validation_warnings": [
+          "El nodo 'Calcular potencias con exponentes positivos' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Calcular potencias con exponentes negativos' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 9438
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "ae43d108-99ce-4a70-97fb-b497f159bbdf",
+        "title": "Potencias de números racionales con exponentes enteros",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 8,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Comprender la notación de las potencias",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "notacion_potencias_racionales",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar la notación de potencias de números racionales con exponentes enteros."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Relacionar la repetición de factores iguales con una situación cotidiana."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Calcular potencias con exponentes positivos",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "potencias_exponentes_positivos",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar el cálculo de potencias positivas con bases racionales y distintos signos."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar cálculos de potencias positivas y determinar el signo del resultado."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Calcular potencias con exponentes negativos",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "potencias_exponentes_negativos",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar el procedimiento para calcular potencias con exponentes negativos."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Mostrar el cálculo ordenado de potencias con exponentes negativos y bases de distinto signo."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar potencias negativas cuidando el recíproco y el signo del resultado."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Aplicar potencias y verificar el signo",
+            "node_type": "CHECKPOINT",
+            "bloom_level": "APPLY",
+            "concept_key": "calculo_integrado_potencias_racionales",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar cálculos de potencias racionales y la determinación correcta del signo."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.1.18",
+          "M.4.1.10",
+          "M.4.1.20"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 24672,
+      "job_id": "6e6d5bc2-0b3e-431d-acad-47776d7f43c9",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 13533,
+        "completion_tokens": 3319,
+        "reasoning_tokens": 1409,
+        "text_completion_tokens": 1910,
+        "total_tokens": 16852,
+        "total_generation_time_ms": 24631,
+        "estimated_cost_usd": 0.003012,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 13533
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 8483,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12367,
+            "sha256": "9e6724084fac6e0f1080d159a375a306410764bbf23f1fac9cf3f7d9b6e896c5"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4313,
+            "prompt_tokens": 3158,
+            "completion_tokens": 1155,
+            "reasoning_tokens": 747,
+            "text_completion_tokens": 408,
+            "estimated_cost_usd": 0.000893,
+            "total_generation_time_ms": 8480,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3158,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1155,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 8481
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 4085,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13371,
+            "sha256": "2d4dd79052e06c30a3e0510b04cf51d072071377a6eab0d8c607946f00b3e953"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3964,
+            "prompt_tokens": 3444,
+            "completion_tokens": 520,
+            "reasoning_tokens": 147,
+            "text_completion_tokens": 373,
+            "estimated_cost_usd": 0.000604,
+            "total_generation_time_ms": 4083,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3444,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 520,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 4083
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "notacion_potencias_racionales"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 6223,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13549,
+            "sha256": "b59a7214f57397d03bdc163f9d0c97ed55f49808371a46553300aad29996b583"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4424,
+            "prompt_tokens": 3515,
+            "completion_tokens": 909,
+            "reasoning_tokens": 249,
+            "text_completion_tokens": 660,
+            "estimated_cost_usd": 0.000806,
+            "total_generation_time_ms": 6220,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3515,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 909,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 6221
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "notacion_potencias_racionales",
+              "potencias_exponentes_positivos"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 822
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01"
+          ],
+          "wall_ms": 5851,
+          "prompt": {
+            "message_count": 4,
+            "characters": 13156,
+            "sha256": "7bef4378c6574dfefe2af284238ca323c9f1688196a70a429f1ea85a6b4b922b"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4151,
+            "prompt_tokens": 3416,
+            "completion_tokens": 735,
+            "reasoning_tokens": 266,
+            "text_completion_tokens": 469,
+            "estimated_cost_usd": 0.000709,
+            "total_generation_time_ms": 5848,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3416,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 735,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 5849
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "notacion_potencias_racionales",
+              "potencias_exponentes_positivos",
+              "potencias_exponentes_negativos"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "f6e428f6-80c2-4cc2-beb5-f9e385401df7",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "ae43d108-99ce-4a70-97fb-b497f159bbdf",
+        "bundle": {
+          "bundle_id": "f59f524e-d5b4-4892-a859-37c6fbe01a80",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 8,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 528,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Comprender la notación de las potencias",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "notacion_potencias_racionales",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 506
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 386
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Calcular potencias con exponentes positivos",
+              "bloom_level": "APPLY",
+              "concept_key": "potencias_exponentes_positivos",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 575
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 185
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Calcular potencias con exponentes negativos",
+              "bloom_level": "APPLY",
+              "concept_key": "potencias_exponentes_negativos",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 590
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 485
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 165
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Aplicar potencias y verificar el signo",
+              "bloom_level": "APPLY",
+              "concept_key": "calculo_integrado_potencias_racionales",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 194
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 28,
+          "mean_jaccard": 0.2426,
+          "max_jaccard": 0.5,
+          "pairs_over_0_5": 1,
+          "pairs_over_0_5_rate": 0.0357,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Una potencia permite escribir de forma breve una multiplicación de factores iguales. En la expresión (3/4)^3, la base es 3/4 y el exponente es 3: indica que la base se multiplica por sí misma tres veces: (3/4) × (3/4) × (3/4). La base puede ser un número racional y el exponente, un número entero. Si la base es una fracción negativa, los paréntesis ayudan a indicar que el signo forma parte de la base, como en (-2/3)^2. En los siguientes nodos practicarás el cálculo con exponentes positivos y negativos."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina que una figura pasa por tres etapas y en cada etapa conserva 3/4 de su tamaño anterior. Para representar el factor aplicado en las tres etapas, se escribe (3/4)^3. La base, 3/4, es el factor que se repite; el exponente, 3, indica cuántas veces aparece como factor: (3/4) × (3/4) × (3/4). La situación ayuda a reconocer la notación de una potencia antes de calcular su resultado."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Ejemplo resuelto: calcula (2/3)² y (−2/3)³.\n\n1. (2/3)² = (2/3) × (2/3) = 4/9. La base positiva se multiplica dos veces y el resultado es positivo.\n2. (−2/3)³ = (−2/3) × (−2/3) × (−2/3) = 4/9 × (−2/3) = −8/27. Al multiplicar tres factores negativos, el producto final es negativo.\n\nPara calcular una potencia con exponente positivo, escribe la base como factor tantas veces como indica el exponente y multiplica. Conserva el signo de cada factor; si la base negativa aparece un número impar de veces, el resultado es negativo, y si aparece un número par de veces, es positivo."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 6,
+        "status": "APPROVED",
+        "published_sha256": "9b4eab81bb68232847228a8cd94863ff53513902f5dcfd101046066192539c0c"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 46019,
+    "prompt": {
+      "message_count": 4,
+      "characters": 11062,
+      "sha256": "b00879ee6bf478f0e45f23a87576f85786a6ca0c8585aa91f15eb938b5c12ec4"
+    },
+    "metrics": {
+      "total_tokens_consumed": 17139,
+      "prompt_tokens": 9309,
+      "completion_tokens": 7830,
+      "reasoning_tokens": 1524,
+      "text_completion_tokens": 6306,
+      "estimated_cost_usd": 0.004303,
+      "total_generation_time_ms": 46003,
+      "cache_hit_tokens": 6028,
+      "cache_miss_tokens": 3281,
+      "regeneration_attempts": 2,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v1",
+      "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop",
+        "stop"
+      ],
+      "price_periods": [
+        null,
+        null
+      ],
+      "max_call_completion_tokens": 4521,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 46017
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'edges.3.edge_type': 'ADAPTIVE' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'nodes.0.artifacts.1.content_payload.static_templates.0.feedback_category': 'GUIDED_PROMPT' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.1.artifacts.0.content_payload.static_templates.1.feedback_category': 'GUIDED_PROMPT' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.3.node_type': 'ASSESSMENT' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']"
+          ],
+          "total_tokens": 7538,
+          "generation_time_ms": 28748,
+          "completion_tokens": 4521,
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "powers-rationales-8vo-apply-2026",
+      "version": 1,
+      "node_count": 5,
+      "edge_count": 4,
+      "artifact_count": 6,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 309,
+      "nodes": [
+        {
+          "node_id": "node_01_concepts",
+          "title": "Reglas para calcular potencias racionales",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "rational_powers_integer_exponents",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_theory",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 600
+            },
+            {
+              "artifact_id": "art_02_analogy",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 415
+            }
+          ]
+        },
+        {
+          "node_id": "node_02_worked_example",
+          "title": "Ejemplo resuelto con base negativa y exponente negativo",
+          "bloom_level": "APPLY",
+          "concept_key": "apply_reciprocal_and_sign",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_worked",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 290
+            }
+          ]
+        },
+        {
+          "node_id": "node_03_practice",
+          "title": "Práctica de cálculo y análisis del signo",
+          "bloom_level": "APPLY",
+          "concept_key": "practice_rational_powers_sign",
+          "artifacts": [
+            {
+              "artifact_id": "art_04_practice",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 203
+            }
+          ]
+        },
+        {
+          "node_id": "node_04_assessment",
+          "title": "Evaluación formativa: exponente negativo y signo",
+          "bloom_level": "APPLY",
+          "concept_key": "assessment_rational_power_sign",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_formative",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 31
+            }
+          ]
+        },
+        {
+          "node_id": "node_05_remediation",
+          "title": "Apoyo adaptativo: revisar recíproco y signo",
+          "bloom_level": "APPLY",
+          "concept_key": "remediate_reciprocal_sign",
+          "artifacts": [
+            {
+              "artifact_id": "art_06_remediation",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 233
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01_concepts",
+          "target": "node_02_worked_example",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02_worked_example",
+          "target": "node_03_practice",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03_practice",
+          "target": "node_04_assessment",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_04_assessment",
+          "target": "node_05_remediation",
+          "type": "REMEDIATION_BRANCH"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 15,
+      "mean_jaccard": 0.2052,
+      "max_jaccard": 0.3111,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01_concepts",
+        "artifact_id": "art_01_theory",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Una potencia representa una multiplicación repetida: por ejemplo, (2/3)^3 = (2/3) · (2/3) · (2/3) = 8/27. Si la base racional es distinta de cero y el exponente es negativo, se toma el recíproco de la base y se usa el exponente positivo: (2/3)^-2 = (3/2)^2 = 9/4. El signo depende de la base y de si el exponente es par o impar: una base positiva da un resultado positivo; una base negativa elevada a exponente par da resultado positivo y elevada a exponente impar da resultado negativo. Los paréntesis indican si el signo negativo forma parte de la base: (-2)^2 = 4, mientras que -2^2 = -(2^2) = -4."
+      },
+      {
+        "node_id": "node_01_concepts",
+        "artifact_id": "art_02_analogy",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Piensa en el exponente negativo como una instrucción para invertir una fracción: al calcular (3/5)^-2, primero se invierte la fracción y queda (5/3)^2. Después, el exponente 2 indica multiplicar esa fracción por sí misma. La inversión cambia la posición del numerador y el denominador; no decide por sí sola el signo. El signo se determina aparte, observando si la base es negativa y si el exponente es par o impar."
+      },
+      {
+        "node_id": "node_02_worked_example",
+        "artifact_id": "art_03_worked",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Calcula (-2/3)^-3. Paso 1: como el exponente es negativo, invierte la base: (-2/3)^-3 = (-3/2)^3. Paso 2: eleva numerador y denominador al cubo: (-3)^3 / 2^3 = -27/8. Paso 3: verifica el signo: la base es negativa y el exponente es impar, por eso el resultado es negativo. Resultado: -27/8."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 20973,
+      "prompt_tokens": 16299,
+      "completion_tokens": 4674,
+      "reasoning_tokens": 1862,
+      "cost_usd": 0.003717,
+      "cost_breakdown": {
+        "prompt_usd": 0.001381,
+        "completion_usd": 0.002337,
+        "total_usd": 0.003718,
+        "output_share": 0.6285
+      },
+      "generation_ms": 34061,
+      "wall_ms": 34160,
+      "attempts": 5,
+      "path_first_pass": true,
+      "cache_hit_tokens": 2763,
+      "cache_miss_tokens": 13536,
+      "node_count": 4,
+      "artifact_count": 8,
+      "words": 528,
+      "words_per_artifact": 66.0,
+      "cost_per_artifact": 0.000465,
+      "cost_per_1k_words": 0.00704,
+      "avg_node_ms": 6157.8,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 9488,
+      "slowest_node_ms": 8483
+    },
+    "one_shot": {
+      "tokens": 17139,
+      "prompt_tokens": 9309,
+      "completion_tokens": 7830,
+      "reasoning_tokens": 1524,
+      "cost_usd": 0.004303,
+      "cost_breakdown": {
+        "prompt_usd": 0.000388,
+        "completion_usd": 0.003915,
+        "total_usd": 0.004303,
+        "output_share": 0.9098
+      },
+      "generation_ms": 46003,
+      "wall_ms": 46019,
+      "attempts": 2,
+      "path_first_pass": false,
+      "cache_hit_tokens": 6028,
+      "cache_miss_tokens": 3281,
+      "node_count": 5,
+      "artifact_count": 6,
+      "words": 309,
+      "words_per_artifact": 51.5,
+      "cost_per_artifact": 0.000717,
+      "cost_per_1k_words": 0.013926
+    },
+    "ratios": {
+      "tokens": 1.2237,
+      "cost_usd": 0.8638,
+      "generation_ms": 0.7404,
+      "wall_ms": 0.7423,
+      "cost_per_1k_words": 0.5055,
+      "cost_per_artifact": 0.6485
+    }
+  },
+  "finished_at": "2026-11-25T03:16:22.346836+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "bb72ff2cd9c01c8d759531cacb2fcf3b7f4cda541a94c193359998b6598ee99d"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "a197c4786431be7ef68b0f9376a6c836d17425ab2808564b132d98bfadbef40b"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "1fbeab07c3cf6c11fd31e922a1125512be10ba424585877d8761455f5469ac8e"
+    }
+  }
+}

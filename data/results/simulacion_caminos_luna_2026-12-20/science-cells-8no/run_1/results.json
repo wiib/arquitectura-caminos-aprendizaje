@@ -1,0 +1,1106 @@
+{
+  "run_id": "run_1",
+  "started_at": "2026-12-21T04:46:02.593731+00:00",
+  "config": {
+    "objective_id": "science-cells-8no",
+    "objective": "Describir la estructura y función de las células y clasificarlas según su complejidad, nutrición, tamaño y forma.",
+    "subject": "NATURAL_SCIENCES",
+    "grade_level": "EGB_SUPERIOR_8VO",
+    "bloom_target": "UNDERSTAND",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 1,
+    "cache_state": "cold_expected",
+    "arm_order": "baseline_first",
+    "arms": "skeleton_first",
+    "code": {
+      "commit": "f7108c0dfef755f8d6467fa3461c8a3620882748",
+      "dirty": true
+    },
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": null,
+    "max_tokens_by_call": {
+      "skeleton": null,
+      "node": null
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v2",
+      "node": "node-v5",
+      "one_shot": "bundle-v2"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v2",
+        "prompt_sha256": "de0371d51f9c9777d1d79d36aff8c0cfdcdd28fb1f9dae920fdd84853d40cf3d"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v5",
+        "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v2",
+        "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      },
+      "cloud.feedback_reformulation": {
+        "prompt_id": "cloud.feedback_reformulation",
+        "prompt_version": "feedback-reformulation-v1",
+        "prompt_sha256": "277d3b66f44bef05dd2cee9adf7eebcc715ad3dd734a5bf2eeefb64f3cef8a05"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 1,
+    "fragments": [
+      {
+        "curriculum_standard_code": "CN.4.1.3",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 204. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.4316,
+        "documented_misconceptions": [
+          {
+            "type": "EUKARYOTE_ONLY_NUCLEUS",
+            "description": "Creer que la célula eucariota contiene solo el núcleo y no otros orgánulos necesarios para el metabolismo celular.",
+            "source": "Bouali et al. (2022), University Students' Knowledge and Misconceptions about Cell Structure and Functions, Table 1. https://doi.org/10.46827/ejes.v9i10.4494"
+          },
+          {
+            "type": "MITOCHONDRIA_FROM_ER",
+            "description": "Creer que las mitocondrias se sintetizan en el retículo endoplasmático, en lugar de reconocer su origen bacteriano por endosimbiosis.",
+            "source": "Bouali et al. (2022), Table 1 ('Mitochondria are synthesized by Endoplasmic Reticulum'). https://doi.org/10.46827/ejes.v9i10.4494"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.1.3: Indagar, con uso del microscopio, de las TIC u otros recursos, y describir las características estructurales y funcionales de las células, y clasificarlas por su grado de complejidad, nutrición, tamaño y forma."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 14886,
+    "prompt": {
+      "message_count": 4,
+      "characters": 9608,
+      "sha256": "fa9f0de4d54c5cd9979fa551b3490e61fc3cef8cb1ccec01e3d97ea5549f5b48"
+    },
+    "metrics": {
+      "total_tokens_consumed": 4860,
+      "prompt_tokens": 2508,
+      "completion_tokens": 2352,
+      "reasoning_tokens": 1253,
+      "text_completion_tokens": 1099,
+      "estimated_cost_usd": 0.001201,
+      "total_generation_time_ms": 14844,
+      "cache_hit_tokens": 2505,
+      "cache_miss_tokens": 3,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v2",
+      "prompt_sha256": "de0371d51f9c9777d1d79d36aff8c0cfdcdd28fb1f9dae920fdd84853d40cf3d",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object"
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 2352,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 14847
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "6e811fd1-4281-4a27-8865-bc5845037296",
+      "title": "Estructura, función y clasificación de las células",
+      "node_count": 5,
+      "edge_count": 4,
+      "artifact_count": 8,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Reconocer la célula y sus estructuras",
+          "node_type": "STANDARD",
+          "bloom_level": "REMEMBER",
+          "concept_key": "cell_structures",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar las características estructurales celulares pertinentes al nivel."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Apoyar el reconocimiento de las estructuras mediante una relación familiar."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Relacionar estructura, función y complejidad celular",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "cell_structure_function_complexity",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar cómo describir estructuras celulares, sus funciones y el grado de complejidad."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar la comprensión de las relaciones entre estructura, función y complejidad."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Clasificar células por nutrición, tamaño y forma",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "cell_classification_nutrition_size_shape",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la descripción y clasificación celular según los criterios estudiados."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la comprensión de los criterios de clasificación celular."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Refuerzo: estructuras de la célula eucariota",
+          "node_type": "REMEDIATION",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "cell_structure_function_complexity",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Reforzar la comprensión de las estructuras celulares y su participación funcional."
+            }
+          ]
+        },
+        {
+          "node_id": "node_05",
+          "title": "Refuerzo: mitocondrias y retículo endoplasmático",
+          "node_type": "REMEDIATION",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "cell_structure_function_complexity",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_05_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Revisar las funciones de estos orgánulos y la relación entre ellos."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_04",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_02",
+          "target": "node_05",
+          "type": "REMEDIATION_BRANCH"
+        }
+      ],
+      "rag_source_references": [
+        "CN.4.1.3"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 14886,
+      "prompt": {
+        "message_count": 4,
+        "characters": 9608,
+        "sha256": "fa9f0de4d54c5cd9979fa551b3490e61fc3cef8cb1ccec01e3d97ea5549f5b48"
+      },
+      "metrics": {
+        "total_tokens_consumed": 4860,
+        "prompt_tokens": 2508,
+        "completion_tokens": 2352,
+        "reasoning_tokens": 1253,
+        "text_completion_tokens": 1099,
+        "estimated_cost_usd": 0.001201,
+        "total_generation_time_ms": 14844,
+        "cache_hit_tokens": 2505,
+        "cache_miss_tokens": 3,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v2",
+        "prompt_sha256": "de0371d51f9c9777d1d79d36aff8c0cfdcdd28fb1f9dae920fdd84853d40cf3d",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object"
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 2352,
+        "validation_warnings": [],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 14847
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "6e811fd1-4281-4a27-8865-bc5845037296",
+        "title": "Estructura, función y clasificación de las células",
+        "node_count": 5,
+        "edge_count": 4,
+        "artifact_count": 8,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Reconocer la célula y sus estructuras",
+            "node_type": "STANDARD",
+            "bloom_level": "REMEMBER",
+            "concept_key": "cell_structures",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar las características estructurales celulares pertinentes al nivel."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Apoyar el reconocimiento de las estructuras mediante una relación familiar."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Relacionar estructura, función y complejidad celular",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "cell_structure_function_complexity",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar cómo describir estructuras celulares, sus funciones y el grado de complejidad."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar la comprensión de las relaciones entre estructura, función y complejidad."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Clasificar células por nutrición, tamaño y forma",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "cell_classification_nutrition_size_shape",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la descripción y clasificación celular según los criterios estudiados."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la comprensión de los criterios de clasificación celular."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Refuerzo: estructuras de la célula eucariota",
+            "node_type": "REMEDIATION",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "cell_structure_function_complexity",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Reforzar la comprensión de las estructuras celulares y su participación funcional."
+              }
+            ]
+          },
+          {
+            "node_id": "node_05",
+            "title": "Refuerzo: mitocondrias y retículo endoplasmático",
+            "node_type": "REMEDIATION",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "cell_structure_function_complexity",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_05_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Revisar las funciones de estos orgánulos y la relación entre ellos."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_04",
+            "type": "REMEDIATION_BRANCH"
+          },
+          {
+            "source": "node_02",
+            "target": "node_05",
+            "type": "REMEDIATION_BRANCH"
+          }
+        ],
+        "rag_source_references": [
+          "CN.4.1.3"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 40939,
+      "job_id": "cbb774cc-064e-4455-a101-f42747581a5a",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 5,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 5,
+        "prompt_tokens": 31296,
+        "completion_tokens": 6251,
+        "reasoning_tokens": 2964,
+        "text_completion_tokens": 3287,
+        "total_tokens": 37547,
+        "total_generation_time_ms": 40750,
+        "estimated_cost_usd": 0.004899,
+        "cache_hit_tokens": 15070,
+        "cache_miss_tokens": 16226
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 8697,
+          "prompt": {
+            "message_count": 4,
+            "characters": 22493,
+            "sha256": "09dc6cb57b5759d5337a8e128320348eef341f213262677a3662dedc3e864409"
+          },
+          "metrics": {
+            "total_tokens_consumed": 7404,
+            "prompt_tokens": 6082,
+            "completion_tokens": 1322,
+            "reasoning_tokens": 775,
+            "text_completion_tokens": 547,
+            "estimated_cost_usd": 0.000998,
+            "total_generation_time_ms": 8696,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 3068,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1322,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 8696
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 11355,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23521,
+            "sha256": "ac2b4bb696216dc970788633c82aa919b386a27567a17afd578d6c1eb8089d2e"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8149,
+            "prompt_tokens": 6325,
+            "completion_tokens": 1824,
+            "reasoning_tokens": 810,
+            "text_completion_tokens": 1014,
+            "estimated_cost_usd": 0.001273,
+            "total_generation_time_ms": 11352,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 3311,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1824,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 11354
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "cell_structures"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 900
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02"
+          ],
+          "wall_ms": 10912,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23646,
+            "sha256": "56ad3ce57949dd95a8b680aeb0ff159bee59306686d2d79a73f35f111f048de9"
+          },
+          "metrics": {
+            "total_tokens_consumed": 8218,
+            "prompt_tokens": 6360,
+            "completion_tokens": 1858,
+            "reasoning_tokens": 651,
+            "text_completion_tokens": 1207,
+            "estimated_cost_usd": 0.001294,
+            "total_generation_time_ms": 10894,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 3346,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1858,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 10903
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "cell_structures",
+              "cell_structure_function_complexity"
+            ],
+            "misconceptions": [
+              "EUKARYOTE_ONLY_NUCLEUS",
+              "COMPLEXITY_CLASSIFICATION_ERROR"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01"
+          ],
+          "wall_ms": 5023,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23250,
+            "sha256": "7b18a9faaf7c1f5f771f96f8a3c96188171954521023c98cf9e9f09191bb690b"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6914,
+            "prompt_tokens": 6283,
+            "completion_tokens": 631,
+            "reasoning_tokens": 377,
+            "text_completion_tokens": 254,
+            "estimated_cost_usd": 0.000673,
+            "total_generation_time_ms": 5017,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 3269,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 631,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 5020
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "cell_structures",
+              "cell_structure_function_complexity",
+              "cell_classification_nutrition_size_shape"
+            ],
+            "misconceptions": [
+              "EUKARYOTE_ONLY_NUCLEUS",
+              "COMPLEXITY_CLASSIFICATION_ERROR",
+              "NUTRITION_CLASSIFICATION_ERROR",
+              "RELATIVE_SIZE_CLASSIFICATION_ERROR"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 558
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_05",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_05_01"
+          ],
+          "wall_ms": 4801,
+          "prompt": {
+            "message_count": 4,
+            "characters": 23146,
+            "sha256": "2d5f9c2ded2bf81b5ea67c0292694df5600c653598ad0029829f614a175cd339"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6862,
+            "prompt_tokens": 6246,
+            "completion_tokens": 616,
+            "reasoning_tokens": 351,
+            "text_completion_tokens": 265,
+            "estimated_cost_usd": 0.000661,
+            "total_generation_time_ms": 4791,
+            "cache_hit_tokens": 3014,
+            "cache_miss_tokens": 3232,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v5",
+            "prompt_sha256": "1d96ba6388c5cd738da0841a9088ef22551698ae601994b5ad28500ee0e78259",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object"
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 616,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 4796
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "cell_structures",
+              "cell_structure_function_complexity",
+              "cell_classification_nutrition_size_shape"
+            ],
+            "misconceptions": [
+              "EUKARYOTE_ONLY_NUCLEUS",
+              "COMPLEXITY_CLASSIFICATION_ERROR",
+              "NUTRITION_CLASSIFICATION_ERROR",
+              "RELATIVE_SIZE_CLASSIFICATION_ERROR"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_04",
+            "previous_generated": true,
+            "previous_excerpt_chars": 690
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "63535c4f-615f-444c-acc9-a27c29816c9a",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "6e811fd1-4281-4a27-8865-bc5845037296",
+        "bundle": {
+          "bundle_id": "b40b7088-543a-469b-978a-6c3ac5525805",
+          "version": 1,
+          "node_count": 5,
+          "edge_count": 4,
+          "artifact_count": 8,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 665,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Reconocer la célula y sus estructuras",
+              "bloom_level": "REMEMBER",
+              "concept_key": "cell_structures",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 586
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 538
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Relacionar estructura, función y complejidad celular",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "cell_structure_function_complexity",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 1173
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 287
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Clasificar células por nutrición, tamaño y forma",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "cell_classification_nutrition_size_shape",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 232
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 258
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Refuerzo: estructuras de la célula eucariota",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "cell_structure_function_complexity",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 652
+                }
+              ]
+            },
+            {
+              "node_id": "node_05",
+              "title": "Refuerzo: mitocondrias y retículo endoplasmático",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "cell_structure_function_complexity",
+              "artifacts": [
+                {
+                  "artifact_id": "art_05_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 725
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_04",
+              "type": "REMEDIATION_BRANCH"
+            },
+            {
+              "source": "node_02",
+              "target": "node_05",
+              "type": "REMEDIATION_BRANCH"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 28,
+          "mean_jaccard": 0.2151,
+          "max_jaccard": 0.3667,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Las células tienen estructuras que se pueden reconocer al observarlas. Identificar cada estructura ayuda a describir cómo está organizada una célula.\n\nUna estructura celular es una parte reconocible de la célula. En las células eucariotas se encuentran el núcleo y otros orgánulos.\n\nEl núcleo es una de las estructuras celulares, pero no es la única. Las mitocondrias y el retículo endoplasmático son ejemplos de otros orgánulos que también forman parte de la célula.\n\nAl reconocer una célula eucariota, distingue el núcleo de los demás orgánulos: la célula contiene varias estructuras."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Al ordenar una colección, puedes distinguir el conjunto completo de cada pieza que contiene. Una etiqueta puede ayudarte a reconocer una pieza, mientras que las demás piezas siguen siendo parte de la colección.\n\nDe manera parecida, la célula es el conjunto y sus estructuras son partes reconocibles de ella. En una célula eucariota, el núcleo es una estructura y hay otros orgánulos, como las mitocondrias y el retículo endoplasmático. La comparación sirve para distinguir el conjunto de sus partes: una célula no contiene solo el núcleo."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Al observar una célula se reconocen un núcleo, mitocondrias y retículo endoplasmático. Describe una función de cada estructura y determina el grado de complejidad de la célula.\n\nRelacionar estructura y función: El núcleo contiene la información que dirige las actividades celulares. Las mitocondrias participan en la obtención de energía para la célula. El retículo endoplasmático participa en la elaboración y el transporte de sustancias dentro de la célula.\nReconocer la complejidad: La presencia de un núcleo y de otros orgánulos permite identificar una organización eucariota. Las células procariotas no tienen núcleo.\nResultado: Es una célula eucariota: el núcleo dirige las actividades celulare"
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 27,
+        "status": "APPROVED",
+        "published_sha256": "2010b883ef93342863507c9c2041c6062569eb1f6f5917aaa67a28844074c7e8"
+      }
+    }
+  },
+  "baseline": {
+    "ok": null,
+    "skipped": true
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 42407,
+      "prompt_tokens": 33804,
+      "completion_tokens": 8603,
+      "reasoning_tokens": 4217,
+      "cost_usd": 0.0061,
+      "cost_breakdown": {
+        "prompt_usd": 0.001799,
+        "completion_usd": 0.004301,
+        "total_usd": 0.0061,
+        "output_share": 0.7051
+      },
+      "generation_ms": 55594,
+      "wall_ms": 55825,
+      "attempts": 6,
+      "path_first_pass": true,
+      "cache_hit_tokens": 17575,
+      "cache_miss_tokens": 16229,
+      "node_count": 5,
+      "artifact_count": 8,
+      "words": 665,
+      "words_per_artifact": 83.1,
+      "cost_per_artifact": 0.000763,
+      "cost_per_1k_words": 0.009173,
+      "avg_node_ms": 8150.0,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 14886,
+      "slowest_node_ms": 11355
+    },
+    "one_shot": null,
+    "ratios": null
+  },
+  "finished_at": "2026-12-21T04:46:58.651014+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "588db028aae1bcf3c4e4e09ceb9da3ba0c1a6ecd1a12f14088528d26eb3d9936"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "3d589126750eff79910771705f87f85c9562e5fee3f605be94ec61e798cadbdb"
+    }
+  }
+}

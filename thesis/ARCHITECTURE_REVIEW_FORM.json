@@ -1,0 +1,211 @@
+{
+  "version": "0.8",
+  "titulo": "Revisión externa de la arquitectura",
+  "textos": {
+    "autores": "Sebastián Cáez y Kevin Orellana",
+    "tutor": "Ana Gabriela Núñez",
+    "universidad": "Universidad de Cuenca",
+    "contacto": "sebastian.caezs@ucuenca.edu.ec"
+  },
+  "presentacion": [
+    "Gracias por revisar nuestra arquitectura. Es parte del trabajo de titulación de {autores}, dirigido por {tutor}, {universidad}: un sistema de dos niveles en el que el docente genera caminos de aprendizaje STEM con un modelo de lenguaje en la nube, los revisa y los aprueba, y el estudiante los recorre sin conexión en un teléfono Android con retroalimentación local.",
+    "",
+    "• Qué evaluar: la arquitectura tal como está descrita en los documentos, no el código. Los enlaces del formulario llevan a un sitio con la documentación arquitectónica en la versión {commit}. No incluye el código, los datos ni los informes de evaluación de la DA; esos informes se los enviaremos después de que envíe el formulario.",
+    "• Tiempo: entre 60 y 80 minutos. Si sale sin enviar, Google guarda su avance solo si inició sesión con una cuenta de Google.",
+    "• Trabaje solo y no comente la revisión con otros evaluadores hasta la fecha límite.",
+    "• Preguntas: solo sobre hechos («¿dónde está X?»), por escrito, por correo a {contacto} o por WhatsApp. Responderemos sin opinar sobre el diseño, y cada pregunta quedará registrada como señal de que la documentación no bastó.",
+    "• No hay respuestas correctas. Nos sirve más un riesgo bien explicado que una aprobación.",
+    "• Fecha límite: {fecha_limite}."
+  ],
+  "consentimiento": {
+    "pregunta": "¿Acepta participar?",
+    "texto": "Participo de forma voluntaria. Mis respuestas se usarán en el trabajo de titulación; el formulario pide mi correo, que el equipo guarda fuera del trabajo; en el trabajo y en los datos publicados me identificarán con un código (EA1, EA2…), sin mi nombre ni mi correo. Puedo retirarme antes de la fecha límite sin dar motivo.",
+    "si": "Sí, acepto",
+    "no": "No acepto"
+  },
+  "perfil": {
+    "titulo": "Su perfil",
+    "texto": "Estas preguntas ayudan a interpretar los resultados.",
+    "preguntas": [
+      {"tipo": "corto", "titulo": "Rol actual", "ayuda": "Por ejemplo: arquitecto/a de software, desarrollador/a sénior, docente universitario/a.", "obligatorio": true},
+      {"tipo": "opcion", "titulo": "Años de experiencia en diseño o arquitectura de software", "opciones": ["Menos de 3", "3 a 5", "6 a 10", "Más de 10"], "obligatorio": true},
+      {"tipo": "opcion", "titulo": "¿Ha usado ISO/IEC/IEEE 42010 o un marco parecido?", "opciones": ["No", "He leído sobre él", "Lo he aplicado"], "obligatorio": true},
+      {"tipo": "casillas", "titulo": "¿En el diseño o la arquitectura de cuáles de estos ha trabajado? (Seleccione todas las que apliquen)", "opciones": ["Aplicaciones móviles", "Sistemas offline-first o con sincronización", "Integración de modelos de lenguaje (LLM)", "Ninguno de los anteriores"], "obligatorio": true},
+      {"tipo": "opcion", "titulo": "¿Participó antes en esta arquitectura o en su documentación?", "opciones": ["No", "Sí, la revisé o comenté (por ejemplo, en una asesoría)", "Sí, participé en su diseño"], "obligatorio": true}
+    ]
+  },
+  "resumen": {
+    "titulo": "La arquitectura en una página",
+    "texto": [
+      "El sistema tiene dos niveles.",
+      "",
+      "Nube. El docente usa un portal web para pedir un camino de aprendizaje: indica la destreza del currículo, el objetivo y el nivel de Bloom. El servicio de generación curricular busca la destreza en el currículo, pide al modelo de lenguaje primero un esqueleto revisable del camino y después cada nodo, y valida cada respuesta contra un esquema. El servicio de revisión guarda el borrador: el docente lo edita, sube material propio y lo aprueba, pide cambios o lo rechaza. Solo un borrador aprobado se empaqueta en un bundle con sumas SHA-256.",
+      "",
+      "Móvil. La app Android (Kotlin, Android 10+) descarga e instala los bundles aprobados y funciona sin conexión: un motor de adaptación determinista decide el avance, la remediación o el salto en el grafo, y la retroalimentación sale de plantillas aprobadas o, si el teléfono califica, de un modelo pequeño local (llama.cpp). Un árbitro de degradación decide qué nivel responde. Al volver la conexión, un agente de sincronización sube los registros de aprendizaje y baja los bundles nuevos.",
+      "",
+      "Los documentos de abajo son el punto de partida; cada escenario indica además los suyos. Lea primero la identificación de la DA y las vistas que necesite."
+    ],
+    "documentos": [
+      {"titulo": "Identificación de la descripción arquitectónica (DA), con los problemas conocidos de cada vista", "ruta": "docs/00_architecture_description.md"},
+      {"titulo": "Vista de contexto", "ruta": "docs/06_views/01_context_view.md"},
+      {"titulo": "Vista de contenedores", "ruta": "docs/06_views/02_container_view.md"},
+      {"titulo": "Vista de componentes", "ruta": "docs/06_views/03_component_view.md"},
+      {"titulo": "Vista de despliegue", "ruta": "docs/06_views/04_deployment_view.md"},
+      {"titulo": "Requisitos no funcionales (RNF-01 a RNF-17)", "ruta": "docs/01_requirements/02_non_functional_requirements.md"},
+      {"titulo": "Interesados y preocupaciones", "ruta": "docs/02_iso42010_framework/01_stakeholders_and_concerns.md"},
+      {"titulo": "Puntos de vista", "ruta": "docs/02_iso42010_framework/02_viewpoints_definition.md"},
+      {"titulo": "Decisiones arquitectónicas (ADR)", "ruta": "docs/08_adrs"}
+    ]
+  },
+  "escenarios": {
+    "titulo": "Parte 1. Cuatro escenarios",
+    "instrucciones": [
+      "Cada escenario describe una situación y la respuesta que los requisitos esperan. Use la documentación para contestar: los documentos sugeridos son un punto de partida, y puede usar cualquier otro.",
+      "Si nota una brecha entre lo descrito y lo implementado, anótela en los comentarios del final; aquí juzgue la arquitectura descrita."
+    ],
+    "juicio": {
+      "pregunta": "¿La arquitectura descrita responde a este escenario?",
+      "opciones": ["Sí", "En parte", "No", "No puedo determinarlo con la documentación"]
+    },
+    "respuesta": {
+      "pregunta": "¿Qué elementos de la arquitectura responden, y qué parte de la respuesta esperada no queda asegurada?",
+      "ayuda": "Nombre en orden los contenedores, componentes, contratos o decisiones (ADR) que intervienen. Luego diga qué no garantiza la arquitectura descrita y cuál es el riesgo principal, con el RNF o ADR afectado. Si buscó algo y no lo encontró, dígalo. Bastan de 3 a 6 líneas."
+    },
+    "severidad": {
+      "pregunta": "Severidad del riesgo principal",
+      "opciones": ["Ninguno", "Menor: conviene corregirlo", "Mayor: hay que corregirlo en una versión futura", "Bloqueante: hay que resolverlo antes de usar el sistema"]
+    },
+    "confianza": {
+      "pregunta": "¿Qué tan seguro/a está de su juicio?",
+      "opciones": ["Alta", "Media", "Baja"]
+    },
+    "lista": [
+      {
+        "id": "ES-1",
+        "titulo": "Varios días sin conexión y sincronización interrumpida",
+        "situacion": "Un estudiante descarga un camino y lo trabaja diez días sin internet, en varias sesiones; el teléfono se reinicia en medio. Al volver la conexión, la red se corta a mitad de la sincronización.",
+        "respuesta_esperada": "El camino funciona por completo sin conexión, sin llamar al servidor (RNF-06); no se pierde ningún registro de aprendizaje y la sincronización resuelve los cambios de forma determinista (RNF-08).",
+        "documentos": [
+          {"titulo": "ADR-002", "ruta": "docs/08_adrs/ADR-002-offline-first-sync.md"},
+          {"titulo": "Modelo de sincronización", "ruta": "docs/03_data_model/03_offline_sync_model.md"},
+          {"titulo": "Vista de despliegue", "ruta": "docs/06_views/04_deployment_view.md"}
+        ]
+      },
+      {
+        "id": "ES-2",
+        "titulo": "Teléfono de gama baja",
+        "situacion": "Un estudiante usa un teléfono de 3 GB de RAM en el que el modelo de lenguaje local no puede cargarse o se queda sin memoria al responder.",
+        "respuesta_esperada": "La app no se cierra; la retroalimentación pasa a plantillas aprobadas en 200 ms o menos (RNF-03, RNF-07), y el estudiante no espera al modelo local para recibir retroalimentación (RNF-01).",
+        "documentos": [
+          {"titulo": "ADR-003", "ruta": "docs/08_adrs/ADR-003-ondevice-inference-runtime.md"},
+          {"titulo": "ADR-005", "ruta": "docs/08_adrs/ADR-005-edge-back-cloud-execution-hierarchy.md"},
+          {"titulo": "ADR-017", "ruta": "docs/08_adrs/ADR-017-retroalimentacion-local-plantilla-inmediata.md"},
+          {"titulo": "Especificación de degradación", "ruta": "docs/04_llm_contracts/03_graceful_degradation_spec.md"}
+        ]
+      },
+      {
+        "id": "ES-3",
+        "titulo": "Cambio de proveedor del modelo en la nube",
+        "situacion": "El proveedor del modelo que genera los caminos lo retira o triplica su precio, y hay que pasar a otro proveedor.",
+        "respuesta_esperada": "El cambio queda limitado a la capa de adaptadores y al catálogo de modelos, sin tocar el motor de adaptación (RNF-13), y el costo por camino sigue siendo sostenible (RNF-05).",
+        "documentos": [
+          {"titulo": "ADR-010", "ruta": "docs/08_adrs/ADR-010-model-catalog-and-provider-adapters.md"},
+          {"titulo": "ADR-012", "ruta": "docs/08_adrs/ADR-012-prompt-registry-and-effective-parameters.md"},
+          {"titulo": "ADR-016", "ruta": "docs/08_adrs/ADR-016-cloud-text-model-selection.md"},
+          {"titulo": "Contratos de generación", "ruta": "docs/04_llm_contracts/01_cloud_generation_contracts.md"},
+          {"titulo": "Vista de contenedores", "ruta": "docs/06_views/02_container_view.md"}
+        ]
+      },
+      {
+        "id": "ES-4",
+        "titulo": "Contenido generado inválido o desalineado",
+        "situacion": "Un docente genera un camino de aprendizaje.\n1. En un nodo, el modelo devuelve dos veces un resultado que no cumple el esquema.\n2. El tercer intento sí cumple el esquema, pero contiene un error conceptual.\n3. En otro nodo del mismo camino, el docente ya había subido material propio, y ahora pide regenerar el camino.",
+        "respuesta_esperada": "Para cada suceso:\n1. Se reintenta como máximo tres veces y solo se integran artefactos que cumplen el esquema (RNF-11).\n2. El contenido se genera anclado al currículo (RNF-12). Aun así, nada llega al estudiante sin la aprobación explícita del docente, que puede rechazarlo o pedir cambios, y esa decisión queda registrada (RNF-15).\n3. La regeneración no sobrescribe ni borra el material propio del docente.",
+        "documentos": [
+          {"titulo": "ADR-004", "ruta": "docs/08_adrs/ADR-004-structured-llm-contracts-and-rag.md"},
+          {"titulo": "ADR-006", "ruta": "docs/08_adrs/ADR-006-human-in-the-loop-review-and-manual-material.md"},
+          {"titulo": "ADR-009", "ruta": "docs/08_adrs/ADR-009-skeleton-first-generation.md"},
+          {"titulo": "Modelo de revisión y materiales", "ruta": "docs/03_data_model/04_review_and_material_model.md"}
+        ]
+      }
+    ]
+  },
+  "lista_verificacion": {
+    "titulo": "Parte 2. Lista de verificación ISO/IEC/IEEE 42010:2011",
+    "instrucciones": [
+      "Las tablas listan, parafraseados, los 28 requisitos obligatorios («shall») de la cláusula 5 de la norma, que se aplican a toda la DA, y de la cláusula 7, que se aplican a cada punto de vista (VP-01 a VP-06).",
+      "Califique cada uno: C (cumple), CP (cumple en parte o solo de forma implícita) o NC (no cumple). Si no encuentra evidencia, califique NC.",
+      "El punto de entrada es la tabla «Contenido de la DA» (§4) de la identificación de la DA: {url_da}",
+      "Los informes de evaluación que cita la DA no están en el sitio: se los enviaremos después de que envíe el formulario. Para 5.2-b, juzgue si la DA identifica esas evaluaciones y remite a sus resultados."
+    ],
+    "columnas": ["C", "CP", "NC"],
+    "grupos": [
+      {
+        "titulo": "Identificación, interesados y preocupaciones (5.2 y 5.3)",
+        "filas": [
+          {"id": "5.2-a", "texto": "Identificar el sistema de interés e incluir la información de identificación y complementaria que fije el proyecto."},
+          {"id": "5.2-b", "texto": "Incluir los resultados de las evaluaciones de la arquitectura o de la DA."},
+          {"id": "5.3-a", "texto": "Identificar a los interesados con preocupaciones fundamentales para la arquitectura."},
+          {"id": "5.3-b", "texto": "Considerar usuarios, operadores, adquirentes, propietarios, proveedores, desarrolladores, constructores y mantenedores, e identificarlos cuando apliquen."},
+          {"id": "5.3-c", "texto": "Identificar las preocupaciones fundamentales para la arquitectura."},
+          {"id": "5.3-d", "texto": "Considerar propósitos, idoneidad, factibilidad, riesgos e impactos, y mantenibilidad y evolucionabilidad, e identificarlos cuando apliquen."},
+          {"id": "5.3-e", "texto": "Asociar cada preocupación con los interesados que la tienen."}
+        ]
+      },
+      {
+        "titulo": "Puntos de vista, vistas y modelos (5.4 a 5.6)",
+        "filas": [
+          {"id": "5.4-a", "texto": "Incluir cada punto de vista usado."},
+          {"id": "5.4-b", "texto": "Especificar cada punto de vista según la cláusula 7."},
+          {"id": "5.4-c", "texto": "Encuadrar cada preocupación en al menos un punto de vista."},
+          {"id": "5.5-a", "texto": "Incluir exactamente una vista por punto de vista."},
+          {"id": "5.5-b", "texto": "Cada vista sigue las convenciones de su punto de vista."},
+          {"id": "5.5-c", "texto": "Cada vista incluye su identificación, su punto de vista rector, modelos que cubren todas sus preocupaciones y el registro de sus problemas conocidos."},
+          {"id": "5.6-a", "texto": "Cada vista se compone de uno o más modelos."},
+          {"id": "5.6-b", "texto": "Cada modelo incluye identificación de versión según fije el proyecto."},
+          {"id": "5.6-c", "texto": "Cada modelo identifica su tipo de modelo y sigue sus convenciones."}
+        ]
+      },
+      {
+        "titulo": "Correspondencias y justificación (5.7 y 5.8)",
+        "filas": [
+          {"id": "5.7.1", "texto": "Registrar las inconsistencias conocidas entre modelos y vistas."},
+          {"id": "5.7.2-a", "texto": "Identificar cada correspondencia y sus elementos participantes."},
+          {"id": "5.7.2-b", "texto": "Cada correspondencia identifica las reglas que la rigen."},
+          {"id": "5.7.3-a", "texto": "Incluir cada regla de correspondencia aplicable."},
+          {"id": "5.7.3-b", "texto": "Registrar si cada regla se cumple o sus violaciones."},
+          {"id": "5.8.1-a", "texto": "Incluir la justificación de cada punto de vista en términos de interesados, preocupaciones, tipos de modelo, notaciones y métodos."},
+          {"id": "5.8.1-b", "texto": "Incluir la justificación de cada decisión arquitectónica clave."}
+        ]
+      },
+      {
+        "titulo": "Cada punto de vista (VP-01 a VP-06) especifica… (cláusula 7)",
+        "filas": [
+          {"id": "7-a", "texto": "las preocupaciones que encuadra"},
+          {"id": "7-b", "texto": "los interesados típicos de esas preocupaciones"},
+          {"id": "7-c", "texto": "uno o más tipos de modelo"},
+          {"id": "7-d", "texto": "para cada tipo de modelo, lenguajes, notaciones, convenciones, técnicas y métodos de análisis"},
+          {"id": "7-e", "texto": "referencias a sus fuentes"}
+        ]
+      }
+    ],
+    "evidencia_cp_nc": {
+      "pregunta": "Para cada requisito que calificó CP o NC: su ID y qué falta",
+      "ayuda": "Una línea por requisito, con la forma «ID: qué falta y dónde lo buscó». Si no calificó ninguno CP o NC, escriba «Ninguno»."
+    },
+    "evidencia_c": {
+      "pregunta": "Elija tres requisitos que calificó C y diga dónde está la evidencia",
+      "ayuda": "Una línea por requisito, con la forma «ID: documento y sección»."
+    }
+  },
+  "cierre": {
+    "titulo": "Parte 3. Para terminar",
+    "preguntas": [
+      {"tipo": "parrafo", "titulo": "¿Cuáles son, en su opinión, los tres riesgos principales de esta arquitectura?", "ayuda": "Pueden repetir los de los escenarios.", "obligatorio": true},
+      {"tipo": "parrafo", "titulo": "¿Qué compromisos ve entre preocupaciones que compiten, y le parecen bien resueltos?", "ayuda": "Por ejemplo, entre costo y calidad, o entre privacidad y seguimiento del aprendizaje. Uno o dos bastan.", "obligatorio": true},
+      {"tipo": "numero", "titulo": "Tiempo total aproximado que dedicó a la revisión (minutos)", "obligatorio": true},
+      {"tipo": "parrafo", "titulo": "Otros comentarios (opcional)", "ayuda": "Por ejemplo, brechas entre lo descrito y lo implementado, contradicciones entre documentos o vistas que faltan.", "obligatorio": false}
+    ]
+  },
+  "confirmacion": "Gracias por su revisión. Sus respuestas quedaron registradas."
+}

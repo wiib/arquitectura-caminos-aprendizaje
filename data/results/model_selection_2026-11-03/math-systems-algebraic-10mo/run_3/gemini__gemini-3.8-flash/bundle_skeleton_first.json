@@ -1,0 +1,890 @@
+{
+  "bundle_id": "50299855-2715-4523-8df9-8ed51a690767",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Sistemas de ecuaciones lineales 2x2: métodos algebraicos y verificación",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_10MO",
+    "learning_objective": "Resolver sistemas de dos ecuaciones lineales con dos incógnitas mediante sustitución, igualación y eliminación, verificando la solución en ambas ecuaciones.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.1.55",
+      "M.4.1.56",
+      "M.4.1.20"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Concepto de sistema de ecuaciones lineales 2x2",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "concepto_sistema_ecuaciones_2x2",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_01",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Imagina a dos personas que caminan por senderos rectos en un parque. Cada sendero contiene muchos puntos por donde transitan, pero en un determinado cruce ambos senderos se encuentran. Ese punto exacto pertenece a los dos caminos al mismo tiempo.\n\nPlano cartesiano con dos rectas lineales: una recta creciente con pendiente 1 e intercepto 1, y una recta decreciente con pendiente -1 e intercepto 5. Ambas se cortan en un único punto común de coordenadas x = 2 e y = 3.\n\nEn matemática, esos dos senderos representan un sistema de ecuaciones lineales 2x2. Cada ecuación describe una condición con infinitos pares de puntos, pero resolver el sistema consiste en hallar el único par ordenado (x, y) donde ambas condiciones se cumplen simultáneamente.",
+            "hints": [
+              "Observa que el punto de cruce debe satisfacer la condición de ambos senderos a la vez."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_analogy_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Recuerda que {concept}. ¿Qué valores comparten en {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b01",
+                "role": "CONTEXT",
+                "text": "Imagina a dos personas que caminan por senderos rectos en un parque. Cada sendero contiene muchos puntos por donde transitan, pero en un determinado cruce ambos senderos se encuentran. Ese punto exacto pertenece a los dos caminos al mismo tiempo."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_01_01_b02",
+                "spec": {
+                  "kind": "CARTESIAN_PLOT",
+                  "spec_version": 1,
+                  "x_min": -5.0,
+                  "x_max": 5.0,
+                  "y_min": -5.0,
+                  "y_max": 10.0,
+                  "x_label": "x",
+                  "y_label": "y",
+                  "series": [
+                    {
+                      "label": "Sendero 1: y = x + 1",
+                      "slope": 1.0,
+                      "intercept": 1.0
+                    },
+                    {
+                      "label": "Sendero 2: y = -x + 5",
+                      "slope": -1.0,
+                      "intercept": 5.0
+                    }
+                  ],
+                  "interactive": true,
+                  "accessibility": {
+                    "alt_text": "Cruce de dos senderos rectos representados por rectas que se intersecan en el punto (2, 3).",
+                    "long_description": "Plano cartesiano con dos rectas lineales: una recta creciente con pendiente 1 e intercepto 1, y una recta decreciente con pendiente -1 e intercepto 5. Ambas se cortan en un único punto común de coordenadas x = 2 e y = 3."
+                  }
+                }
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_01_b03",
+                "role": "EXPLANATION",
+                "text": "En matemática, esos dos senderos representan un sistema de ecuaciones lineales 2x2. Cada ecuación describe una condición con infinitos pares de puntos, pero resolver el sistema consiste en hallar el único par ordenado (x, y) donde ambas condiciones se cumplen simultáneamente."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_02",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Cuando resolvemos problemas matemáticos de la vida real, a menudo necesitamos calcular dos valores desconocidos relacionados mediante dos condiciones que ocurren simultáneamente.\n\nUn sistema de dos ecuaciones lineales con dos incógnitas, también llamado sistema 2x2, es un conjunto de dos ecuaciones de primer grado que comparten las mismas variables (usualmente x e y). Su forma general se expresa como a1*x + b1*y = c1 y a2*x + b2*y = c2, donde a1, b1, a2 y b2 son coeficientes numéricos distintos de cero.\n\nLa solución del sistema es un par ordenado específico (x, y) que hace verdaderas ambas ecuaciones al mismo tiempo. Encontrar el valor de una sola variable no basta: la respuesta debe contemplar siempre los valores de ambas incógnitas coordinadas.\n\nEn resumen, un sistema 2x2 vincula dos relaciones lineales que comparten incógnitas, y su solución corresponde al par ordenado (x, y) que satisface las dos igualdades a la vez.",
+            "hints": [
+              "Recuerda que una solución debe ser verificada en ambas ecuaciones, no solo en una."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_teoria_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Ten presente la regla: {rule}. Considera cómo se aplica para {concept}.",
+                "variables": [
+                  "rule",
+                  "concept"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b01",
+                "role": "INTRO",
+                "text": "Cuando resolvemos problemas matemáticos de la vida real, a menudo necesitamos calcular dos valores desconocidos relacionados mediante dos condiciones que ocurren simultáneamente."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b02",
+                "role": "DEFINITION",
+                "text": "Un sistema de dos ecuaciones lineales con dos incógnitas, también llamado sistema 2x2, es un conjunto de dos ecuaciones de primer grado que comparten las mismas variables (usualmente x e y). Su forma general se expresa como a1*x + b1*y = c1 y a2*x + b2*y = c2, donde a1, b1, a2 y b2 son coeficientes numéricos distintos de cero."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b03",
+                "role": "EXPLANATION",
+                "text": "La solución del sistema es un par ordenado específico (x, y) que hace verdaderas ambas ecuaciones al mismo tiempo. Encontrar el valor de una sola variable no basta: la respuesta debe contemplar siempre los valores de ambas incógnitas coordinadas."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_01_02_b04",
+                "role": "SUMMARY",
+                "text": "En resumen, un sistema 2x2 vincula dos relaciones lineales que comparten incógnitas, y su solución corresponde al par ordenado (x, y) que satisface las dos igualdades a la vez."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Métodos de sustitución e igualación",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "metodos_sustitucion_igualacion",
+      "mastery_threshold": 0.75,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve el siguiente sistema de dos ecuaciones lineales con dos incógnitas utilizando el método algebraico de sustitución:\nEcuación (1): x + y = 7\nEcuación (2): 2x - y = 8\nEl diagrama de bloques muestra el flujo de pasos que seguiremos para llegar a la solución y verificarla.\n\nCadena de cinco bloques que resume el método de sustitución: primero despejar y en la ecuación 1, sustituir en la ecuación 2, resolver para hallar x, sustituir x para hallar y, y finalmente comprobar la solución en ambas ecuaciones.\n\nDespejar una incógnita: Elegimos la ecuación (1) y despejamos la variable y restando x en ambos lados.\ny = 7 - x\nSustituir en la otra ecuación: Reemplazamos la expresión (7 - x) en el lugar de y dentro de la ecuación (2). Usamos paréntesis para cuidar los signos.\n2x - (7 - x) = 8\nResolver para la primera incógnita: Eliminamos el paréntesis cambiando los signos interiores y agrupamos términos semejantes para despejar x.\n2x - 7 + x = 8  =>  3x - 7 = 8  =>  3x = 15  =>  x = 5\nCalcular la segunda incógnita: Sustituimos el valor numérico x = 5 en la expresión despejada del primer paso para determinar y.\ny = 7 - 5  =>  y = 2\nVerificar en ambas ecuaciones: Comprobamos que el par ordenado (5, 2) cumpla simultáneamente las dos ecuaciones originales.\n5 + 2 = 7  y  2(5) - 2 = 8\nResultado: La solución del sistema es el par ordenado (x, y) = (5, 2).\n\nUn error muy común es detenerse al encontrar x = 5 y olvidar hallar el valor de y. La solución de un sistema 2x2 no es un único número, sino un par de valores que satisface ambas ecuaciones a la vez.\n\nEl método de sustitución transforma un sistema de dos variables en una ecuación de una sola variable. Para completar la resolución, siempre debes calcular las dos incógnitas y verificar el par ordenado.",
+            "hints": [
+              "Recuerda que una solución de un sistema 2x2 siempre debe indicar el valor de x y el valor de y."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_worked_sustitucion",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Cuidado con {student_error}. Recuerda que {rule}. ¿Qué ocurre si revisas {guiding_question}?",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve el siguiente sistema de dos ecuaciones lineales con dos incógnitas utilizando el método algebraico de sustitución:\nEcuación (1): x + y = 7\nEcuación (2): 2x - y = 8\nEl diagrama de bloques muestra el flujo de pasos que seguiremos para llegar a la solución y verificarla."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_02_01_b02",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "n1",
+                      "label": "Despejar y en la ecuación (1)",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "n2",
+                      "label": "Sustituir la expresión de y en la ecuación (2)",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "n3",
+                      "label": "Resolver la ecuación lineal para hallar x",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "n4",
+                      "label": "Calcular la segunda incógnita y",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "n5",
+                      "label": "Verificar el par (x, y) en ambas ecuaciones",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "n1",
+                      "target": "n2",
+                      "label": "expresión obtenida"
+                    },
+                    {
+                      "source": "n2",
+                      "target": "n3",
+                      "label": "ecuación de 1 variable"
+                    },
+                    {
+                      "source": "n3",
+                      "target": "n4",
+                      "label": "valor de x"
+                    },
+                    {
+                      "source": "n4",
+                      "target": "n5",
+                      "label": "par ordenado"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama de bloques lineal del método de sustitución.",
+                    "long_description": "Cadena de cinco bloques que resume el método de sustitución: primero despejar y en la ecuación 1, sustituir en la ecuación 2, resolver para hallar x, sustituir x para hallar y, y finalmente comprobar la solución en ambas ecuaciones."
+                  }
+                }
+              },
+              {
+                "kind": "STEPS",
+                "block_id": "art_02_01_b03",
+                "steps": [
+                  {
+                    "label": "Despejar una incógnita",
+                    "text": "Elegimos la ecuación (1) y despejamos la variable y restando x en ambos lados.",
+                    "expression": "y = 7 - x"
+                  },
+                  {
+                    "label": "Sustituir en la otra ecuación",
+                    "text": "Reemplazamos la expresión (7 - x) en el lugar de y dentro de la ecuación (2). Usamos paréntesis para cuidar los signos.",
+                    "expression": "2x - (7 - x) = 8"
+                  },
+                  {
+                    "label": "Resolver para la primera incógnita",
+                    "text": "Eliminamos el paréntesis cambiando los signos interiores y agrupamos términos semejantes para despejar x.",
+                    "expression": "2x - 7 + x = 8  =>  3x - 7 = 8  =>  3x = 15  =>  x = 5"
+                  },
+                  {
+                    "label": "Calcular la segunda incógnita",
+                    "text": "Sustituimos el valor numérico x = 5 en la expresión despejada del primer paso para determinar y.",
+                    "expression": "y = 7 - 5  =>  y = 2"
+                  },
+                  {
+                    "label": "Verificar en ambas ecuaciones",
+                    "text": "Comprobamos que el par ordenado (5, 2) cumpla simultáneamente las dos ecuaciones originales.",
+                    "expression": "5 + 2 = 7  y  2(5) - 2 = 8"
+                  }
+                ],
+                "final_answer": "La solución del sistema es el par ordenado (x, y) = (5, 2)."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b04",
+                "role": "COMMON_MISTAKE",
+                "text": "Un error muy común es detenerse al encontrar x = 5 y olvidar hallar el valor de y. La solución de un sistema 2x2 no es un único número, sino un par de valores que satisface ambas ecuaciones a la vez."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_01_b05",
+                "role": "SUMMARY",
+                "text": "El método de sustitución transforma un sistema de dos variables en una ecuación de una sola variable. Para completar la resolución, siempre debes calcular las dos incógnitas y verificar el par ordenado."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Aplica el método de sustitución para resolver el siguiente sistema de ecuaciones lineales con coeficientes enteros:\nEcuación (1): y = 2x - 1\nEcuación (2): x + y = 8\nDetermina el par ordenado solución (x, y).\n\n¿Cuál es la solución completa del sistema de ecuaciones?",
+            "hints": [
+              "La primera ecuación ya tiene despejada la variable y: sustituye la expresión completa 2x - 1 en lugar de y dentro de la segunda ecuación.",
+              "Una vez que obtengas el valor de x, no olvides reemplazarlo para encontrar el valor de y."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es la solución completa del sistema de ecuaciones?",
+              "options": [
+                {
+                  "option_id": "opt_correct",
+                  "text": "x = 3, y = 5",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Al sustituir y = 2x - 1 en la segunda ecuación se obtiene x + 2x - 1 = 8, es decir, 3x = 9 y x = 3. Luego se calcula y = 2(3) - 1 = 5, completando el par ordenado (3, 5).",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_incomplete",
+                  "text": "x = 3 (la solución del sistema termina al hallar x)",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Encontraste correctamente el valor de x, pero no calculaste la incógnita y. Un sistema de dos incógnitas requiere encontrar los valores de ambas variables para definir el punto de intersección.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                },
+                {
+                  "option_id": "opt_sign_error",
+                  "text": "x = 3, y = 2",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Calculaste x = 3, pero al determinar y no sustituiste en las relaciones originales del sistema (2(3) - 1 = 5 o 8 - 3 = 5), quebrantando la igualdad de ambas ecuaciones.",
+                  "misconception_type": "EQUALS_AS_OPERATOR"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_practica_sustitucion",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para aplicar {concept}, ten presente que {rule}. ¿Has pensado en {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_02_02_b01",
+                "role": "PROBLEM",
+                "text": "Aplica el método de sustitución para resolver el siguiente sistema de ecuaciones lineales con coeficientes enteros:\nEcuación (1): y = 2x - 1\nEcuación (2): x + y = 8\nDetermina el par ordenado solución (x, y)."
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_02_02_b02",
+                "rubric": {
+                  "question_prompt": "¿Cuál es la solución completa del sistema de ecuaciones?",
+                  "options": [
+                    {
+                      "option_id": "opt_correct",
+                      "text": "x = 3, y = 5",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Correcto. Al sustituir y = 2x - 1 en la segunda ecuación se obtiene x + 2x - 1 = 8, es decir, 3x = 9 y x = 3. Luego se calcula y = 2(3) - 1 = 5, completando el par ordenado (3, 5).",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_incomplete",
+                      "text": "x = 3 (la solución del sistema termina al hallar x)",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Encontraste correctamente el valor de x, pero no calculaste la incógnita y. Un sistema de dos incógnitas requiere encontrar los valores de ambas variables para definir el punto de intersección.",
+                      "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                    },
+                    {
+                      "option_id": "opt_sign_error",
+                      "text": "x = 3, y = 2",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Calculaste x = 3, pero al determinar y no sustituiste en las relaciones originales del sistema (2(3) - 1 = 5 o 8 - 3 = 5), quebrantando la igualdad de ambas ecuaciones.",
+                      "misconception_type": "EQUALS_AS_OPERATOR"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Refuerzo: despeje y sustitución de expresiones algebraicas",
+      "node_type": "REMEDIATION",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "metodos_sustitucion_igualacion",
+      "mastery_threshold": 0.6,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Al resolver un sistema por sustitución, los errores más comunes no ocurren al final, sino en dos momentos iniciales: al despejar una incógnita y al introducir esa expresión dentro de la otra ecuación, en especial cuando hay signos negativos por delante.\n\nDespejar una incógnita significa dejarla completamente aislada en un miembro de la ecuación con coeficiente positivo 1. Para lograrlo, se aplican operaciones inversas en ambos lados: lo que está sumando se resta, lo que está multiplicando se divide, conservando siempre la igualdad matemática.\n\nCadena de cinco bloques que muestra el orden riguroso: primero elegir la incógnita con coeficiente simple, luego aislar el término con operaciones inversas, dividir entre el coeficiente, encerrar la expresión resultante entre paréntesis y finalmente sustituir en la otra ecuación distribuyendo correctamente los signos.\n\nEl paso crítico es colocar siempre paréntesis alrededor de la expresión despejada antes de sustituirla. Por ejemplo, si se despejó y = 7 - x y la segunda ecuación tiene el término -y, al sustituir se debe escribir -(7 - x). El signo negativo exterior multiplica a cada término interior: el 7 positivo pasa a ser -7 y el -x negativo pasa a ser +x. Omitir los paréntesis suele provocar que el signo afecte únicamente al primer término y arruine toda la solución.\n\nEn síntesis: despeja aislando con operaciones inversas en ambos miembros, encierra la expresión hallada entre paréntesis obligatorios y aplica con cuidado la ley de signos al multiplicar o eliminar signos de agrupación.",
+            "hints": [
+              "Recuerda encerrar toda la expresión despejada entre paréntesis antes de reemplazarla en la segunda ecuación.",
+              "¿Qué cambio experimenta cada término dentro de un paréntesis cuando está precedido por un signo menos?"
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_refuerzo_signo",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Al sustituir observamos que {student_error}. Recuerda que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_pregunta_guia",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para afianzar el {concept}, pregúntate: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b01",
+                "role": "INTRO",
+                "text": "Al resolver un sistema por sustitución, los errores más comunes no ocurren al final, sino en dos momentos iniciales: al despejar una incógnita y al introducir esa expresión dentro de la otra ecuación, en especial cuando hay signos negativos por delante."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b02",
+                "role": "DEFINITION",
+                "text": "Despejar una incógnita significa dejarla completamente aislada en un miembro de la ecuación con coeficiente positivo 1. Para lograrlo, se aplican operaciones inversas en ambos lados: lo que está sumando se resta, lo que está multiplicando se divide, conservando siempre la igualdad matemática."
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_03_01_b03",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "paso1",
+                      "label": "Elegir incógnita con coeficiente simple",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "paso2",
+                      "label": "Aislar el término sumando o restando",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso3",
+                      "label": "Dividir entre el coeficiente si no es 1",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso4",
+                      "label": "Escribir la expresión entre paréntesis",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "paso5",
+                      "label": "Sustituir y distribuir signos con cuidado",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "paso1",
+                      "target": "paso2",
+                      "label": "operación inversa"
+                    },
+                    {
+                      "source": "paso2",
+                      "target": "paso3",
+                      "label": "coeficiente"
+                    },
+                    {
+                      "source": "paso3",
+                      "target": "paso4",
+                      "label": "protección"
+                    },
+                    {
+                      "source": "paso4",
+                      "target": "paso5",
+                      "label": "reemplazo"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama secuencial de cinco pasos para despejar y sustituir una expresión algebraica.",
+                    "long_description": "Cadena de cinco bloques que muestra el orden riguroso: primero elegir la incógnita con coeficiente simple, luego aislar el término con operaciones inversas, dividir entre el coeficiente, encerrar la expresión resultante entre paréntesis y finalmente sustituir en la otra ecuación distribuyendo correctamente los signos."
+                  }
+                }
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b04",
+                "role": "EXPLANATION",
+                "text": "El paso crítico es colocar siempre paréntesis alrededor de la expresión despejada antes de sustituirla. Por ejemplo, si se despejó y = 7 - x y la segunda ecuación tiene el término -y, al sustituir se debe escribir -(7 - x). El signo negativo exterior multiplica a cada término interior: el 7 positivo pasa a ser -7 y el -x negativo pasa a ser +x. Omitir los paréntesis suele provocar que el signo afecte únicamente al primer término y arruine toda la solución."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_03_01_b05",
+                "role": "SUMMARY",
+                "text": "En síntesis: despeja aislando con operaciones inversas en ambos miembros, encierra la expresión hallada entre paréntesis obligatorios y aplica con cuidado la ley de signos al multiplicar o eliminar signos de agrupación."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Método de eliminación y verificación de soluciones",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "metodo_eliminacion_verificacion",
+      "mastery_threshold": 0.8,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve el siguiente sistema de dos ecuaciones lineales con dos incógnitas mediante el método de eliminación y verifica la solución en ambas ecuaciones originales:\nEcuación 1: 3x + 2y = 16\nEcuación 2: 5x - 4y = 12\n\nCadena lineal de cinco etapas: alinear términos, multiplicar para obtener coeficientes opuestos, sumar las ecuaciones para anular una incógnita, sustituir el resultado para encontrar la otra incógnita y verificar el par ordenado en ambas ecuaciones iniciales.\n\nPreparar coeficientes opuestos: Multiplicamos la Ecuación 1 completa por 2 para que el término en y sea +4y, opuesto a -4y de la Ecuación 2.\n2(3x + 2y) = 2(16) -> 6x + 4y = 32\nSumar ambas ecuaciones miembro a miembro: Sumamos verticalmente los términos semejantes y los términos independientes: (6x + 5x) + (4y - 4y) = 32 + 12.\n11x + 0y = 44\nDespejar la primera incógnita: Dividimos ambos miembros entre 11 para obtener el valor de x.\nx = 44 / 11 -> x = 4\nHallar la segunda incógnita: Sustituimos x = 4 en la Ecuación 1 original (3x + 2y = 16) y despejamos y.\n3(4) + 2y = 16 -> 12 + 2y = 16 -> 2y = 4 -> y = 2\nVerificar en ambas ecuaciones: Comprobamos el par (4, 2) en las dos ecuaciones: en la primera 3(4) + 2(2) = 12 + 4 = 16; en la segunda 5(4) - 4(2) = 20 - 8 = 12.\n16 = 16 y 12 = 12 (ambas satisfacen)\nResultado: La solución del sistema es el par ordenado (x, y) = (4, 2).\n\nUn error común consiste en multiplicar solo el primer término de la ecuación y olvidar multiplicar el término independiente. Otro error muy extendido es calcular x = 4 y dar por concluido el ejercicio sin calcular la variable y ni verificar el par resultante.\n\nEl método de eliminación transforma el sistema en una sola ecuación lineal sumando términos con coeficientes opuestos. La solución siempre debe presentarse como un par ordenado y comprobarse en las dos ecuaciones iniciales.",
+            "hints": [
+              "Para eliminar una variable busca coeficientes que tengan el mismo valor absoluto pero signo contrario.",
+              "Recuerda multiplicar absolutamente todos los términos de la ecuación por el factor elegido."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_worked_elimination",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para aplicar el {concept}, recuerda que {rule}. ¿Qué ocurre al revisar {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_01_b01",
+                "role": "PROBLEM",
+                "text": "Resuelve el siguiente sistema de dos ecuaciones lineales con dos incógnitas mediante el método de eliminación y verifica la solución en ambas ecuaciones originales:\nEcuación 1: 3x + 2y = 16\nEcuación 2: 5x - 4y = 12"
+              },
+              {
+                "kind": "VISUAL",
+                "block_id": "art_04_01_b02",
+                "spec": {
+                  "kind": "BLOCK_DIAGRAM",
+                  "spec_version": 1,
+                  "layout": "CHAIN",
+                  "nodes": [
+                    {
+                      "key": "n1",
+                      "label": "Alinear variables y elegir incógnita a eliminar",
+                      "shape": "START"
+                    },
+                    {
+                      "key": "n2",
+                      "label": "Multiplicar por constante para coeficientes opuestos",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "n3",
+                      "label": "Sumar miembro a miembro y despejar primera variable",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "n4",
+                      "label": "Sustituir valor en una ecuación original para hallar la segunda variable",
+                      "shape": "STEP"
+                    },
+                    {
+                      "key": "n5",
+                      "label": "Verificar el par ordenado (x, y) en ambas ecuaciones originales",
+                      "shape": "END"
+                    }
+                  ],
+                  "edges": [
+                    {
+                      "source": "n1",
+                      "target": "n2",
+                      "label": "Multiplicación"
+                    },
+                    {
+                      "source": "n2",
+                      "target": "n3",
+                      "label": "Suma vertical"
+                    },
+                    {
+                      "source": "n3",
+                      "target": "n4",
+                      "label": "Sustitución"
+                    },
+                    {
+                      "source": "n4",
+                      "target": "n5",
+                      "label": "Comprobación"
+                    }
+                  ],
+                  "accessibility": {
+                    "alt_text": "Diagrama de flujo del método de eliminación en 5 pasos secuenciales.",
+                    "long_description": "Cadena lineal de cinco etapas: alinear términos, multiplicar para obtener coeficientes opuestos, sumar las ecuaciones para anular una incógnita, sustituir el resultado para encontrar la otra incógnita y verificar el par ordenado en ambas ecuaciones iniciales."
+                  }
+                }
+              },
+              {
+                "kind": "STEPS",
+                "block_id": "art_04_01_b03",
+                "steps": [
+                  {
+                    "label": "Preparar coeficientes opuestos",
+                    "text": "Multiplicamos la Ecuación 1 completa por 2 para que el término en y sea +4y, opuesto a -4y de la Ecuación 2.",
+                    "expression": "2(3x + 2y) = 2(16) -> 6x + 4y = 32"
+                  },
+                  {
+                    "label": "Sumar ambas ecuaciones miembro a miembro",
+                    "text": "Sumamos verticalmente los términos semejantes y los términos independientes: (6x + 5x) + (4y - 4y) = 32 + 12.",
+                    "expression": "11x + 0y = 44"
+                  },
+                  {
+                    "label": "Despejar la primera incógnita",
+                    "text": "Dividimos ambos miembros entre 11 para obtener el valor de x.",
+                    "expression": "x = 44 / 11 -> x = 4"
+                  },
+                  {
+                    "label": "Hallar la segunda incógnita",
+                    "text": "Sustituimos x = 4 en la Ecuación 1 original (3x + 2y = 16) y despejamos y.",
+                    "expression": "3(4) + 2y = 16 -> 12 + 2y = 16 -> 2y = 4 -> y = 2"
+                  },
+                  {
+                    "label": "Verificar en ambas ecuaciones",
+                    "text": "Comprobamos el par (4, 2) en las dos ecuaciones: en la primera 3(4) + 2(2) = 12 + 4 = 16; en la segunda 5(4) - 4(2) = 20 - 8 = 12.",
+                    "expression": "16 = 16 y 12 = 12 (ambas satisfacen)"
+                  }
+                ],
+                "final_answer": "La solución del sistema es el par ordenado (x, y) = (4, 2)."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_01_b04",
+                "role": "COMMON_MISTAKE",
+                "text": "Un error común consiste en multiplicar solo el primer término de la ecuación y olvidar multiplicar el término independiente. Otro error muy extendido es calcular x = 4 y dar por concluido el ejercicio sin calcular la variable y ni verificar el par resultante."
+              },
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_01_b05",
+                "role": "SUMMARY",
+                "text": "El método de eliminación transforma el sistema en una sola ecuación lineal sumando términos con coeficientes opuestos. La solución siempre debe presentarse como un par ordenado y comprobarse en las dos ecuaciones iniciales."
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Aplica el método de eliminación para resolver el siguiente sistema de ecuaciones lineales:\nEcuación 1: 2x + 3y = 13\nEcuación 2: 4x - y = 5\n\nDetermina el par ordenado solución (x, y) que cumple simultáneamente ambas igualdades.\n\n¿Cuál es la solución completa del sistema de ecuaciones?",
+            "hints": [
+              "Observa los coeficientes de y: tienes +3 en la primera ecuación y -1 en la segunda. ¿Por qué número te conviene multiplicar la segunda ecuación?",
+              "Una vez que halles x, sustitúyelo en cualquiera de las ecuaciones originales para obtener el valor de y."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es la solución completa del sistema de ecuaciones?",
+              "options": [
+                {
+                  "option_id": "opt_correct",
+                  "text": "(x, y) = (2, 3)",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: al multiplicar la segunda ecuación por 3 obtenemos 12x - 3y = 15. Sumando con la primera resulta 14x = 28, lo que da x = 2. Sustituyendo en 4(2) - y = 5 se obtiene y = 3, verificando ambas igualdades.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_distractor_one_var",
+                  "text": "x = 2",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Calculaste correctamente el valor de x, pero resolver un sistema 2x2 exige encontrar el par ordenado con los valores de ambas incógnitas (x e y).",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                },
+                {
+                  "option_id": "opt_distractor_sign",
+                  "text": "(x, y) = (1, 3)",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Ocurrió un error en la multiplicación o en el manejo de signos al sumar verticalmente las ecuaciones, lo que alteró el valor de x.",
+                  "misconception_type": "ELIMINATION_SIGN_ERROR"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_practice_hint",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Observamos un error: {student_error}. Aplica la regla: {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_02_b01",
+                "role": "PROBLEM",
+                "text": "Aplica el método de eliminación para resolver el siguiente sistema de ecuaciones lineales:\nEcuación 1: 2x + 3y = 13\nEcuación 2: 4x - y = 5\n\nDetermina el par ordenado solución (x, y) que cumple simultáneamente ambas igualdades."
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_04_02_b02",
+                "rubric": {
+                  "question_prompt": "¿Cuál es la solución completa del sistema de ecuaciones?",
+                  "options": [
+                    {
+                      "option_id": "opt_correct",
+                      "text": "(x, y) = (2, 3)",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Correcto: al multiplicar la segunda ecuación por 3 obtenemos 12x - 3y = 15. Sumando con la primera resulta 14x = 28, lo que da x = 2. Sustituyendo en 4(2) - y = 5 se obtiene y = 3, verificando ambas igualdades.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_distractor_one_var",
+                      "text": "x = 2",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Calculaste correctamente el valor de x, pero resolver un sistema 2x2 exige encontrar el par ordenado con los valores de ambas incógnitas (x e y).",
+                      "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                    },
+                    {
+                      "option_id": "opt_distractor_sign",
+                      "text": "(x, y) = (1, 3)",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Ocurrió un error en la multiplicación o en el manejo de signos al sumar verticalmente las ecuaciones, lo que alteró el valor de x.",
+                      "misconception_type": "ELIMINATION_SIGN_ERROR"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_03",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "En el laboratorio escolar se compraron dos paquetes de insumos. El primer paquete incluye 3 sensores de temperatura y 2 cables conectores por un total de 29 dólares: 3x + 2y = 29. El segundo paquete incluye 4 sensores y se descontaron 2 cables por devolución, pagando 6 dólares: 4x - 2y = 6. Resuelve el sistema formado por ambas situaciones mediante eliminación y verifica la solución.\n\n¿Cuál es el costo unitario de cada sensor (x) y de cada cable (y)?",
+            "hints": [
+              "Nota que los términos en y ya tienen coeficientes opuestos (+2 y -2), por lo que puedes sumar directamente las dos ecuaciones.",
+              "Asegúrate de calcular tanto el valor de x como el de y antes de seleccionar tu respuesta."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el costo unitario de cada sensor (x) y de cada cable (y)?",
+              "options": [
+                {
+                  "option_id": "opt_eval_correct",
+                  "text": "Cada sensor cuesta 5 dólares y cada cable cuesta 7 dólares: (x, y) = (5, 7)",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: los términos +2y y -2y son opuestos directos. Al sumar las dos ecuaciones resulta 7x = 35, por lo que x = 5. Sustituyendo en la primera ecuación: 3(5) + 2y = 29 -> 15 + 2y = 29 -> y = 7. El par (5, 7) cumple ambas ecuaciones.",
+                  "misconception_type": null
+                },
+                {
+                  "option_id": "opt_eval_one_var",
+                  "text": "Cada sensor cuesta 5 dólares: x = 5",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Determinaste correctamente el costo del sensor, pero omitiste calcular el costo del cable conector (y). La solución de un sistema debe incluir ambas variables.",
+                  "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                },
+                {
+                  "option_id": "opt_eval_sign_error",
+                  "text": "Cada sensor cuesta 5 dólares y cada cable cuesta 11 dólares: (x, y) = (5, 11)",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se cometió un error de signo al despejar la segunda variable en la ecuación 4x - 2y = 6, ignorando el signo negativo delante de 2y al restar 20.",
+                  "misconception_type": "ELIMINATION_SIGN_ERROR"
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_assessment_feedback",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Se identificó que {student_error}. Recuerda que {rule}.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": [
+              {
+                "kind": "TEXT",
+                "block_id": "art_04_03_b01",
+                "role": "PROBLEM",
+                "text": "En el laboratorio escolar se compraron dos paquetes de insumos. El primer paquete incluye 3 sensores de temperatura y 2 cables conectores por un total de 29 dólares: 3x + 2y = 29. El segundo paquete incluye 4 sensores y se descontaron 2 cables por devolución, pagando 6 dólares: 4x - 2y = 6. Resuelve el sistema formado por ambas situaciones mediante eliminación y verifica la solución."
+              },
+              {
+                "kind": "QUESTION",
+                "block_id": "art_04_03_b02",
+                "rubric": {
+                  "question_prompt": "¿Cuál es el costo unitario de cada sensor (x) y de cada cable (y)?",
+                  "options": [
+                    {
+                      "option_id": "opt_eval_correct",
+                      "text": "Cada sensor cuesta 5 dólares y cada cable cuesta 7 dólares: (x, y) = (5, 7)",
+                      "is_correct": true,
+                      "pedagogical_explanation": "Correcto: los términos +2y y -2y son opuestos directos. Al sumar las dos ecuaciones resulta 7x = 35, por lo que x = 5. Sustituyendo en la primera ecuación: 3(5) + 2y = 29 -> 15 + 2y = 29 -> y = 7. El par (5, 7) cumple ambas ecuaciones.",
+                      "misconception_type": null
+                    },
+                    {
+                      "option_id": "opt_eval_one_var",
+                      "text": "Cada sensor cuesta 5 dólares: x = 5",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Determinaste correctamente el costo del sensor, pero omitiste calcular el costo del cable conector (y). La solución de un sistema debe incluir ambas variables.",
+                      "misconception_type": "SOLVE_FOR_ONE_VARIABLE_ONLY"
+                    },
+                    {
+                      "option_id": "opt_eval_sign_error",
+                      "text": "Cada sensor cuesta 5 dólares y cada cable cuesta 11 dólares: (x, y) = (5, 11)",
+                      "is_correct": false,
+                      "pedagogical_explanation": "Se cometió un error de signo al despejar la segunda variable en la ecuación 4x - 2y = 6, ignorando el signo negativo delante de 2y al restar 20.",
+                      "misconception_type": "ELIMINATION_SIGN_ERROR"
+                    }
+                  ]
+                }
+              }
+            ],
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": {
+        "operator": "LT",
+        "mastery_value": 0.6
+      }
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    }
+  ]
+}

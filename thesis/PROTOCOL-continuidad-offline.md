@@ -1,0 +1,39 @@
+# Continuidad sin conexión · protocolo descriptivo y guion para Android
+
+29 de diciembre de 2026, antes de la primera corrida de la fase 3A. Base `f13eeea` más los cambios del plan del servidor. El directorio de cada ejecución debe identificar los archivos utilizados. Estudio independiente del A/B. No cambia RNF-06, RNF-08 ni RNF-14.
+
+**Pregunta.** ¿Qué conserva el prototipo cuando se interrumpe una descarga, se cierra el cliente o se pierde la confirmación del servidor? Distinguir el índice de paquetes, los intentos pendientes, el estado local y la copia recibida. La [revisión externa ES-1](../docs/09_evaluation/04_external_architecture_review.md) evaluó el diseño. El [ensayo del Realme 7](../data/results/app_sincronizacion_automatica_2026-11-21/README.md) fue anterior al protocolo y no aporta repeticiones nuevas.
+
+## Diseño previo
+
+- Unidad de análisis, una ejecución independiente de un caso en un proceso nuevo y un directorio temporal vacío. Tres repeticiones por caso viable en Python, cinco ciclos por repetición de OFF-10. Sin modelos reales, credenciales ni datos personales. Python 3.14.10, SQLite 3.54.0 y FastAPI 0.170.1. Registrar las versiones reales al ejecutar.
+- Curso sintético de Matemática de noveno con el camino de `tests/conftest.py::sample_math_bundle`, versión 1 aprobada e instalada y versión 2 disponible para actualizar. Respuestas conocidas `opt_sign_err` y `opt_correct` del ejercicio `art_02_quiz`. Perfil sintético estable por repetición. La ruta de subida será la de FastAPI con SQLite temporal. Los fallos se inducen en los límites del transporte local. Sin servidor publicado.
+- Límite operativo de 30 segundos por repetición, incluido el arranque. Medir con reloj monotónico desde la operación de recuperación (o acción local en 01–03) hasta la comprobación. Informar por separado las duraciones por caso, incluido el arranque de procesos si forma parte de la recuperación. No juzgar latencia de red con estos tiempos.
+- Guardar por repetición el estado inicial, la interrupción, lo esperado, lo observado, el tiempo, pendientes y el resultado. Antes de cada envío conservar una copia de los intentos esperados. Comparar UUID, campos del intento y estudiante con las filas recibidas. Pérdidas = esperados ausentes. Duplicados = filas adicionales por UUID. Distinguir reenvíos de copias almacenadas. Verificar también los datos inesperados. No aplicar métricas de servidor cuando no hay envío.
+- Aprobado si se cumple todo el criterio del componente. Fallido ante discrepancia, excepción imprevista o tiempo agotado. Bloqueado si falta una capacidad o entorno. Conservar fallos e identificar por separado errores del instrumento. Cada nueva corrida usa otro directorio. Sin extrapolación entre plataformas, pruebas de significación ni tasas de disponibilidad.
+
+## Matriz de ejecución
+
+| Caso | Procedimiento Python | Criterio de aceptación del componente |
+|---|---|---|
+| OFF-01 | Abrir sin red el paquete instalado. | Leer grafo y ejercicio íntegros desde disco sin petición. |
+| OFF-02 | Cortar el transporte después de abrir el ejercicio y responder. | Calificación correcta, intento pendiente y sincronización omitida sin red. |
+| OFF-03 | Provocar una excepción de conexión durante la reformulación remota, sin modelo local. | Devolver el texto de la plantilla y registrar el fallo de la llamada. |
+| OFF-04 | Cortar la descarga de v2 después de leer parte de los bytes. Reabrir el índice. | v1 intacta y utilizable, sin v2 instalada. |
+| OFF-05 | Terminar abruptamente un proceso cliente tras guardar un intento. | Al reabrir hay un intento y una entrada pendiente con el mismo UUID y contenido. |
+| OFF-06 | Reabrir SQLite en otro proceso sin red tras cierre normal. | Mismos datos de perfil, dominio, intentos y pendientes. Es una comprobación parcial. El reinicio real del teléfono queda bloqueado. |
+| OFF-07 | Cortar antes de entregar el lote de dos intentos al servidor y reintentar. | Primero dos pendientes y cero filas remotas. Después dos filas correctas y cero pendientes. |
+| OFF-08 | Descartar la respuesta tras el guardado, finalizar el proceso servidor y reenviar a uno nuevo con la misma base. | Un intento pendiente antes de reenviar. Una sola copia en la base antes y después del reintento. |
+| OFF-09 | Usar un reloj simulado en los días 0, 1 y 2, un intento diario sin conexión. Reconectar al cumplirse 72 horas simuladas. | Tres intentos pendientes antes de conectar y tres almacenados después. No mide el transcurso físico de tres días. |
+| OFF-10 | Repetir cinco veces desconexión, intento y reconexión. Alternar corte antes de entregar y pérdida de confirmación. | En cada ciclo se conserva el intento pendiente hasta el acuse. Al final hay cinco intentos distintos y ninguno pendiente. |
+
+## Guion para repetir en Android
+
+No hay teléfono, emulador ni SDK disponible en el entorno actual. Todos los ensayos integrales nuevos en Android se registran por separado como bloqueados. Referencia futura, Realme 7 RMX2151 con Android 12 o equipo identificado en la ficha. Anotar modelo, versión del sistema y de la aplicación, revisión, variante, fecha con zona horaria, conexión y versión del servidor. No mezclar los resultados de depuración y entrega.
+
+1. Preparar un entorno aislado, un curso de prueba, caminos aprobados v1 y v2 y dos perfiles ficticios. No borrar datos de un usuario ni usar la aplicación con estudiantes. Desactivar las llamadas a modelos externos. En un perfil de prueba nuevo, asignar v1, descargar en primer plano y comprobar versión e integridad. Capturar el estado inicial. Registrar tres repeticiones independientes, con estado limpio de prueba. Si no puede restablecerse, anotar el bloqueo.
+2. **OFF-01.** Deshabilitar Wi-Fi y datos, comprobar que tampoco hay ruta USB al servidor y abrir el camino. Recorrer lectura y ejercicio. Comprobar recursos locales y ausencia de solicitudes en el servidor. **OFF-02.** En otra repetición abrir con red, cortarla durante el ejercicio y enviar la respuesta conocida. Verificar calificación y continuidad. **OFF-03.** Cortar al solicitar una reformulación al servidor de ensayo, observar la plantilla y comprobar que la pantalla sigue operativa. Si no se acredita el instante del corte, marcarlo sin verificar.
+3. **OFF-04.** Ofrecer v2, interrumpir la transferencia antes de completarla y abrir de nuevo sin red. Comprobar que v1 se puede usar. Restablecer red con la aplicación en primer plano y observar la instalación íntegra de v2 al salir de la actividad. Registrar si fue necesario volver a abrir la aplicación.
+4. **OFF-05 y OFF-06.** Requieren almacenamiento duradero del progreso en el dispositivo. Con un intento confirmado localmente y sin red, terminar el proceso desde las herramientas de desarrollo sin borrar datos. En otra prueba reiniciar el teléfono por completo. Comparar al reabrir perfil, nodo, dominio, UUID y pendientes. Registrar aparte un cierre normal de control. Conservar un paquete instalado no basta para aprobar estas pruebas.
+5. **OFF-07 a OFF-10.** Requieren cliente Android con bandeja y servidor de ensayo autorizado para recibir datos de prueba desde el dispositivo. El almacenamiento aislado de Python no habilita esta conexión. Repetir los cortes de la matriz, registrar cada acuse y comprobar ambas bases. Para OFF-09 esperar 72 horas reales y anotar cada intento diario. Para OFF-10 repetir cinco ciclos. Si no se puede controlar el instante de pérdida del acuse o leer las filas, dejar ese criterio pendiente.
+6. Observar cada recuperación durante 120 segundos en primer plano y registrar lo que ocurra después aparte. Es una ventana de observación, no un umbral de los requisitos. Documentar en una carpeta nueva la ficha por caso, versión antes y después, conexión, tiempos, pasos, resultado, causa del bloqueo, capturas y registros depurados. No publicar códigos, seudónimos ni datos identificativos.

@@ -1,0 +1,1237 @@
+{
+  "run_id": "run_1",
+  "started_at": "2026-11-25T02:39:41.253618+00:00",
+  "config": {
+    "objective_id": "science-viruses-10mo",
+    "objective": "Describir las características de los virus, sus formas de transmisión y las medidas preventivas, incluida la vacunación, para evitar el contagio.",
+    "subject": "NATURAL_SCIENCES",
+    "grade_level": "EGB_SUPERIOR_10MO",
+    "bloom_target": "UNDERSTAND",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 1,
+    "cache_state": "cold_expected",
+    "arm_order": "skeleton_first",
+    "arms": "both",
+    "code": {
+      "commit": "8b4934a29ae949ebd3b98f128b008f5c66329833",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.5-2-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 2,
+    "fragments": [
+      {
+        "curriculum_standard_code": "CN.4.2.7",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 206. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.7232,
+        "documented_misconceptions": [
+          {
+            "type": "ANTIBIOTICS_TREAT_VIRUSES",
+            "description": "Creer que los antibióticos curan infecciones virales como el resfriado o la gripe; los antibióticos no actúan sobre los virus.",
+            "source": "Organización Mundial de la Salud (2015), WHO multi-country survey reveals widespread public misunderstanding about antibiotic resistance (64 % de 9 772 encuestados en 12 países). https://www.who.int/news/item/16-11-2015-who-multi-country-survey-reveals-widespread-public-misunderstanding-about-antibiotic-resistance"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.2.7: Describir las características de los virus, indagar las formas de transmisión y comunicar las medidas preventivas, por diferentes medios."
+      },
+      {
+        "curriculum_standard_code": "CN.4.5.5",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 211. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.2282,
+        "documented_misconceptions": [
+          {
+            "type": "ONLY_DIRECT_CAUSES",
+            "description": "Reconocer solo causas directas y visibles de la pérdida de hábitats (tala, incendios, contaminación, caza) y omitir causas indirectas como el consumo, el crecimiento de la población o las obras de infraestructura.",
+            "source": "González García & Salinas Hernández, Conocimientos y concepciones sobre biodiversidad en alumnos de educación secundaria (manuscrito de los autores, Universidad de Granada, entregado en 2004), pp. 10-11. https://wpd.ugr.es/~pagoga/wp-content/uploads/2023/05/biodiversidad.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.5.5: Indagar, con uso de las TIC y otros recursos, y analizar las causas de los impactos de las actividades humanas en los hábitats, inferir sus consecuencias y discutir los resultados."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 8668,
+    "prompt": {
+      "message_count": 4,
+      "characters": 8280,
+      "sha256": "f60a25b2b9ff1fe54ccef0a8f9b806471c4eedcb9e5b7d2a0d0df53dbf617e22"
+    },
+    "metrics": {
+      "total_tokens_consumed": 3371,
+      "prompt_tokens": 2154,
+      "completion_tokens": 1217,
+      "reasoning_tokens": 405,
+      "text_completion_tokens": 812,
+      "estimated_cost_usd": 0.000824,
+      "total_generation_time_ms": 8603,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 2154,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1217,
+      "validation_warnings": [
+        "Los nodos node_03, node_04 comparten la clave conceptual 'prevencion_vacunacion'. Solo se permite entre un nodo estándar y su remediación o aceleración."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 8610
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "3ae66e3d-d0eb-4323-826c-4075c6b447d5",
+      "title": "Virus: características, transmisión y prevención",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 7,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Características de los virus",
+          "node_type": "STANDARD",
+          "bloom_level": "REMEMBER",
+          "concept_key": "caracteristicas_virus",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar las características de los virus pertinentes al nivel."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Apoyar la comprensión inicial de las características de los virus."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Formas de transmisión de los virus",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "transmision_virus",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar cómo reconocer una forma de transmisión en una situación contextualizada."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la identificación de formas de transmisión en situaciones diversas."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Medidas preventivas y vacunación",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "prevencion_vacunacion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar el propósito de las medidas preventivas y de la vacunación."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la relación entre formas de transmisión y medidas preventivas pertinentes."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Integración: comprender cómo evitar el contagio",
+          "node_type": "CHECKPOINT",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "prevencion_vacunacion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la comprensión de los conceptos y medidas preventivas abordados."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "CN.4.2.7",
+        "CN.4.5.5"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 8668,
+      "prompt": {
+        "message_count": 4,
+        "characters": 8280,
+        "sha256": "f60a25b2b9ff1fe54ccef0a8f9b806471c4eedcb9e5b7d2a0d0df53dbf617e22"
+      },
+      "metrics": {
+        "total_tokens_consumed": 3371,
+        "prompt_tokens": 2154,
+        "completion_tokens": 1217,
+        "reasoning_tokens": 405,
+        "text_completion_tokens": 812,
+        "estimated_cost_usd": 0.000824,
+        "total_generation_time_ms": 8603,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 2154,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1217,
+        "validation_warnings": [
+          "Los nodos node_03, node_04 comparten la clave conceptual 'prevencion_vacunacion'. Solo se permite entre un nodo estándar y su remediación o aceleración."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 8610
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "3ae66e3d-d0eb-4323-826c-4075c6b447d5",
+        "title": "Virus: características, transmisión y prevención",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 7,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Características de los virus",
+            "node_type": "STANDARD",
+            "bloom_level": "REMEMBER",
+            "concept_key": "caracteristicas_virus",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar las características de los virus pertinentes al nivel."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Apoyar la comprensión inicial de las características de los virus."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Formas de transmisión de los virus",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "transmision_virus",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar cómo reconocer una forma de transmisión en una situación contextualizada."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la identificación de formas de transmisión en situaciones diversas."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Medidas preventivas y vacunación",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "prevencion_vacunacion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar el propósito de las medidas preventivas y de la vacunación."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la relación entre formas de transmisión y medidas preventivas pertinentes."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Integración: comprender cómo evitar el contagio",
+            "node_type": "CHECKPOINT",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "prevencion_vacunacion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la comprensión de los conceptos y medidas preventivas abordados."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "CN.4.2.7",
+          "CN.4.5.5"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 26341,
+      "job_id": "40509465-563a-4b9a-801b-a195d0e1aeaa",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 11612,
+        "completion_tokens": 3618,
+        "reasoning_tokens": 2056,
+        "text_completion_tokens": 1562,
+        "total_tokens": 15230,
+        "total_generation_time_ms": 26304,
+        "estimated_cost_usd": 0.002969,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 11612
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 5195,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11575,
+            "sha256": "fd8d791e92e590691d970734807d62bac0577f32ec06446da03df90cd21b8c70"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3642,
+            "prompt_tokens": 2939,
+            "completion_tokens": 703,
+            "reasoning_tokens": 384,
+            "text_completion_tokens": 319,
+            "estimated_cost_usd": 0.000645,
+            "total_generation_time_ms": 5192,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2939,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 703,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 5193
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 7354,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11541,
+            "sha256": "980c001e3cf033fc55d52a0b444ceac01021dc84659dedac892af7b6000c577c"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3892,
+            "prompt_tokens": 2892,
+            "completion_tokens": 1000,
+            "reasoning_tokens": 675,
+            "text_completion_tokens": 325,
+            "estimated_cost_usd": 0.000789,
+            "total_generation_time_ms": 7352,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2892,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1000,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7353
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "caracteristicas_virus"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02"
+          ],
+          "wall_ms": 7347,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11598,
+            "sha256": "05e24157e1a6cbebd46edcbab6dcae9af50a0ffa9696e9f7b8926a5ebe0aab7a"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3936,
+            "prompt_tokens": 2927,
+            "completion_tokens": 1009,
+            "reasoning_tokens": 545,
+            "text_completion_tokens": 464,
+            "estimated_cost_usd": 0.000797,
+            "total_generation_time_ms": 7344,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2927,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1009,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7345
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "caracteristicas_virus",
+              "transmision_virus"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 872
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01"
+          ],
+          "wall_ms": 6418,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11366,
+            "sha256": "11291c0dc4893109a0528d90864c5d347302028382bc7a8d89519444a3b31486"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3760,
+            "prompt_tokens": 2854,
+            "completion_tokens": 906,
+            "reasoning_tokens": 452,
+            "text_completion_tokens": 454,
+            "estimated_cost_usd": 0.000738,
+            "total_generation_time_ms": 6416,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2854,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 906,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 6416
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "caracteristicas_virus",
+              "transmision_virus",
+              "prevencion_vacunacion"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 900
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "8f46cb9e-0636-4d14-a2a5-8459413447d4",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "3ae66e3d-d0eb-4323-826c-4075c6b447d5",
+        "bundle": {
+          "bundle_id": "a94c298a-2b95-434e-8866-d229a4ff7e66",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 7,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 506,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Características de los virus",
+              "bloom_level": "REMEMBER",
+              "concept_key": "caracteristicas_virus",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 385
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 493
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Formas de transmisión de los virus",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "transmision_virus",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 364
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 446
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Medidas preventivas y vacunación",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "prevencion_vacunacion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 615
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 608
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Integración: comprender cómo evitar el contagio",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "prevencion_vacunacion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 211
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 21,
+          "mean_jaccard": 0.1843,
+          "max_jaccard": 0.3191,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Los virus son agentes infecciosos muy pequeños. Están formados por material genético, que contiene información, protegido por una cubierta de proteínas. No pueden multiplicarse por sí solos: necesitan entrar en una célula de un ser vivo y usarla para producir copias. Estas características ayudan a distinguirlos de las células, que pueden realizar sus funciones vitales por sí mismas."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Piensa en un virus como un pequeño sobre cerrado que contiene instrucciones. El sobre representa la cubierta de proteínas y las instrucciones representan el material genético. Para hacer copias de esas instrucciones, el virus necesita entrar en una célula y usar sus recursos, como alguien que necesita un taller para reproducir un documento. La comparación ayuda a recordar que el virus no se multiplica por sí solo; no significa que sea literalmente un sobre ni que una célula sea un taller."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Ejemplo resuelto: una persona con un virus respiratorio tose cerca de otra, que respira las gotitas que se dispersan en el aire. Para reconocer la forma de transmisión, observamos cómo pasa el virus de una persona a otra: en esta situación, ocurre mediante gotitas respiratorias. La forma de transmisión depende del virus; no todos se contagian de la misma manera."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 4,
+        "status": "APPROVED",
+        "published_sha256": "023304c7d7aa2af2874ddec4657dee158434dfdc7db4fde26d403cdd398fb4ef"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 65854,
+    "prompt": {
+      "message_count": 4,
+      "characters": 8737,
+      "sha256": "aa81c1f6f8e0ae180871ba98a7ea224dd70e4edaa6ea9be43df30cca8f43c26c"
+    },
+    "metrics": {
+      "total_tokens_consumed": 31783,
+      "prompt_tokens": 19947,
+      "completion_tokens": 11836,
+      "reasoning_tokens": 1480,
+      "text_completion_tokens": 10356,
+      "estimated_cost_usd": 0.007088,
+      "total_generation_time_ms": 65837,
+      "cache_hit_tokens": 9171,
+      "cache_miss_tokens": 10776,
+      "regeneration_attempts": 3,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v1",
+      "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "price_periods": [
+        null,
+        null,
+        null
+      ],
+      "max_call_completion_tokens": 4904,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 65852
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'edges.0.edge_type': 'SEQUENTIAL' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'edges.1.edge_type': 'SEQUENTIAL' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'edges.2.edge_type': 'SEQUENTIAL' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'edges.3.edge_type': 'ADAPTIVE' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'nodes.0.node_type': 'LEARNING' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']",
+            "Campo 'nodes.1.node_type': 'LEARNING' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']",
+            "Campo 'nodes.2.artifacts.0.content_payload': 'text_content' is a required property",
+            "Campo 'nodes.2.node_type': 'LEARNING' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']",
+            "Campo 'nodes.3.node_type': 'ASSESSMENT' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']"
+          ],
+          "total_tokens": 7330,
+          "generation_time_ms": 30445,
+          "completion_tokens": 4904,
+          "finish_reason": "stop",
+          "truncated": false
+        },
+        {
+          "attempt": 2,
+          "errors": [
+            "Campo 'nodes.2.artifacts.0.content_payload': 'text_content' is a required property"
+          ],
+          "total_tokens": 10602,
+          "generation_time_ms": 20098,
+          "completion_tokens": 3851,
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "cn427-virus-transmision-prevencion-10e",
+      "version": 1,
+      "node_count": 5,
+      "edge_count": 4,
+      "artifact_count": 6,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 357,
+      "nodes": [
+        {
+          "node_id": "n1_virus_caracteristicas",
+          "title": "¿Qué caracteriza a los virus?",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "virus_characteristics",
+          "artifacts": [
+            {
+              "artifact_id": "a1_theoretical_explanation",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 466
+            }
+          ]
+        },
+        {
+          "node_id": "n2_transmission_analogy",
+          "title": "Comprender las formas de transmisión",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "virus_transmission",
+          "artifacts": [
+            {
+              "artifact_id": "a2_contextual_analogy",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 513
+            }
+          ]
+        },
+        {
+          "node_id": "n3_prevention_example",
+          "title": "Relacionar transmisión y prevención",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "prevention_and_vaccination",
+          "artifacts": [
+            {
+              "artifact_id": "a3_worked_example",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 734
+            },
+            {
+              "artifact_id": "a3_practice_exercise",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 244
+            }
+          ]
+        },
+        {
+          "node_id": "n4_formative_check",
+          "title": "Comprobar la comprensión",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "virus_prevention_understanding",
+          "artifacts": [
+            {
+              "artifact_id": "a4_formative_assessment",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 81
+            }
+          ]
+        },
+        {
+          "node_id": "n5_targeted_review",
+          "title": "Revisión guiada según el error",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "targeted_review",
+          "artifacts": [
+            {
+              "artifact_id": "a5_targeted_review",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 366
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "n1_virus_caracteristicas",
+          "target": "n2_transmission_analogy",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "n2_transmission_analogy",
+          "target": "n3_prevention_example",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "n3_prevention_example",
+          "target": "n4_formative_check",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "n4_formative_check",
+          "target": "n5_targeted_review",
+          "type": "REMEDIATION_BRANCH"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 15,
+      "mean_jaccard": 0.1427,
+      "max_jaccard": 0.2569,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "n1_virus_caracteristicas",
+        "artifact_id": "a1_theoretical_explanation",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Los virus son agentes infecciosos que pueden causar enfermedades. Sus características y su manera de transmitirse son distintas de las de otros agentes, por lo que es importante identificar formas de prevención adecuadas. Los antibióticos no actúan contra los virus; por eso no curan infecciones virales como el resfriado o la gripe. La destreza CN.4.2.7 propone describir las características de los virus, indagar cómo se transmiten y comunicar medidas preventivas."
+      },
+      {
+        "node_id": "n2_transmission_analogy",
+        "artifact_id": "a2_contextual_analogy",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina que una infección viral es como una noticia que puede pasar de una persona a otra por diferentes canales. El canal representa una forma de transmisión: por ejemplo, algunas infecciones pueden propagarse mediante partículas respiratorias expulsadas al hablar, toser o estornudar; otras pueden transmitirse por contacto. La comparación ayuda a recordar que conocer la vía posible permite elegir medidas preventivas apropiadas. No significa que todas las infecciones virales se transmitan de la misma manera."
+      },
+      {
+        "node_id": "n3_prevention_example",
+        "artifact_id": "a3_worked_example",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "En un aula hay estudiantes con síntomas respiratorios. Una estudiante explica que algunas infecciones virales pueden transmitirse mediante partículas respiratorias. Para describir medidas preventivas, primero identifica esa vía de transmisión; luego relaciónala con medidas pertinentes, como cubrirse al toser o estornudar, mantener la higiene de manos y favorecer la ventilación de espacios. Cuando exista una vacuna recomendada para la infección, la vacunación puede ayudar a prevenirla o reducir sus efectos, pero no debe describirse como garantía absoluta de que nunca habrá contagio. Comunica que las medidas preventivas y la vacunación ayudan a reducir el riesgo, y que las medidas adecuadas de"
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 18601,
+      "prompt_tokens": 13766,
+      "completion_tokens": 4835,
+      "reasoning_tokens": 2461,
+      "cost_usd": 0.003793,
+      "cost_breakdown": {
+        "prompt_usd": 0.001377,
+        "completion_usd": 0.002417,
+        "total_usd": 0.003794,
+        "output_share": 0.6372
+      },
+      "generation_ms": 34907,
+      "wall_ms": 35009,
+      "attempts": 5,
+      "path_first_pass": true,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 13766,
+      "node_count": 4,
+      "artifact_count": 7,
+      "words": 506,
+      "words_per_artifact": 72.3,
+      "cost_per_artifact": 0.000542,
+      "cost_per_1k_words": 0.007496,
+      "avg_node_ms": 6576.0,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 8668,
+      "slowest_node_ms": 7354
+    },
+    "one_shot": {
+      "tokens": 31783,
+      "prompt_tokens": 19947,
+      "completion_tokens": 11836,
+      "reasoning_tokens": 1480,
+      "cost_usd": 0.007088,
+      "cost_breakdown": {
+        "prompt_usd": 0.001169,
+        "completion_usd": 0.005918,
+        "total_usd": 0.007087,
+        "output_share": 0.835
+      },
+      "generation_ms": 65837,
+      "wall_ms": 65854,
+      "attempts": 3,
+      "path_first_pass": false,
+      "cache_hit_tokens": 9171,
+      "cache_miss_tokens": 10776,
+      "node_count": 5,
+      "artifact_count": 6,
+      "words": 357,
+      "words_per_artifact": 59.5,
+      "cost_per_artifact": 0.001181,
+      "cost_per_1k_words": 0.019854
+    },
+    "ratios": {
+      "tokens": 0.5852,
+      "cost_usd": 0.5351,
+      "generation_ms": 0.5302,
+      "wall_ms": 0.5316,
+      "cost_per_1k_words": 0.3776,
+      "cost_per_artifact": 0.4589
+    }
+  },
+  "finished_at": "2026-11-25T02:41:22.218977+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "814ab8f50df1b74d7a909c0414ad4c607ac5d8c26096bd13a41d1fb8349c1dbe"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "506b3ceaebd8b6bb9029962f10e770b4182291e6ed70d0d444ce53971402894b"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "15b7171c5368c4ba76aec1d1f9d252ddde0bd22f365faa1c5e7f48799476ed58"
+    }
+  }
+}

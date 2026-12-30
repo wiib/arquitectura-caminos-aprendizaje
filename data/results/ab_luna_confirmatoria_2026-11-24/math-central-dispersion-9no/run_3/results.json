@@ -1,0 +1,1221 @@
+{
+  "run_id": "run_3",
+  "started_at": "2026-11-25T02:31:25.358041+00:00",
+  "config": {
+    "objective_id": "math-central-dispersion-9no",
+    "objective": "Calcular e interpretar la media, la mediana, la moda, el rango, la varianza y la desviación estándar de un conjunto de datos para resolver problemas.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_9NO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 3,
+    "cache_state": "warm_expected",
+    "arm_order": "baseline_first",
+    "arms": "both",
+    "code": {
+      "commit": "8b4934a29ae949ebd3b98f128b008f5c66329833",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.5-2-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 1,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.3.7",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 395. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.5339,
+        "documented_misconceptions": [
+          {
+            "type": "VARIABILITY_AS_BAR_HEIGHTS",
+            "description": "Juzgar la dispersión de los datos por la variación de la altura de las barras del histograma, en lugar de por la distribución de los valores en el eje horizontal.",
+            "source": "Cooper & Shore (2008), Students' Misconceptions in Interpreting Center and Variability of Data Represented via Histograms and Stem-and-Leaf Plots, Journal of Statistics Education 16(2), p. 10. https://jse.amstat.org/v16n2/cooper.pdf"
+          },
+          {
+            "type": "CENTER_IGNORES_FREQUENCIES",
+            "description": "Calcular la media o la mediana de los valores del eje horizontal sin ponderarlos por sus frecuencias, o calcularlas sobre las frecuencias.",
+            "source": "Cooper & Shore (2008), p. 8. https://jse.amstat.org/v16n2/cooper.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.3.7: Calcular e interpretar las medidas de tendencia central (media, mediana, moda) y medidas de dispersión (rango, varianza y desviación estándar) de un conjunto de datos en la solución de problemas. Criterio de evaluación CE.M.4.8: Analiza y representa un grupo de datos utilizando los elementos de la estadística descriptiva (variables, niveles de medición, medidas de tendencia central, de dispersión y de posición). Razona sobre los posibles resultados de "
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 8052,
+    "prompt": {
+      "message_count": 4,
+      "characters": 8290,
+      "sha256": "f0f4da25e97e05ae504fa067bd0b3f9e2564a702a52a4250e912409dafcf6f9f"
+    },
+    "metrics": {
+      "total_tokens_consumed": 3401,
+      "prompt_tokens": 2124,
+      "completion_tokens": 1277,
+      "reasoning_tokens": 345,
+      "text_completion_tokens": 932,
+      "estimated_cost_usd": 0.000851,
+      "total_generation_time_ms": 7994,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 2124,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1277,
+      "validation_warnings": [
+        "El nodo 'Calcular media, mediana y moda' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Calcular medidas de dispersión' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 8002
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "6d858f68-46f2-4d21-ad03-6733834710e1",
+      "title": "Medidas de tendencia central y dispersión para resolver problemas",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 9,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Comprender las medidas de tendencia central",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "medidas_tendencia_central",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar el significado de la media, la mediana y la moda en conjuntos de datos."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Relacionar las medidas de tendencia central con situaciones cercanas al estudiante."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Calcular media, mediana y moda",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "calculo_tendencia_central",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar el cálculo de media, mediana y moda a partir de un conjunto de datos."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar el cálculo de las medidas de tendencia central en otros conjuntos de datos."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Calcular medidas de dispersión",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "medidas_dispersion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar qué describen el rango, la varianza y la desviación estándar en un conjunto de datos."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Mostrar la aplicación de procedimientos para calcular medidas de dispersión."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar el cálculo de rango, varianza y desviación estándar con datos dados."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Aplicar e interpretar medidas estadísticas en problemas",
+          "node_type": "CHECKPOINT",
+          "bloom_level": "APPLY",
+          "concept_key": "aplicacion_medidas_estadisticas",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Vincular la interpretación de las medidas estadísticas con un problema cotidiano."
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar el cálculo e interpretación de las seis medidas en la solución de problemas."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.3.7"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 8052,
+      "prompt": {
+        "message_count": 4,
+        "characters": 8290,
+        "sha256": "f0f4da25e97e05ae504fa067bd0b3f9e2564a702a52a4250e912409dafcf6f9f"
+      },
+      "metrics": {
+        "total_tokens_consumed": 3401,
+        "prompt_tokens": 2124,
+        "completion_tokens": 1277,
+        "reasoning_tokens": 345,
+        "text_completion_tokens": 932,
+        "estimated_cost_usd": 0.000851,
+        "total_generation_time_ms": 7994,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 2124,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1277,
+        "validation_warnings": [
+          "El nodo 'Calcular media, mediana y moda' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Calcular medidas de dispersión' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 8002
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "6d858f68-46f2-4d21-ad03-6733834710e1",
+        "title": "Medidas de tendencia central y dispersión para resolver problemas",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 9,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Comprender las medidas de tendencia central",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "medidas_tendencia_central",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar el significado de la media, la mediana y la moda en conjuntos de datos."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Relacionar las medidas de tendencia central con situaciones cercanas al estudiante."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Calcular media, mediana y moda",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "calculo_tendencia_central",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar el cálculo de media, mediana y moda a partir de un conjunto de datos."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar el cálculo de las medidas de tendencia central en otros conjuntos de datos."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Calcular medidas de dispersión",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "medidas_dispersion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar qué describen el rango, la varianza y la desviación estándar en un conjunto de datos."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Mostrar la aplicación de procedimientos para calcular medidas de dispersión."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar el cálculo de rango, varianza y desviación estándar con datos dados."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Aplicar e interpretar medidas estadísticas en problemas",
+            "node_type": "CHECKPOINT",
+            "bloom_level": "APPLY",
+            "concept_key": "aplicacion_medidas_estadisticas",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Vincular la interpretación de las medidas estadísticas con un problema cotidiano."
+              },
+              {
+                "artifact_id": "art_04_02",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar el cálculo e interpretación de las seis medidas en la solución de problemas."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.3.7"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 29536,
+      "job_id": "a3a031e9-2bce-43a9-8750-5764f6d88560",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 12623,
+        "completion_tokens": 4346,
+        "reasoning_tokens": 1840,
+        "text_completion_tokens": 2506,
+        "total_tokens": 16969,
+        "total_generation_time_ms": 29492,
+        "estimated_cost_usd": 0.003435,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 12623
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 4675,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11743,
+            "sha256": "483259ecbd98dfb53195e636ec239daccb0ffcf89aac80e257f1fcf7e9a051df"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3520,
+            "prompt_tokens": 2947,
+            "completion_tokens": 573,
+            "reasoning_tokens": 263,
+            "text_completion_tokens": 310,
+            "estimated_cost_usd": 0.000581,
+            "total_generation_time_ms": 4672,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2947,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 573,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 4673
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 5166,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12707,
+            "sha256": "4ed5ccc763405cb46c3fa03ef75bdbb67a7cafa4983a1b9da207c7ff45fae15a"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3897,
+            "prompt_tokens": 3168,
+            "completion_tokens": 729,
+            "reasoning_tokens": 294,
+            "text_completion_tokens": 435,
+            "estimated_cost_usd": 0.000681,
+            "total_generation_time_ms": 5163,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3168,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 729,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 5164
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "medidas_tendencia_central"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 900
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 7730,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12939,
+            "sha256": "c71f6c724dd7538066f6c5ed60e0ba1a843636835ab15ec1a4b4c85d4930c86d"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4446,
+            "prompt_tokens": 3293,
+            "completion_tokens": 1153,
+            "reasoning_tokens": 417,
+            "text_completion_tokens": 736,
+            "estimated_cost_usd": 0.000906,
+            "total_generation_time_ms": 7727,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3293,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1153,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7728
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "medidas_tendencia_central",
+              "calculo_tendencia_central"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 823
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01",
+            "art_04_02"
+          ],
+          "wall_ms": 11933,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12715,
+            "sha256": "859c9a57930e64a091cc38c2e6c8eb733cfd16f45cc09d025bace095633a8a5a"
+          },
+          "metrics": {
+            "total_tokens_consumed": 5106,
+            "prompt_tokens": 3215,
+            "completion_tokens": 1891,
+            "reasoning_tokens": 866,
+            "text_completion_tokens": 1025,
+            "estimated_cost_usd": 0.001267,
+            "total_generation_time_ms": 11930,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3215,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1891,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 11931
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "medidas_tendencia_central",
+              "calculo_tendencia_central",
+              "medidas_dispersion"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 900
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "700faaff-a95d-4a04-b916-41d8235a2740",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "6d858f68-46f2-4d21-ad03-6733834710e1",
+        "bundle": {
+          "bundle_id": "696b2b93-4bbd-45ea-8811-54749da325d1",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 9,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 692,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Comprender las medidas de tendencia central",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "medidas_tendencia_central",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 525
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 428
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Calcular media, mediana y moda",
+              "bloom_level": "APPLY",
+              "concept_key": "calculo_tendencia_central",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 545
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 216
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Calcular medidas de dispersión",
+              "bloom_level": "APPLY",
+              "concept_key": "medidas_dispersion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 569
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 621
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 354
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Aplicar e interpretar medidas estadísticas en problemas",
+              "bloom_level": "APPLY",
+              "concept_key": "aplicacion_medidas_estadisticas",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 366
+                },
+                {
+                  "artifact_id": "art_04_02",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 159
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 36,
+          "mean_jaccard": 0.181,
+          "max_jaccard": 0.3571,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Las medidas de tendencia central describen distintos aspectos del centro de un conjunto de datos. La media es el valor que se obtiene al repartir equitativamente el total entre todos los datos. La mediana es el dato que queda en el centro cuando los valores se ordenan; si hay dos datos centrales, se consideran ambos para encontrar el centro. La moda es el valor que aparece con mayor frecuencia. Estas medidas pueden describir un mismo conjunto de maneras diferentes: cada una aporta información distinta sobre sus valores."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina que una clase registra cuántos libros leyó cada estudiante durante un mes. La media ayuda a pensar en cuántos libros habría leído cada estudiante si el total se repartiera por igual. La mediana señala la cantidad que queda en el centro al ordenar los registros, y la moda indica la cantidad que más estudiantes repitieron. Son tres maneras de describir el centro de esos datos, pero no necesariamente dan el mismo valor."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Un grupo registró estos minutos de lectura en una tarde: 3, 5, 5, 8 y 9. Calculemos sus medidas de tendencia central.\n\n• Media: sumamos los datos y dividimos para la cantidad de datos: (3 + 5 + 5 + 8 + 9) ÷ 5 = 30 ÷ 5 = 6 minutos.\n• Mediana: los datos ya están ordenados. Como hay 5 datos, el que queda en el centro es 5 minutos.\n• Moda: el valor que más se repite es 5 minutos.\n\nInterpretación: el promedio es 6 minutos, mientras que el valor central y el más frecuente son 5 minutos. Cada medida describe el conjunto desde un aspecto distinto."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 6,
+        "status": "APPROVED",
+        "published_sha256": "383f75f39bc8c7c2f92bdf4d0581195fe0968b54fdd490c91f8f110b030203a8"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 32195,
+    "prompt": {
+      "message_count": 4,
+      "characters": 8687,
+      "sha256": "9607bc6c728e42b9064ede3ca5764efadfae1c557ca74a9e5136febbbf9ef5b7"
+    },
+    "metrics": {
+      "total_tokens_consumed": 7396,
+      "prompt_tokens": 2351,
+      "completion_tokens": 5045,
+      "reasoning_tokens": 1852,
+      "text_completion_tokens": 3193,
+      "estimated_cost_usd": 0.002758,
+      "total_generation_time_ms": 32188,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 2351,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v1",
+      "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 5045,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 32192
+        }
+      ],
+      "failed_attempts": []
+    },
+    "bundle": {
+      "bundle_id": "estadistica-descriptiva-9no-m43-7",
+      "version": 1,
+      "node_count": 5,
+      "edge_count": 4,
+      "artifact_count": 5,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 437,
+      "nodes": [
+        {
+          "node_id": "node_01_understand_measures",
+          "title": "Qué describen las medidas estadísticas",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "descriptive_statistics_measures",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_theoretical_explanation",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 798
+            }
+          ]
+        },
+        {
+          "node_id": "node_02_understand_analogy",
+          "title": "Una mirada intuitiva a centro y dispersión",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "center_and_spread_analogy",
+          "artifacts": [
+            {
+              "artifact_id": "art_02_contextual_analogy",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 509
+            }
+          ]
+        },
+        {
+          "node_id": "node_03_apply_worked_example",
+          "title": "Calcular las seis medidas paso a paso",
+          "bloom_level": "APPLY",
+          "concept_key": "calculating_statistics_worked_example",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_worked_example",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 656
+            }
+          ]
+        },
+        {
+          "node_id": "node_04_apply_practice",
+          "title": "Practicar con un nuevo conjunto de datos",
+          "bloom_level": "APPLY",
+          "concept_key": "calculating_and_interpreting_statistics_practice",
+          "artifacts": [
+            {
+              "artifact_id": "art_04_practice_exercise",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 225
+            }
+          ]
+        },
+        {
+          "node_id": "node_05_apply_assessment",
+          "title": "Evaluar el cálculo de la media con frecuencias",
+          "bloom_level": "APPLY",
+          "concept_key": "weighted_mean_from_frequency_table",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_formative_assessment",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 153
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01_understand_measures",
+          "target": "node_02_understand_analogy",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02_understand_analogy",
+          "target": "node_03_apply_worked_example",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03_apply_worked_example",
+          "target": "node_04_apply_practice",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_04_apply_practice",
+          "target": "node_05_apply_assessment",
+          "type": "PREREQUISITE"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 10,
+      "mean_jaccard": 0.2058,
+      "max_jaccard": 0.3204,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01_understand_measures",
+        "artifact_id": "art_01_theoretical_explanation",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Las medidas de tendencia central resumen dónde se ubican los datos: la media se calcula sumando los valores y dividiendo para la cantidad de datos; la mediana es el valor central después de ordenar los datos (si hay una cantidad par, se promedian los dos centrales); la moda es el valor que más se repite. Las medidas de dispersión describen qué tan separados están los valores: el rango es máximo menos mínimo; la varianza es el promedio de los cuadrados de las diferencias entre cada dato y la media; la desviación estándar es la raíz cuadrada de la varianza. Para este camino se calcula la varianza del conjunto completo de datos estudiado, dividiendo la suma de las diferencias al cuadrado para l"
+      },
+      {
+        "node_id": "node_02_understand_analogy",
+        "artifact_id": "art_02_contextual_analogy",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina los tiempos, en minutos, que un grupo tarda en llegar a la escuela. La media ofrece un punto de equilibrio calculado con todos los tiempos; la mediana señala el tiempo que queda en el centro al ordenarlos; y la moda indica el tiempo más frecuente. El rango muestra la distancia entre el menor y el mayor tiempo. La varianza y la desviación estándar resumen cuánto se separan los tiempos, en conjunto, de la media. Por eso, dos grupos pueden tener una media similar y, sin embargo, distinta dispersión."
+      },
+      {
+        "node_id": "node_03_apply_worked_example",
+        "artifact_id": "art_03_worked_example",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Datos: 2, 4, 4, 6, 9. Ya están ordenados. Media: (2 + 4 + 4 + 6 + 9) / 5 = 25 / 5 = 5. Mediana: el dato central es 4. Moda: 4, porque aparece dos veces y los demás una vez. Rango: 9 - 2 = 7. Para la varianza, calculamos las diferencias respecto de la media 5 y las elevamos al cuadrado: (2 - 5)^2 = 9; (4 - 5)^2 = 1; (4 - 5)^2 = 1; (6 - 5)^2 = 1; (9 - 5)^2 = 16. La suma es 28; la varianza del conjunto es 28 / 5 = 5,6. Desviación estándar: raíz cuadrada de 5,6, aproximadamente 2,37. Interpretación: el centro se resume con media 5 y mediana 4; los datos abarcan 7 unidades y la varianza y desviación estándar describen su dispersión respecto de la media."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 20370,
+      "prompt_tokens": 14747,
+      "completion_tokens": 5623,
+      "reasoning_tokens": 2185,
+      "cost_usd": 0.004286,
+      "cost_breakdown": {
+        "prompt_usd": 0.001475,
+        "completion_usd": 0.002812,
+        "total_usd": 0.004286,
+        "output_share": 0.6559
+      },
+      "generation_ms": 37486,
+      "wall_ms": 37588,
+      "attempts": 5,
+      "path_first_pass": true,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 14747,
+      "node_count": 4,
+      "artifact_count": 9,
+      "words": 692,
+      "words_per_artifact": 76.9,
+      "cost_per_artifact": 0.000476,
+      "cost_per_1k_words": 0.006194,
+      "avg_node_ms": 7373.0,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 8052,
+      "slowest_node_ms": 11933
+    },
+    "one_shot": {
+      "tokens": 7396,
+      "prompt_tokens": 2351,
+      "completion_tokens": 5045,
+      "reasoning_tokens": 1852,
+      "cost_usd": 0.002758,
+      "cost_breakdown": {
+        "prompt_usd": 0.000235,
+        "completion_usd": 0.002523,
+        "total_usd": 0.002758,
+        "output_share": 0.9147
+      },
+      "generation_ms": 32188,
+      "wall_ms": 32195,
+      "attempts": 1,
+      "path_first_pass": true,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 2351,
+      "node_count": 5,
+      "artifact_count": 5,
+      "words": 437,
+      "words_per_artifact": 87.4,
+      "cost_per_artifact": 0.000552,
+      "cost_per_1k_words": 0.006311
+    },
+    "ratios": {
+      "tokens": 2.7542,
+      "cost_usd": 1.554,
+      "generation_ms": 1.1646,
+      "wall_ms": 1.1675,
+      "cost_per_1k_words": 0.9815,
+      "cost_per_artifact": 0.8623
+    }
+  },
+  "finished_at": "2026-11-25T02:32:35.241696+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "6366e8199eb6a494935d8735b82260e0c911bbc98e02ead58157492fe92ba875"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "30c3cedc62327c4f3803dbe0e12d405b40cfef084b27c19534bd0fb705c00971"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "890ad0d17ccb4d1c21af2dd2d654578216a4a6fc23f062ef9249d3c3f7417313"
+    }
+  }
+}

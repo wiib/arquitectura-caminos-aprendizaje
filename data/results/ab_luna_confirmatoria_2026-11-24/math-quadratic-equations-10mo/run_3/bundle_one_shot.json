@@ -1,0 +1,535 @@
+{
+  "bundle_id": "quadratic-equations-egb-10-apply-2026",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Ecuaciones de segundo grado con una incógnita",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_10MO",
+    "learning_objective": "Resolver problemas mediante ecuaciones de segundo grado con una incógnita, aplicando factoreo, completación de cuadrados o la fórmula general para hallar sus raíces.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "Currículo Nacional de Educación General Básica Superior, Matemática, MINEDUC, 2019, p. 392, M.4.1.59 y CE.M.4.3.",
+      "Didis Kabar (2018), Secondary School Students' Conception of Quadratic Equations with One Unknown, pp. 120-121 y 125.",
+      "Booth et al. (2014), Table 3, errores sobre variables e igualdad."
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01_foundations",
+      "title": "Representar una situación con una ecuación cuadrática",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "quadratic_equation_modeling",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "artifact_01_theory",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Una ecuación de segundo grado con una incógnita puede escribirse en la forma ax² + bx + c = 0, con a distinto de 0. Resolverla significa hallar los valores de la incógnita que hacen verdadera la igualdad. La destreza M.4.1.59 propone resolver estas ecuaciones analíticamente mediante factoreo, completación de cuadrados o fórmula binomial; en este camino se la presenta también como fórmula general. En problemas, primero define qué representa la incógnita, plantea una igualdad que represente la situación y luego resuelve e interpreta las raíces en el contexto.",
+            "hints": [
+              "Comprueba que el planteamiento tenga signo igual: una expresión por sí sola no es una ecuación.",
+              "Al final, interpreta qué raíz o raíces tienen sentido en el problema."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_theory_modeling",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "En este problema, {concept} representa {variable_meaning}. Antes de resolver, verifica que el modelo incluya una igualdad: {guiding_question}",
+                "variables": [
+                  "concept",
+                  "variable_meaning",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "artifact_02_analogy",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Piensa en diseñar un jardín rectangular cuyo ancho mide x metros y cuyo largo mide x + 3 metros. El área se obtiene multiplicando ancho por largo. Si el área es 40 m², el modelo es x(x + 3) = 40, que se puede escribir como x² + 3x − 40 = 0. La incógnita no es una etiqueta: representa una medida que debe permitir que la igualdad describa correctamente el jardín.",
+            "hints": [
+              "El área de un rectángulo se expresa como producto de sus lados.",
+              "Una solución algebraica debe revisarse para determinar si representa una medida válida."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_analogy_context",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Relaciona la situación con {concept}: ¿qué cantidad representa {variable_meaning} y qué igualdad describe el contexto? {guiding_question}",
+                "variables": [
+                  "concept",
+                  "variable_meaning",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "artifact_03_diagnostic",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "El ancho de un rectángulo mide x metros, su largo mide x + 3 metros y su área es 40 m². ¿Cuál es el planteamiento correcto para hallar x?",
+            "hints": [
+              "Usa la relación entre área y lados del rectángulo.",
+              "El planteamiento debe ser una ecuación, no solo una expresión."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Selecciona la ecuación que representa el área del rectángulo.",
+              "options": [
+                {
+                  "option_id": "diag_correct",
+                  "text": "x(x + 3) = 40",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: el área es el producto del ancho por el largo, y debe igualarse a 40 m².",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "diag_expression_only",
+                  "text": "x² + 3x − 40",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta expresión equivale al lado izquierdo una vez que se pasa 40 al mismo lado, pero no incluye el signo igual ni el cero. Una expresión cuadrática no es por sí sola una ecuación que se pueda resolver.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "diag_variable_label",
+                  "text": "x = 40",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La variable x representa el ancho, no el área ni un valor fijado por el enunciado. El área se modela con el producto de los lados.",
+                  "misconception_type": "VARIABLE_SINGLE_VALUE",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_diagnostic_feedback",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Elegiste {student_error}. Revisa qué representa {concept} y si tu planteamiento mantiene la igualdad: {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02_factoring",
+      "title": "Resolver por factoreo",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "quadratic_factoring",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "artifact_04_factoring_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve x² + 3x − 40 = 0 por factoreo. Busca dos números cuyo producto sea −40 y cuya suma sea 3: 8 y −5. Entonces (x + 8)(x − 5) = 0. Para que el producto sea cero, una de las expresiones debe ser cero: x + 8 = 0 o x − 5 = 0. Las raíces son x = −8 y x = 5. En el problema del jardín, x representa un ancho, así que x = 5 m es la solución contextual; x = −8 no es una medida válida.",
+            "hints": [
+              "Verifica tanto el producto como la suma de los números elegidos.",
+              "No toda raíz algebraica representa una medida válida en el contexto."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_factoring_check",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para aplicar {rule}, revisa si los números elegidos cumplen ambas condiciones: {guiding_question}. Después interpreta cada raíz según {concept}.",
+                "variables": [
+                  "rule",
+                  "guiding_question",
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "artifact_05_factoring_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Resuelve por factoreo y, si corresponde, interpreta las raíces: x² − x − 12 = 0.",
+            "hints": [
+              "Busca dos números cuyo producto sea −12 y cuya suma sea −1.",
+              "Comprueba sustituyendo cada raíz en la ecuación original."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_practice_factoring",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu resultado fue {student_error}. Para continuar, aplica {rule} y revisa esta pregunta: {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03_completing_square",
+      "title": "Resolver mediante completación de cuadrados",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "quadratic_completing_square",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "artifact_06_square_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve x² + 6x + 5 = 0 mediante completación de cuadrados. Pasa el término constante: x² + 6x = −5. La mitad de 6 es 3 y su cuadrado es 9; suma 9 a ambos lados: x² + 6x + 9 = 4. Escribe el trinomio como cuadrado: (x + 3)² = 4. Entonces x + 3 = 2 o x + 3 = −2; por tanto, x = −1 o x = −5. Ambas raíces satisfacen la ecuación original.",
+            "hints": [
+              "La misma cantidad que se suma a un lado debe sumarse al otro para conservar la igualdad.",
+              "Al extraer las posibilidades de un cuadrado, considera tanto el valor positivo como el negativo."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_square_balance",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Observamos que obtuviste {student_error}. En la completación, {rule}; ¿aplicaste el mismo cambio a ambos lados? {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04_general_formula",
+      "title": "Aplicar la fórmula general y elegir un método",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "quadratic_general_formula",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "artifact_07_formula_explanation",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Cuando una ecuación está en la forma ax² + bx + c = 0, con a distinto de 0, se pueden identificar sus coeficientes a, b y c y aplicar la fórmula general (fórmula binomial en la destreza curricular): x = (−b ± √(b² − 4ac)) / 2a. La fórmula permite resolver ecuaciones aunque no se encuentre fácilmente una factorización con números enteros. Antes de sustituir, ordena la ecuación e identifica los signos de cada coeficiente.",
+            "hints": [
+              "Compara la ecuación con ax² + bx + c = 0 antes de identificar a, b y c.",
+              "Sustituye los coeficientes incluyendo sus signos."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_formula_coefficients",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para usar {concept}, identifica {rule} en la ecuación ordenada. ¿Qué coeficientes y signos debes sustituir? {guiding_question}",
+                "variables": [
+                  "concept",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "artifact_08_formula_example",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Resuelve x² + 2x − 1 = 0 con la fórmula general. Los coeficientes son a = 1, b = 2 y c = −1. Sustituye: x = (−2 ± √(2² − 4(1)(−1))) / (2(1)) = (−2 ± √8) / 2. Como √8 = 2√2, las raíces son x = −1 + √2 y x = −1 − √2. Ninguna se descarta por el tipo de contexto, pues esta ecuación se presenta aquí como ejercicio algebraico.",
+            "hints": [
+              "El coeficiente c es −1; conserva ese signo al sustituir.",
+              "Simplifica la raíz y divide cada término del numerador para 2a."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_formula_solution",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Tu respuesta fue {student_error}. Revisa la sustitución de {concept} y confirma el signo de cada coeficiente: {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "artifact_09_method_practice",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Resuelve 2x² + 3x − 2 = 0. Puedes elegir factoreo o fórmula general. Explica qué método aplicaste y comprueba las raíces.",
+            "hints": [
+              "Si factorizas, comprueba que el producto de los factores reproduce los tres términos.",
+              "Si aplicas la fórmula general, identifica a = 2, b = 3 y c = −2."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_method_choice",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Elegiste {rule} para resolver {concept}. Si ese procedimiento se dificulta, considera otro método analítico: {guiding_question}",
+                "variables": [
+                  "rule",
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_05_formative_assessment",
+      "title": "Evaluar y aplicar las estrategias de resolución",
+      "node_type": "CHECKPOINT",
+      "bloom_level": "APPLY",
+      "concept_key": "quadratic_methods_application",
+      "mastery_threshold": 0.8,
+      "artifacts": [
+        {
+          "artifact_id": "artifact_10_assessment_formula",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Resuelve x² + 2x − 1 = 0. ¿Cuál opción presenta sus raíces?",
+            "hints": [
+              "Si no se puede factorizar fácilmente con enteros, puedes usar la fórmula general.",
+              "Las respuestas deben ser valores de x, no la expresión que aparece en la ecuación."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Selecciona el conjunto de raíces de x² + 2x − 1 = 0.",
+              "options": [
+                {
+                  "option_id": "assess_formula_correct",
+                  "text": "x = −1 + √2 y x = −1 − √2",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: al aplicar la fórmula general con a = 1, b = 2 y c = −1 se obtiene x = (−2 ± √8) / 2, equivalente a las dos raíces indicadas.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "assess_factoring_only",
+                  "text": "No se puede resolver porque no se factoriza con números enteros.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La dificultad para factorizar con enteros no significa que la ecuación no tenga solución. La fórmula general o la completación de cuadrados permiten continuar.",
+                  "misconception_type": "FACTORING_ONLY_METHOD",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "assess_expression_as_answer",
+                  "text": "x² + 2x − 1",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta opción repite una expresión de la ecuación, pero no presenta valores de x que hagan verdadera la igualdad. Resolver consiste en hallar las raíces.",
+                  "misconception_type": "EXPRESSION_AS_EQUATION",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_assessment_remediation",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Seleccionaste {student_error}. Recuerda que {rule}. ¿Qué método puedes aplicar para hallar las raíces de {concept}? {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "concept",
+                  "guiding_question"
+                ]
+              },
+              {
+                "template_id": "tpl_assessment_success",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "Correcto: aplicaste {rule} para resolver {concept}. Comprueba tus raíces sustituyéndolas en la ecuación original.",
+                "variables": [
+                  "rule",
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "artifact_11_assessment_context",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Un rectángulo tiene ancho x metros, largo x + 3 metros y área 40 m². Al plantear x(x + 3) = 40 y resolver, se obtienen x = 5 y x = −8. ¿Qué valor representa una solución válida para el ancho?",
+            "hints": [
+              "Una raíz debe satisfacer la ecuación y también tener sentido en el contexto.",
+              "Considera qué valores pueden representar una longitud."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Qué raíz es válida como ancho del rectángulo?",
+              "options": [
+                {
+                  "option_id": "assess_context_correct",
+                  "text": "x = 5 m",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: 5 es positivo y representa una longitud. Al usar x = 5, el largo es 8 m y el área es 40 m².",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "assess_context_negative",
+                  "text": "x = −8 m",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La raíz −8 satisface la ecuación algebraica, pero no puede representar el ancho de un rectángulo en este contexto. Es necesario interpretar la variable como una medida.",
+                  "misconception_type": "VARIABLE_SINGLE_VALUE",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "assess_context_both",
+                  "text": "x = 5 m y x = −8 m son anchos válidos.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Aunque ambas son raíces algebraicas, no ambas representan una medida válida del ancho. La interpretación contextual permite descartar el valor negativo.",
+                  "misconception_type": "VARIABLE_SINGLE_VALUE",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_context_validation",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Obtuviste {student_error}. Para validar la solución, interpreta qué representa {concept} y pregúntate: {guiding_question}",
+                "variables": [
+                  "student_error",
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01_foundations",
+      "target_node_id": "node_02_factoring",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_01_foundations",
+      "target_node_id": "node_03_completing_square",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02_factoring",
+      "target_node_id": "node_04_general_formula",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_03_completing_square",
+      "target_node_id": "node_04_general_formula",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_04_general_formula",
+      "target_node_id": "node_05_formative_assessment",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    }
+  ]
+}

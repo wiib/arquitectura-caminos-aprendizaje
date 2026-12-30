@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thesis.edu/schemas/feedback_reformulation_request.json",
+  "title": "FeedbackReformulationRequest",
+  "description": "Petición automática de la app del estudiante para que el servidor reformule la plantilla del docente cuando el modelo local no está disponible o su reformulación no se acepta (regla 7 de la enmienda de ADR-017). No admite identificadores del estudiante ni del teléfono.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["class_code", "teacher_message", "is_correct", "attempt_number"],
+  "properties": {
+    "class_code": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "template_id": { "type": ["string", "null"], "maxLength": 120 },
+    "teacher_message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "rule": { "type": ["string", "null"], "maxLength": 500 },
+    "correct_answer": { "type": ["string", "null"], "maxLength": 300 },
+    "is_correct": { "type": "boolean" },
+    "attempt_number": { "type": "integer", "minimum": 1, "maximum": 50 },
+    "target_tone": {
+      "type": "string",
+      "enum": ["ENCOURAGING", "SOCRATIC_CHALLENGE", "DIRECT_GUIDANCE"],
+      "default": "ENCOURAGING"
+    }
+  }
+}

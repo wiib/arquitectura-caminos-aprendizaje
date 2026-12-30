@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thesis.edu/schemas/skeleton_proposal.json",
+  "title": "SkeletonProposal",
+  "description": "Contrato de salida del LLM para proponer la estructura de un camino con etiquetas locales node_key y sin identificadores de servidor.",
+  "type": "object",
+  "required": ["title", "nodes", "edges"],
+  "properties": {
+    "title": { "type": "string", "minLength": 3 },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/ProposalNode" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ProposalEdge" }
+    }
+  },
+  "$defs": {
+    "ProposalArtifact": {
+      "type": "object",
+      "required": ["artifact_type", "purpose"],
+      "properties": {
+        "artifact_type": {
+          "type": "string",
+          "enum": [
+            "THEORETICAL_EXPLANATION",
+            "CONTEXTUAL_ANALOGY",
+            "WORKED_EXAMPLE",
+            "PRACTICE_EXERCISE",
+            "FORMATIVE_ASSESSMENT",
+            "VIDEO_LESSON"
+          ]
+        },
+        "purpose": { "type": "string", "minLength": 10 }
+      }
+    },
+    "ProposalNode": {
+      "type": "object",
+      "required": [
+        "node_key",
+        "title",
+        "node_type",
+        "bloom_level",
+        "concept_key",
+        "rationale",
+        "planned_artifacts"
+      ],
+      "properties": {
+        "node_key": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$" },
+        "title": { "type": "string", "minLength": 3 },
+        "node_type": { "type": "string", "enum": ["STANDARD", "REMEDIATION", "ACCELERATION", "CHECKPOINT"] },
+        "bloom_level": { "type": "string", "enum": ["REMEMBER", "UNDERSTAND", "APPLY", "ANALYZE", "EVALUATE", "CREATE"] },
+        "concept_key": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$" },
+        "mastery_threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0, "default": 0.7 },
+        "rationale": { "type": "string", "minLength": 10 },
+        "planned_artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/ProposalArtifact" }
+        }
+      }
+    },
+    "TriggerCondition": {
+      "type": "object",
+      "required": ["operator", "mastery_value"],
+      "properties": {
+        "operator": { "type": "string", "enum": ["LT", "LTE", "GT", "GTE", "EQ"] },
+        "mastery_value": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "ProposalEdge": {
+      "type": "object",
+      "required": ["source_node_key", "target_node_key", "edge_type"],
+      "properties": {
+        "source_node_key": { "type": "string", "minLength": 1 },
+        "target_node_key": { "type": "string", "minLength": 1 },
+        "edge_type": {
+          "type": "string",
+          "enum": ["PREREQUISITE", "REMEDIATION_BRANCH", "ACCELERATION_SHORTCUT"]
+        },
+        "trigger_condition": {
+          "default": null,
+          "anyOf": [
+            { "$ref": "#/$defs/TriggerCondition" },
+            { "type": "null" }
+          ]
+        }
+      }
+    }
+  }
+}

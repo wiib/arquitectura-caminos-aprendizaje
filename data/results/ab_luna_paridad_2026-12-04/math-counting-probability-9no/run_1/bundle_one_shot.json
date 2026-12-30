@@ -1,0 +1,653 @@
+{
+  "bundle_id": "7f2c9a61-4e83-4d1b-9a72-6c0e5f8b3a14",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Conteo y probabilidad con permutaciones y combinaciones",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_9NO",
+    "learning_objective": "Aplicar el principio de multiplicación, las permutaciones y las combinaciones para contar resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.3.10"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Estrategias para contar resultados",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "counting_methods",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Para contar resultados, identifica cómo se forma cada uno. El principio de multiplicación permite combinar etapas: si una elección se hace de 3 maneras y otra de 2, hay 3 × 2 = 6 resultados posibles cuando todas las opciones de una etapa pueden combinarse con las de la otra. En una permutación, el orden importa; en una combinación, no importa. El factorial de n, escrito n!, es el producto de los enteros positivos desde n hasta 1. El coeficiente binomial permite contar selecciones cuando el orden no importa. Para un experimento aleatorio con resultados igualmente posibles, la probabilidad de un evento es el número de resultados favorables dividido para el número total de resultados posibles.",
+            "hints": [
+              "Antes de contar, pregúntate si cambiar el orden produce un resultado diferente.",
+              "Si el experimento tiene varias etapas, cuenta las opciones disponibles en cada una."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Si una elección tiene 3 opciones y otra tiene 2, y todas se pueden combinar, ¿cuántos resultados distintos hay?",
+              "options": [
+                {
+                  "option_id": "opt_01_01",
+                  "text": "6 resultados",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: el principio de multiplicación indica que 3 × 2 = 6.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01_02",
+                  "text": "5 resultados",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Sumar las cantidades no cuenta las combinaciones entre las etapas; cada opción de la primera etapa puede combinarse con cada opción de la segunda.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01_03",
+                  "text": "9 resultados",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Elevar al cuadrado una de las cantidades no representa las dos etapas con distinto número de opciones; se debe multiplicar 3 por 2.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_01_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para aplicar {concept}, identifica primero las etapas. ¿Qué pregunta te ayuda a decidir si el orden importa: {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_02",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Imagina que eliges una merienda con una bebida y una fruta. Si hay 3 bebidas y 2 frutas, cada bebida puede combinarse con cada fruta: hay 3 × 2 = 6 meriendas posibles. Es parecido a recorrer una tabla con 3 filas y 2 columnas. En cambio, al formar un equipo de dos personas sin cargos, cambiar el orden en que nombras a sus integrantes no crea un equipo diferente: esa selección se cuenta como combinación.",
+            "hints": [
+              "Dibuja una fila por cada bebida y una columna por cada fruta.",
+              "Compara si nombrar primero a una persona u otra cambia el equipo."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Con 3 bebidas y 2 frutas, si cada bebida puede combinarse con cada fruta, ¿cuántas meriendas distintas se forman?",
+              "options": [
+                {
+                  "option_id": "opt_01_04",
+                  "text": "6 meriendas",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: cada una de las 3 bebidas se combina con las 2 frutas, por lo que 3 × 2 = 6.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01_05",
+                  "text": "5 meriendas",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Sumar las opciones cuenta las alternativas por separado, pero no las combinaciones entre bebida y fruta.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_01_06",
+                  "text": "3 meriendas",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Contar solo las bebidas omite que cada bebida puede combinarse con cualquiera de las dos frutas.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_01_02",
+                "feedback_category": "GENERAL_ENCOURAGEMENT",
+                "raw_template_text": "Relaciona la situación con {concept}: imagina cada elección y explica si el orden modifica el resultado.",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Aplicar permutaciones y combinaciones",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "permutations_combinations",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Ejemplo: de 4 estudiantes se elige una persona para presidir y otra para ser secretaria. Como los cargos son distintos, el orden importa: hay 4 opciones para la presidencia y 3 para la secretaría, es decir, 4 × 3 = 12 asignaciones. Si, en cambio, se elige un equipo de 2 estudiantes sin cargos, el orden no importa y hay 4! / (2! × 2!) = 6 equipos. La decisión clave es si intercambiar a las dos personas produce un resultado diferente.",
+            "hints": [
+              "Identifica si hay cargos diferentes antes de decidir cómo contar.",
+              "Para la selección sin cargos, cada pareja se cuenta una sola vez."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Al elegir dos estudiantes de entre cuatro para formar un equipo sin cargos, ¿cuántos equipos distintos se pueden formar?",
+              "options": [
+                {
+                  "option_id": "opt_02_01",
+                  "text": "6 equipos",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: como el orden no importa, se cuentan combinaciones de 2 entre 4; hay 4! / (2! × 2!) = 6.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02_02",
+                  "text": "12 equipos",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este conteo considera distintos los dos órdenes de cada pareja, aunque en un equipo sin cargos intercambiar a sus integrantes no produce otro equipo.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02_03",
+                  "text": "16 equipos",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado permite elegir dos veces a una misma persona; un equipo de dos estudiantes debe estar formado por dos personas distintas.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_02_01",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Revisa si consideraste {student_error}. En este problema, aplicar {rule} depende de responder: {guiding_question}.",
+                "variables": [
+                  "student_error",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "En una cafetería se puede elegir una bebida entre 3 opciones y una fruta entre 2 opciones. Calcula cuántas meriendas distintas se pueden formar. Luego explica por qué el principio de multiplicación es adecuado: cada bebida puede combinarse con cada fruta.",
+            "hints": [
+              "Cuenta las opciones de cada etapa.",
+              "Multiplica las opciones cuando cada alternativa de una etapa puede combinarse con todas las de la otra."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuántas meriendas distintas se forman al elegir una de 3 bebidas y una de 2 frutas, si todas las combinaciones son posibles?",
+              "options": [
+                {
+                  "option_id": "opt_02_04",
+                  "text": "6 meriendas",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: hay 3 opciones de bebida para cada una de las 2 opciones de fruta, así que 3 × 2 = 6.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02_05",
+                  "text": "5 meriendas",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La suma cuenta las opciones de cada categoría por separado y no las posibles parejas bebida-fruta.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_02_06",
+                  "text": "9 meriendas",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Usar 3 × 3 no representa las opciones disponibles en ambas etapas; la segunda etapa tiene 2 frutas, no 3.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_02_02",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Si obtuviste {student_error}, vuelve a contar las opciones de cada etapa. ¿Se cumple {rule} en esta situación?",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Comprobar la selección sin orden",
+      "node_type": "CHECKPOINT",
+      "bloom_level": "APPLY",
+      "concept_key": "combination_counting_checkpoint",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_01",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Resuelve la pregunta e identifica si intercambiar a las personas seleccionadas produce un equipo diferente. El resultado permitirá decidir si necesitas un refuerzo sobre el orden y la repetición.",
+            "hints": [
+              "En un equipo sin cargos, el orden de nombrar a sus integrantes no cambia el resultado.",
+              "Puedes usar el coeficiente binomial para contar selecciones de 2 elementos entre 4."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuántos equipos distintos de 2 estudiantes se pueden formar al elegir entre 4, si no hay cargos y el orden no importa?",
+              "options": [
+                {
+                  "option_id": "opt_03_01",
+                  "text": "6 equipos",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Se cuentan selecciones sin importar el orden: 4! / (2! × 2!) = 6.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03_02",
+                  "text": "12 equipos",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado cuenta cada pareja dos veces, una por cada orden de selección. El orden no importa para formar un equipo sin cargos.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_03_03",
+                  "text": "10 equipos",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este conteo permite repetir a una persona al formar la pareja, aunque se eligen dos estudiantes distintos y no se puede seleccionar dos veces a la misma persona.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_03_01",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Tu respuesta puede reflejar {student_error}. Revisa {rule}: ¿cuándo dos selecciones representan el mismo equipo?",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_03_02",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "¡Bien! Aplicaste {concept} al reconocer que el orden no cambia la selección.",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Reforzar el conteo de selecciones",
+      "node_type": "REMEDIATION",
+      "bloom_level": "APPLY",
+      "concept_key": "remediation_order_repetition",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Cuando se forma un grupo sin cargos, las mismas personas en distinto orden constituyen una sola selección. Para contar, evita considerar como resultados diferentes las distintas maneras de nombrar al mismo grupo. Comprueba también si se permite elegir un elemento más de una vez: al formar un equipo de estudiantes, cada estudiante puede incluirse una sola vez. Decide estas dos condiciones antes de calcular.",
+            "hints": [
+              "Compara el grupo formado por Ana y Luis con el formado por Luis y Ana.",
+              "Pregúntate si una misma persona podría ocupar dos lugares en el grupo."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Si un equipo se forma con Ana y Luis y no tiene cargos, ¿el equipo Ana-Luis es distinto del equipo Luis-Ana?",
+              "options": [
+                {
+                  "option_id": "opt_04_01",
+                  "text": "No, es el mismo equipo porque el orden no importa.",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: sin cargos, intercambiar el orden de los nombres no cambia qué personas integran el equipo.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04_02",
+                  "text": "Sí, son dos equipos diferentes porque las personas se nombran en distinto orden.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se está contando el orden como si cambiara el grupo, aunque un equipo sin cargos queda definido por sus integrantes.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04_03",
+                  "text": "Sí, porque una persona puede contarse dos veces al formar el equipo.",
+                  "is_correct": false,
+                  "pedagogical_explanation": "La repetición de una persona no convierte una selección en otro equipo; cada integrante se incluye una sola vez.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_04_01",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Para revisar {concept}, identifica {student_error} y aplica esta regla: {rule}. ¿Qué pregunta te permite comprobarlo: {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "student_error",
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "De 5 estudiantes se elige un equipo de 2, sin cargos y sin repetir personas. Calcula cuántos equipos pueden formarse. Después explica por qué el equipo formado por Ana y Luis no se cuenta aparte del equipo formado por Luis y Ana.",
+            "hints": [
+              "Determina si el orden importa y si se permite repetir.",
+              "Usa el coeficiente binomial para contar las selecciones de 2 entre 5."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuántos equipos de 2 estudiantes pueden formarse al elegir entre 5, si no hay cargos y no se repiten personas?",
+              "options": [
+                {
+                  "option_id": "opt_04_04",
+                  "text": "10 equipos",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto: las selecciones son combinaciones de 2 entre 5, y 5! / (2! × 3!) = 10.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04_05",
+                  "text": "20 equipos",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este conteo distingue el orden de los dos integrantes y cuenta dos veces cada equipo sin cargos.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_04_06",
+                  "text": "15 equipos",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado incluye selecciones repetidas de una misma persona, aunque la consigna indica que no se repiten integrantes.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_04_02",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Antes de recalcular, considera {rule}. ¿Qué cambia en tu conteo si atiendes a {guiding_question}?",
+                "variables": [
+                  "rule",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_05",
+      "title": "Aplicar conteo al cálculo de probabilidades",
+      "node_type": "ACCELERATION",
+      "bloom_level": "APPLY",
+      "concept_key": "probability_using_combinations",
+      "mastery_threshold": 0.8,
+      "artifacts": [
+        {
+          "artifact_id": "art_05_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "En una caja hay cuatro tarjetas distintas: A, B, C y D. Se extraen dos sin reemplazo y se considera que el orden no importa. Hay 4! / (2! × 2!) = 6 pares posibles: AB, AC, AD, BC, BD y CD. Para que el par incluya A, los resultados favorables son AB, AC y AD: hay 3. Como los seis pares son igualmente posibles, la probabilidad es 3/6 = 1/2.",
+            "hints": [
+              "Cuenta primero todos los pares posibles sin considerar el orden.",
+              "Enumera después solo los pares que cumplen la condición del evento."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "En el ejemplo, ¿cuál es la probabilidad de obtener un par que incluya la tarjeta A?",
+              "options": [
+                {
+                  "option_id": "opt_05_01",
+                  "text": "1/2",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Hay 6 pares posibles y 3 favorables, así que la probabilidad es 3/6 = 1/2.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05_02",
+                  "text": "1/4",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se está usando el número de tarjetas individuales como total, en lugar del número de pares posibles al extraer dos tarjetas.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05_03",
+                  "text": "3/4",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se divide el número favorable entre el número de tarjetas, no entre los 6 pares posibles del experimento.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_05_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Para calcular la probabilidad de {concept}, identifica los resultados favorables y totales. ¿Qué te indica {guiding_question}?",
+                "variables": [
+                  "concept",
+                  "guiding_question"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_05_02",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Aplica el conteo de combinaciones para determinar el espacio muestral y los resultados favorables del experimento. Recuerda que se extraen dos tarjetas sin reemplazo y que el orden no importa.",
+            "hints": [
+              "Como se extraen dos tarjetas sin reemplazo, no se repiten tarjetas.",
+              "Como el orden no importa, cuenta cada par una sola vez."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "Se eligen 2 tarjetas sin reemplazo entre A, B, C y D, y el orden no importa. ¿Cuál es la probabilidad de que el par incluya A?",
+              "options": [
+                {
+                  "option_id": "opt_05_04",
+                  "text": "1/2",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Correcto. Hay 6 pares posibles y 3 favorables (AB, AC y AD), así que la probabilidad es 3/6 = 1/2.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05_05",
+                  "text": "1/4",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Se toma el número de tarjetas individuales como total, en vez de contar todos los pares posibles al extraer dos tarjetas.",
+                  "misconception_type": "ORDER_ERROR",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_05_06",
+                  "text": "3/10",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Este resultado no corresponde al espacio muestral indicado: hay 6 pares distintos sin reemplazo y 3 pares favorables.",
+                  "misconception_type": "REPETITION_ERROR",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_05_02",
+                "feedback_category": "MISCONCEPTION_REMEDIATION",
+                "raw_template_text": "Revisa si consideraste {student_error}. Para aplicar {rule}, compara el número de resultados favorables con el total de resultados posibles.",
+                "variables": [
+                  "student_error",
+                  "rule"
+                ]
+              },
+              {
+                "template_id": "tpl_05_03",
+                "feedback_category": "CORRECT_REINFORCEMENT",
+                "raw_template_text": "¡Correcto! Usaste {concept} para contar los resultados y calcular la probabilidad.",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_03",
+      "target_node_id": "node_04",
+      "edge_type": "REMEDIATION_BRANCH",
+      "trigger_condition": {
+        "operator": "LT",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_03",
+      "target_node_id": "node_05",
+      "edge_type": "ACCELERATION_SHORTCUT",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    },
+    {
+      "source_node_id": "node_04",
+      "target_node_id": "node_05",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": {
+        "operator": "GTE",
+        "mastery_value": 0.7
+      }
+    }
+  ]
+}

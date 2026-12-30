@@ -1,0 +1,32 @@
+@startuml 01_c4_context_system
+!include <C4/C4_Context>
+
+LAYOUT_WITH_LEGEND()
+skinparam linetype polyline
+skinparam ranksep 70
+skinparam nodesep 60
+
+title Diagrama de Contexto del Sistema (C4 - Nivel 1)
+
+Person(docente, "Docente STEM", "Docente de EGB Superior. Configura, revisa y aprueba caminos y artefactos educativos sin conocimientos de prompt engineering.")
+Person(estudiante, "Estudiante EGB Superior", "Estudiante de 12 a 15 años en entornos rurales o con recursos limitados. Aprende en su móvil, también sin conexión.")
+
+System(sistema_educativo, "Plataforma de Caminos de Aprendizaje Adaptativos", "Genera caminos de aprendizaje revisados por el docente en la nube y los entrega como experiencias offline-first en dispositivos móviles.")
+
+System_Ext(flow_tool, "Herramienta de Video Manual (Google Flow)", "Usada por el docente fuera del sistema; el sistema solo entrega guion, pasos y prompts.")
+System_Ext(llm_back, "Servidor de Modelos del Backend Propio (BACK)", "Modelo abierto auto-hospedado (Ollama / vLLM / llama.cpp server), accesible por internet. Opcional; se usa antes que la nube comercial.")
+System_Ext(llm_cloud, "Proveedores de IA en la Nube", "Modelos comerciales (DeepSeek, OpenAI, Gemini) elegidos del catálogo de modelos: texto estructurado e imágenes a pedido del docente.")
+System_Ext(curriculo_nacional, "Repositorio Curricular Nacional STEM", "Documentos y estándares curriculares oficiales de EGB Superior para anclaje RAG.")
+
+Rel_D(docente, sistema_educativo, "Define objetivos; revisa planes y borradores; sube material propio; consulta analíticas", "HTTPS / Portal web")
+Rel_D(estudiante, sistema_educativo, "Aprende con los bundles instalados; sincroniza telemetría y bundles al recuperar internet", "App local / HTTPS asíncrono")
+Rel_L(docente, flow_tool, "Produce videos con la guía provista", "Manual")
+
+Rel_D(sistema_educativo, llm_back, "Generación y retroalimentación antes de escalar a la nube", "HTTPS / JSON")
+Rel_D(sistema_educativo, llm_cloud, "Generación estructurada e imágenes", "HTTPS / JSON")
+Rel_D(sistema_educativo, curriculo_nacional, "Recupera estándares y fragmentos verificados (RAG)", "Búsqueda semántica")
+
+Lay_R(llm_back, llm_cloud)
+Lay_R(llm_cloud, curriculo_nacional)
+
+@enduml

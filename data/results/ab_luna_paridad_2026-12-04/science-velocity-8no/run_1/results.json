@@ -1,0 +1,1219 @@
+{
+  "run_id": "run_1",
+  "started_at": "2026-12-05T05:16:50.244318+00:00",
+  "config": {
+    "objective_id": "science-velocity-8no",
+    "objective": "Analizar la velocidad de un objeto según su dirección y rapidez, e inferir sus características a partir del desplazamiento y de gráficas de posición-tiempo.",
+    "subject": "NATURAL_SCIENCES",
+    "grade_level": "EGB_SUPERIOR_8VO",
+    "bloom_target": "ANALYZE",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 1,
+    "cache_state": "cold_expected",
+    "arm_order": "skeleton_first",
+    "arms": "both",
+    "code": {
+      "commit": "01f9abfa1edfa029f783510da708346c27b390dc",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v2"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v2",
+        "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      },
+      "cloud.feedback_reformulation": {
+        "prompt_id": "cloud.feedback_reformulation",
+        "prompt_version": "feedback-reformulation-v1",
+        "prompt_sha256": "277d3b66f44bef05dd2cee9adf7eebcc715ad3dd734a5bf2eeefb64f3cef8a05"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 1,
+    "fragments": [
+      {
+        "curriculum_standard_code": "CN.4.3.3",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 207. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.7597,
+        "documented_misconceptions": [
+          {
+            "type": "POSITION_VELOCITY_UNDISCRIMINATED",
+            "description": "No distinguir posición de velocidad: suponer que dos objetos que están en el mismo lugar tienen la misma velocidad.",
+            "source": "Hestenes, Wells & Swackhamer (1992), Force Concept Inventory, The Physics Teacher 30, tabla II (K1). https://davidhestenes.net/modeling/R&E/FCI.PDF"
+          },
+          {
+            "type": "VELOCITY_ACCELERATION_UNDISCRIMINATED",
+            "description": "No distinguir velocidad de aceleración: suponer que un objeto rápido está acelerando o que uno con velocidad cero no acelera.",
+            "source": "Hestenes, Wells & Swackhamer (1992), tabla II (K2). https://davidhestenes.net/modeling/R&E/FCI.PDF"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.3.3: Analizar y describir la velocidad de un objeto con referencia a su dirección y rapidez, e inferir las características de la velocidad."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 7107,
+    "prompt": {
+      "message_count": 4,
+      "characters": 7394,
+      "sha256": "8544353b0029c6df0be58751d7d08d8e6e7999bc9e7579fcdd3fcdda3c741508"
+    },
+    "metrics": {
+      "total_tokens_consumed": 3259,
+      "prompt_tokens": 1934,
+      "completion_tokens": 1325,
+      "reasoning_tokens": 449,
+      "text_completion_tokens": 876,
+      "estimated_cost_usd": 0.000682,
+      "total_generation_time_ms": 7079,
+      "cache_hit_tokens": 1931,
+      "cache_miss_tokens": 3,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1325,
+      "validation_warnings": [
+        "El nodo 'Lectura de gráficas posición-tiempo' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Inferencia de la velocidad a partir del desplazamiento y las gráficas' (node_04) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 7082
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "2f62c40f-c968-40a2-98a0-f4274a5d2d3b",
+      "title": "Analizar la velocidad mediante desplazamientos y gráficas posición-tiempo",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 8,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Posición y desplazamiento",
+          "node_type": "STANDARD",
+          "bloom_level": "REMEMBER",
+          "concept_key": "posicion_y_desplazamiento",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Relacionar posición y desplazamiento con recorridos conocidos por los estudiantes."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar la identificación de la posición inicial, la final y el desplazamiento."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Rapidez, dirección y velocidad",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "rapidez_direccion_velocidad",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Explicar cómo la rapidez y la dirección caracterizan la velocidad de un objeto."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la descripción de velocidades a partir de rapidez y dirección."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Lectura de gráficas posición-tiempo",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "lectura_graficas_posicion_tiempo",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Mostrar cómo extraer datos de posición y tiempo de una gráfica."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Aplicar la lectura de gráficas para describir cambios de posición."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Inferencia de la velocidad a partir del desplazamiento y las gráficas",
+          "node_type": "STANDARD",
+          "bloom_level": "ANALYZE",
+          "concept_key": "inferencia_velocidad_desde_graficas",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Analizar casos y gráficas para inferir la rapidez y la dirección del movimiento."
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Evaluar la inferencia de características de la velocidad a partir de desplazamientos y gráficas."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "CN.4.3.3"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 7107,
+      "prompt": {
+        "message_count": 4,
+        "characters": 7394,
+        "sha256": "8544353b0029c6df0be58751d7d08d8e6e7999bc9e7579fcdd3fcdda3c741508"
+      },
+      "metrics": {
+        "total_tokens_consumed": 3259,
+        "prompt_tokens": 1934,
+        "completion_tokens": 1325,
+        "reasoning_tokens": 449,
+        "text_completion_tokens": 876,
+        "estimated_cost_usd": 0.000682,
+        "total_generation_time_ms": 7079,
+        "cache_hit_tokens": 1931,
+        "cache_miss_tokens": 3,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1325,
+        "validation_warnings": [
+          "El nodo 'Lectura de gráficas posición-tiempo' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Inferencia de la velocidad a partir del desplazamiento y las gráficas' (node_04) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 7082
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "2f62c40f-c968-40a2-98a0-f4274a5d2d3b",
+        "title": "Analizar la velocidad mediante desplazamientos y gráficas posición-tiempo",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 8,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Posición y desplazamiento",
+            "node_type": "STANDARD",
+            "bloom_level": "REMEMBER",
+            "concept_key": "posicion_y_desplazamiento",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Relacionar posición y desplazamiento con recorridos conocidos por los estudiantes."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar la identificación de la posición inicial, la final y el desplazamiento."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Rapidez, dirección y velocidad",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "rapidez_direccion_velocidad",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Explicar cómo la rapidez y la dirección caracterizan la velocidad de un objeto."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la descripción de velocidades a partir de rapidez y dirección."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Lectura de gráficas posición-tiempo",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "lectura_graficas_posicion_tiempo",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Mostrar cómo extraer datos de posición y tiempo de una gráfica."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Aplicar la lectura de gráficas para describir cambios de posición."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Inferencia de la velocidad a partir del desplazamiento y las gráficas",
+            "node_type": "STANDARD",
+            "bloom_level": "ANALYZE",
+            "concept_key": "inferencia_velocidad_desde_graficas",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Analizar casos y gráficas para inferir la rapidez y la dirección del movimiento."
+              },
+              {
+                "artifact_id": "art_04_02",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Evaluar la inferencia de características de la velocidad a partir de desplazamientos y gráficas."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "CN.4.3.3"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 24734,
+      "job_id": "0ff2aed2-0b59-44dc-a805-c30b269374f9",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 12056,
+        "completion_tokens": 3825,
+        "reasoning_tokens": 1712,
+        "text_completion_tokens": 2113,
+        "total_tokens": 15881,
+        "total_generation_time_ms": 24695,
+        "estimated_cost_usd": 0.003118,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 12056
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 5443,
+          "prompt": {
+            "message_count": 4,
+            "characters": 10814,
+            "sha256": "598433fcaeed67999932fadddf1c39b6b83d9a284024b8e7e40dbfd4cc6b2ed2"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3587,
+            "prompt_tokens": 2750,
+            "completion_tokens": 837,
+            "reasoning_tokens": 372,
+            "text_completion_tokens": 465,
+            "estimated_cost_usd": 0.000693,
+            "total_generation_time_ms": 5437,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2750,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 837,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 5437
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 4811,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11460,
+            "sha256": "a7a01b6395e1831094b7674cd04ad44792488c97a6803326d780cf3142eb9fd8"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3490,
+            "prompt_tokens": 2910,
+            "completion_tokens": 580,
+            "reasoning_tokens": 252,
+            "text_completion_tokens": 328,
+            "estimated_cost_usd": 0.000581,
+            "total_generation_time_ms": 4805,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2910,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 580,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 4806
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "posicion_y_desplazamiento"
+            ],
+            "misconceptions": [
+              "INITIAL_FINAL_POSITION_REVERSED",
+              "DISPLACEMENT_CONFUSED_WITH_PATH"
+            ],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 499
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02"
+          ],
+          "wall_ms": 5472,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11802,
+            "sha256": "2582f8c125259f2b7ccb967b13199ef8e4f493b9ef09b82a60ef71e9ee8d8dd4"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3850,
+            "prompt_tokens": 3003,
+            "completion_tokens": 847,
+            "reasoning_tokens": 427,
+            "text_completion_tokens": 420,
+            "estimated_cost_usd": 0.000724,
+            "total_generation_time_ms": 5466,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3003,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 847,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 5467
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "posicion_y_desplazamiento",
+              "rapidez_direccion_velocidad"
+            ],
+            "misconceptions": [
+              "INITIAL_FINAL_POSITION_REVERSED",
+              "DISPLACEMENT_CONFUSED_WITH_PATH"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 713
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01",
+            "art_04_02"
+          ],
+          "wall_ms": 8993,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12991,
+            "sha256": "e3d72d45cd3df5cabb95f58809ff90d617a152eee6b448f8ca0367dd981bbf77"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4954,
+            "prompt_tokens": 3393,
+            "completion_tokens": 1561,
+            "reasoning_tokens": 661,
+            "text_completion_tokens": 900,
+            "estimated_cost_usd": 0.00112,
+            "total_generation_time_ms": 8987,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3393,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1561,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 8987
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "posicion_y_desplazamiento",
+              "rapidez_direccion_velocidad",
+              "lectura_graficas_posicion_tiempo"
+            ],
+            "misconceptions": [
+              "INITIAL_FINAL_POSITION_REVERSED",
+              "DISPLACEMENT_CONFUSED_WITH_PATH"
+            ],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 828
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "f7618251-3dbc-4da4-ba87-f3618aaaec51",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "2f62c40f-c968-40a2-98a0-f4274a5d2d3b",
+        "bundle": {
+          "bundle_id": "fa2d3549-3011-4478-a3ad-cf4ed9df2c72",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 8,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 482,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Posición y desplazamiento",
+              "bloom_level": "REMEMBER",
+              "concept_key": "posicion_y_desplazamiento",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 333
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 97
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Rapidez, dirección y velocidad",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "rapidez_direccion_velocidad",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 414
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 228
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Lectura de gráficas posición-tiempo",
+              "bloom_level": "APPLY",
+              "concept_key": "lectura_graficas_posicion_tiempo",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 427
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 339
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Inferencia de la velocidad a partir del desplazamiento y las gráficas",
+              "bloom_level": "ANALYZE",
+              "concept_key": "inferencia_velocidad_desde_graficas",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 412
+                },
+                {
+                  "artifact_id": "art_04_02",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 226
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 28,
+          "mean_jaccard": 0.1831,
+          "max_jaccard": 0.5652,
+          "pairs_over_0_5": 1,
+          "pairs_over_0_5_rate": 0.0357,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina el recorrido desde la entrada de tu escuela hasta la biblioteca. La posición indica dónde estás: al comenzar, estás en la entrada; al terminar, estás en la biblioteca. El desplazamiento describe el cambio entre esas dos posiciones: desde la entrada hasta la biblioteca. No depende de cada paso que diste durante el recorrido."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "FORMATIVE_ASSESSMENT",
+            "excerpt": "Identifica la posición inicial, la posición final y el desplazamiento en una situación cotidiana."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "La rapidez indica qué tan rápido se mueve un objeto. Para describir su velocidad también se necesita indicar la dirección del movimiento. Por eso, dos objetos pueden tener la misma rapidez y velocidades diferentes si se desplazan en direcciones distintas. Por ejemplo, si dos ciclistas avanzan a 4 m/s, pero uno va hacia el este y el otro hacia el oeste, sus rapideces son iguales y sus velocidades son diferentes."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 2,
+        "status": "APPROVED",
+        "published_sha256": "c680fb782477b01c87772f20627e42b606579b023016f9bceafa35e2881db0d6"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 24536,
+    "prompt": {
+      "message_count": 4,
+      "characters": 10654,
+      "sha256": "954c9e2d331e4bc0a35bc2c433f5f7b120ec7d89d009aca9fa7b807c2c1c8263"
+    },
+    "metrics": {
+      "total_tokens_consumed": 7077,
+      "prompt_tokens": 2850,
+      "completion_tokens": 4227,
+      "reasoning_tokens": 1363,
+      "text_completion_tokens": 2864,
+      "estimated_cost_usd": 0.002142,
+      "total_generation_time_ms": 24529,
+      "cache_hit_tokens": 2847,
+      "cache_miss_tokens": 3,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v2",
+      "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 4227,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 24531
+        }
+      ],
+      "failed_attempts": []
+    },
+    "bundle": {
+      "bundle_id": "b7f41a92-6c3d-4e8f-9a21-5d0c8b2e7f63",
+      "version": 1,
+      "node_count": 5,
+      "edge_count": 4,
+      "artifact_count": 5,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 395,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Distinguir posición y velocidad",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "posicion_y_velocidad",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 424
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Representar dirección y rapidez con una analogía",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "direccion_y_rapidez",
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 431
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Inferir velocidad a partir del desplazamiento y una gráfica",
+          "bloom_level": "APPLY",
+          "concept_key": "desplazamiento_grafica_posicion_tiempo",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 597
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Practicar el análisis de una representación posición-tiempo",
+          "bloom_level": "ANALYZE",
+          "concept_key": "comparacion_de_velocidades",
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 435
+            }
+          ]
+        },
+        {
+          "node_id": "node_05",
+          "title": "Comprobar y corregir la interpretación de una gráfica",
+          "bloom_level": "ANALYZE",
+          "concept_key": "diagnostico_velocidad_grafica",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 265
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_04",
+          "target": "node_05",
+          "type": "PREREQUISITE"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 10,
+      "mean_jaccard": 0.1921,
+      "max_jaccard": 0.2895,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01",
+        "artifact_id": "art_01_01",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "La posición indica dónde está un objeto respecto de una referencia. La velocidad describe cómo cambia su posición e incluye dirección y rapidez. Por eso, dos objetos pueden estar en el mismo lugar en un instante y, sin embargo, tener velocidades distintas: uno puede moverse hacia la derecha y otro hacia la izquierda. Para describir el movimiento, compara posiciones en distintos instantes y señala la dirección del cambio."
+      },
+      {
+        "node_id": "node_02",
+        "artifact_id": "art_02_01",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina dos estudiantes que caminan sobre un pasillo recto marcado con posiciones. Ambos llegan a la marca 6, pero uno avanzó desde la marca 0 y el otro llegó desde la marca 12. En ese instante comparten posición, pero sus direcciones de movimiento son opuestas. Si recorrieron distancias iguales durante el mismo tiempo, también tienen igual rapidez. La dirección y la rapidez juntas permiten describir y comparar sus velocidades."
+      },
+      {
+        "node_id": "node_03",
+        "artifact_id": "art_03_01",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "En una gráfica posición-tiempo, el eje horizontal representa el tiempo y el vertical la posición. Considera un objeto A con posiciones 0 m, 2 m, 4 m y 6 m en los tiempos 0 s, 1 s, 2 s y 3 s. Su desplazamiento entre el inicio y el final es de 6 m hacia la posición creciente. En cada intervalo de un segundo cambia 2 m de posición. Un objeto B pasa de 12 m a 6 m en esos mismos 3 s, también con cambios de 2 m por segundo, pero hacia posiciones menores. Al final ambos están en 6 m: tienen la misma posición en ese instante, pero direcciones opuestas y la misma rapidez en el intervalo considerado."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 19140,
+      "prompt_tokens": 13990,
+      "completion_tokens": 5150,
+      "reasoning_tokens": 2161,
+      "cost_usd": 0.0038,
+      "cost_breakdown": {
+        "prompt_usd": 0.001225,
+        "completion_usd": 0.002575,
+        "total_usd": 0.0038,
+        "output_share": 0.6776
+      },
+      "generation_ms": 31774,
+      "wall_ms": 31841,
+      "attempts": 5,
+      "path_first_pass": true,
+      "cache_hit_tokens": 1931,
+      "cache_miss_tokens": 12059,
+      "node_count": 4,
+      "artifact_count": 8,
+      "words": 482,
+      "words_per_artifact": 60.2,
+      "cost_per_artifact": 0.000475,
+      "cost_per_1k_words": 0.007884,
+      "avg_node_ms": 6173.8,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 7107,
+      "slowest_node_ms": 8993
+    },
+    "one_shot": {
+      "tokens": 7077,
+      "prompt_tokens": 2850,
+      "completion_tokens": 4227,
+      "reasoning_tokens": 1363,
+      "cost_usd": 0.002142,
+      "cost_breakdown": {
+        "prompt_usd": 2.9e-05,
+        "completion_usd": 0.002113,
+        "total_usd": 0.002142,
+        "output_share": 0.9866
+      },
+      "generation_ms": 24529,
+      "wall_ms": 24536,
+      "attempts": 1,
+      "path_first_pass": true,
+      "cache_hit_tokens": 2847,
+      "cache_miss_tokens": 3,
+      "node_count": 5,
+      "artifact_count": 5,
+      "words": 395,
+      "words_per_artifact": 79.0,
+      "cost_per_artifact": 0.000428,
+      "cost_per_1k_words": 0.005423
+    },
+    "ratios": {
+      "tokens": 2.7045,
+      "cost_usd": 1.774,
+      "generation_ms": 1.2954,
+      "wall_ms": 1.2977,
+      "cost_per_1k_words": 1.4538,
+      "cost_per_artifact": 1.1098
+    }
+  },
+  "finished_at": "2026-12-05T05:17:46.661903+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "9c9d996b1183406fce1b503b3f2668f0c72eea4b63bd4d39b00c56e51ce24dc8"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "9f2e1bd8f6163c0a92327c4a599e8c3598ffbf1890582edb7bf03f674688612a"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "84a6279a8f8b33ba003c2fba6b212a63d29a5ca79b78f126d2be4924b7ae1352"
+    }
+  }
+}

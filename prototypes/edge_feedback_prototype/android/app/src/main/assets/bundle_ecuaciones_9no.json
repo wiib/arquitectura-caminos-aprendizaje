@@ -1,0 +1,252 @@
+{
+  "bundle_id": "6f1d2b8e-4c3a-4e7b-9a51-2d9c0e7f1a01",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Ecuaciones de primer grado con una incógnita en Q",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_9NO",
+    "learning_objective": "Resolver problemas cotidianos mediante ecuaciones lineales aplicando las propiedades de la igualdad.",
+    "bloom_target": "APPLY",
+    "rag_source_references": ["MINEDUC-M.4.1.20"]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01_concept",
+      "title": "Balanza e igualdad",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "eq_linear_balance",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_intro",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "origin": "AI_GENERATED",
+          "content_payload": {
+            "text_content": "Una ecuación es una igualdad entre dos expresiones, como una balanza en equilibrio. Si quitas o agregas algo en un plato, debes hacer lo mismo en el otro para que la balanza no se incline.",
+            "rich_content": {
+              "kind": "CARTESIAN_PLOT",
+              "spec_version": 1,
+              "x_min": -10,
+              "x_max": 10,
+              "y_min": -10,
+              "y_max": 10,
+              "x_label": "x",
+              "y_label": "y",
+              "series": [
+                {
+                  "label": "recta base",
+                  "slope": 2,
+                  "intercept": 1
+                }
+              ],
+              "interactive": true,
+              "accessibility": {
+                "alt_text": "Gráfica cartesiana de la recta y = 2x + 1 sobre los ejes x e y, entre -10 y 10.",
+                "long_description": "Una recta con pendiente 2 e intersección 1: por cada unidad que avanza en x, y aumenta 2. Mueve los controles para ver cómo cambia la inclinación y el punto de corte con el eje y."
+              }
+            }
+          }
+        },
+        {
+          "artifact_id": "art_01_quiz",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "origin": "AI_GENERATED",
+          "content_payload": {
+            "text_content": "Comprueba tu comprensión de la balanza.",
+            "hints": ["Piensa en qué pasa con el otro plato si solo cambias uno."],
+            "assessment_rubric": {
+              "question_prompt": "Una balanza está en equilibrio. Si quitas 3 kg del plato izquierdo, ¿qué debes hacer para que siga en equilibrio?",
+              "options": [
+                {"option_id": "o1_ok", "text": "Quitar 3 kg del plato derecho", "is_correct": true, "pedagogical_explanation": "Correcto: lo que haces en un lado de la igualdad lo haces en el otro."},
+                {"option_id": "o1_add", "text": "Agregar 3 kg al plato derecho", "is_correct": false, "pedagogical_explanation": "Agregar en el otro lado aumenta la diferencia: la balanza se inclina más.", "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR", "error_summary": "agregaste peso en el otro plato en lugar de quitarlo"},
+                {"option_id": "o1_none", "text": "No hacer nada", "is_correct": false, "pedagogical_explanation": "Si solo cambias un lado, la igualdad deja de cumplirse.", "misconception_type": null, "error_summary": "dejaste un solo lado modificado"}
+              ]
+            },
+            "feedback_variables": {
+              "rule": "en una igualdad se aplica la misma operación a ambos lados",
+              "guiding_question": "hacer en el plato derecho lo mismo que hiciste en el izquierdo",
+              "concept": "la balanza en equilibrio"
+            },
+            "static_templates": [
+              {"template_id": "tpl_01_ok", "feedback_category": "CORRECT_REINFORCEMENT", "raw_template_text": "¡Excelente! Entendiste que {rule}. Esa idea de {concept} te servirá para resolver todas las ecuaciones que vienen.", "variables": ["rule", "concept"]},
+              {"template_id": "tpl_01_mis", "feedback_category": "MISCONCEPTION_REMEDIATION", "raw_template_text": "Revisemos juntos: {student_error}. Recuerda que {rule}. ¿Qué pasaría si intentas {guiding_question}?", "variables": ["student_error", "rule", "guiding_question"]},
+              {"template_id": "tpl_01_hint", "feedback_category": "SOCRATIC_HINT", "raw_template_text": "Imagina la balanza frente a ti. Recuerda que {rule}. ¿Qué pasaría si intentas {guiding_question}?", "variables": ["rule", "guiding_question"]},
+              {"template_id": "tpl_01_enc", "feedback_category": "GENERAL_ENCOURAGEMENT", "raw_template_text": "Vas avanzando con {concept}. Recuerda que {rule}. Tómate un momento, mira la balanza otra vez e inténtalo de nuevo.", "variables": ["concept", "rule"]}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "node_id": "node_02_practice",
+      "title": "Despeje de ecuaciones lineales",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "eq_linear_transposition",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_exp",
+          "artifact_type": "WORKED_EXAMPLE",
+          "origin": "TEACHER_EDITED",
+          "content_payload": {
+            "text_content": "Ejemplo: en x + 5 = 12, el 5 está sumando. Su operación inversa es restar, así que restamos 5 a ambos lados: x = 12 − 5 = 7. En 3x = 12, el 3 multiplica; dividimos ambos lados para 3: x = 4."
+          }
+        },
+        {
+          "artifact_id": "art_02_quiz",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "origin": "TEACHER_EDITED",
+          "content_payload": {
+            "text_content": "Resuelve la ecuación paso a paso.",
+            "hints": ["Primero resta 4 a ambos lados: 2x = 10.", "Ahora divide ambos lados para 2."],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es el valor de x en 2x + 4 = 14?",
+              "options": [
+                {"option_id": "opt_correct", "text": "x = 5", "is_correct": true, "pedagogical_explanation": "Correcto: 2x = 14 − 4 = 10, luego x = 10 ÷ 2 = 5."},
+                {"option_id": "opt_sign_err", "text": "x = 9", "is_correct": false, "pedagogical_explanation": "Sumaste 4 en lugar de restarlo al despejar (14 + 4 = 18, y 18 ÷ 2 = 9).", "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR", "error_summary": "al pasar el 4 al otro lado lo sumaste en lugar de restarlo"},
+                {"option_id": "opt_inv_err", "text": "x = 8", "is_correct": false, "pedagogical_explanation": "Restaste 2 en lugar de dividir para 2 (10 − 2 = 8).", "misconception_type": "INVERSE_OPERATION_ERROR", "error_summary": "restaste el 2 cuando estaba multiplicando a la x"}
+              ]
+            },
+            "feedback_variables": {
+              "rule": "la operación inversa de sumar es restar y la de multiplicar es dividir",
+              "guiding_question": "restar 4 a ambos lados y luego dividir para 2",
+              "concept": "el despeje de ecuaciones"
+            },
+            "static_templates": [
+              {"template_id": "tpl_02_ok", "feedback_category": "CORRECT_REINFORCEMENT", "raw_template_text": "¡Muy bien! Aplicaste correctamente que {rule}. Dominar {concept} te abre la puerta a problemas más interesantes.", "variables": ["rule", "concept"]},
+              {"template_id": "tpl_02_mis", "feedback_category": "MISCONCEPTION_REMEDIATION", "raw_template_text": "Revisemos algo: {student_error}. Recuerda que {rule}. ¿Qué obtienes si intentas {guiding_question}?", "variables": ["student_error", "rule", "guiding_question"]},
+              {"template_id": "tpl_02_hint", "feedback_category": "SOCRATIC_HINT", "raw_template_text": "Piensa en la balanza otra vez. Recuerda que {rule}. ¿Qué pasaría si intentas {guiding_question}?", "variables": ["rule", "guiding_question"]},
+              {"template_id": "tpl_02_enc", "feedback_category": "GENERAL_ENCOURAGEMENT", "raw_template_text": "Vas avanzando en {concept}. Recuerda que {rule}. Cada intento te acerca a la respuesta, inténtalo de nuevo con calma.", "variables": ["concept", "rule"]}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "node_id": "node_02_remediation",
+      "title": "Refuerzo: operaciones inversas",
+      "node_type": "REMEDIATION",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "eq_linear_transposition",
+      "mastery_threshold": 0.3,
+      "artifacts": [
+        {
+          "artifact_id": "art_rem_exp",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "origin": "AI_GENERATED",
+          "content_payload": {
+            "text_content": "Imagina que tienes una funda con algunas naranjas y alguien agrega 6 más. Para saber cuántas había al inicio, quitas esas 6: la resta deshace la suma. De la misma forma, la división deshace la multiplicación."
+          }
+        },
+        {
+          "artifact_id": "art_rem_quiz",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "origin": "AI_GENERATED",
+          "content_payload": {
+            "text_content": "Practica la operación inversa.",
+            "hints": ["¿Qué operación deshace una suma?"],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es la operación inversa de sumar 6?",
+              "options": [
+                {"option_id": "opt_rem_ok", "text": "Restar 6", "is_correct": true, "pedagogical_explanation": "Correcto: la resta es la operación inversa de la suma."},
+                {"option_id": "opt_rem_mul", "text": "Multiplicar por 6", "is_correct": false, "pedagogical_explanation": "Multiplicar es la operación inversa de dividir, no de sumar.", "misconception_type": "INVERSE_OPERATION_ERROR", "error_summary": "elegiste multiplicar, que deshace una división y no una suma"},
+                {"option_id": "opt_rem_add", "text": "Sumar 6 otra vez", "is_correct": false, "pedagogical_explanation": "Sumar otra vez aumenta la cantidad en lugar de deshacer la suma.", "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR", "error_summary": "volviste a sumar en lugar de deshacer la suma"}
+              ]
+            },
+            "feedback_variables": {
+              "rule": "la operación inversa de sumar es restar",
+              "guiding_question": "quitar las 6 naranjas que se agregaron",
+              "concept": "las operaciones inversas"
+            },
+            "static_templates": [
+              {"template_id": "tpl_rem_ok", "feedback_category": "CORRECT_REINFORCEMENT", "raw_template_text": "¡Comprendiste la idea! Ya sabes que {rule}. Ahora vuelve a la ecuación y usa {concept} con confianza.", "variables": ["rule", "concept"]},
+              {"template_id": "tpl_rem_mis", "feedback_category": "MISCONCEPTION_REMEDIATION", "raw_template_text": "Revisemos: {student_error}. Recuerda que {rule}. ¿Qué pasaría si intentas {guiding_question}?", "variables": ["student_error", "rule", "guiding_question"]}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "node_id": "node_03_advanced",
+      "title": "Desafío: ecuaciones con fracciones",
+      "node_type": "ACCELERATION",
+      "bloom_level": "ANALYZE",
+      "concept_key": "eq_linear_fractions",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_quiz",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "origin": "AI_GENERATED",
+          "content_payload": {
+            "text_content": "Un reto para quienes ya dominan el despeje.",
+            "hints": ["Primero suma 2 a ambos lados: (3/4)x = 9.", "Para deshacer la multiplicación por 3/4, divide para 3/4 (o multiplica por 4/3)."],
+            "assessment_rubric": {
+              "question_prompt": "Resuelve: (3/4)x − 2 = 7",
+              "options": [
+                {"option_id": "o3_ok", "text": "x = 12", "is_correct": true, "pedagogical_explanation": "Correcto: (3/4)x = 9, luego x = 9 · 4/3 = 12."},
+                {"option_id": "o3_inv", "text": "x = 27/4", "is_correct": false, "pedagogical_explanation": "Multiplicaste 9 por 3/4 en lugar de dividir para 3/4.", "misconception_type": "INVERSE_OPERATION_ERROR", "error_summary": "multiplicaste por 3/4 cuando había que dividir para 3/4"},
+                {"option_id": "o3_sign", "text": "x = 20/3", "is_correct": false, "pedagogical_explanation": "Restaste 2 en lugar de sumarlo: (3/4)x = 5.", "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR", "error_summary": "al pasar el 2 lo restaste en lugar de sumarlo"}
+              ]
+            },
+            "feedback_variables": {
+              "rule": "la operación inversa de multiplicar por una fracción es dividir para esa fracción",
+              "guiding_question": "sumar 2 a ambos lados y luego multiplicar por 4/3",
+              "concept": "las ecuaciones con fracciones"
+            },
+            "static_templates": [
+              {"template_id": "tpl_03_ok", "feedback_category": "CORRECT_REINFORCEMENT", "raw_template_text": "¡Gran trabajo! Usaste bien que {rule}. Ya resuelves {concept} como un experto.", "variables": ["rule", "concept"]},
+              {"template_id": "tpl_03_mis", "feedback_category": "MISCONCEPTION_REMEDIATION", "raw_template_text": "Casi lo tienes: {student_error}. Recuerda que {rule}. ¿Qué obtienes si intentas {guiding_question}?", "variables": ["student_error", "rule", "guiding_question"]}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "node_id": "node_04_checkpoint",
+      "title": "Problemas de la vida diaria",
+      "node_type": "CHECKPOINT",
+      "bloom_level": "APPLY",
+      "concept_key": "eq_linear_word_problems",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_quiz",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "origin": "AI_GENERATED",
+          "content_payload": {
+            "text_content": "Plantea la ecuación y resuélvela.",
+            "hints": ["Llama x al precio de una libra: 3x + 2 = 8.", "Resta 2 y luego divide para 3."],
+            "assessment_rubric": {
+              "question_prompt": "En la feria, 3 libras de papas más $2 de transporte cuestan $8 en total. ¿Cuánto cuesta cada libra?",
+              "options": [
+                {"option_id": "o4_ok", "text": "$2", "is_correct": true, "pedagogical_explanation": "Correcto: 3x + 2 = 8, 3x = 6, x = 2."},
+                {"option_id": "o4_sign", "text": "$10/3 (unos $3.33)", "is_correct": false, "pedagogical_explanation": "Sumaste 2 en lugar de restarlo: 3x = 10.", "misconception_type": "SIGN_CHANGE_TRANSPOSITION_ERROR", "error_summary": "sumaste el costo del transporte en lugar de restarlo"},
+                {"option_id": "o4_inv", "text": "$3", "is_correct": false, "pedagogical_explanation": "Restaste 3 en lugar de dividir para 3 (6 − 3 = 3).", "misconception_type": "INVERSE_OPERATION_ERROR", "error_summary": "restaste el 3 cuando estaba multiplicando al precio"}
+              ]
+            },
+            "feedback_variables": {
+              "rule": "para despejar se aplica la operación inversa a ambos lados de la igualdad",
+              "guiding_question": "restar los $2 del transporte y luego dividir para 3 libras",
+              "concept": "los problemas con ecuaciones"
+            },
+            "static_templates": [
+              {"template_id": "tpl_04_ok", "feedback_category": "CORRECT_REINFORCEMENT", "raw_template_text": "¡Lo lograste! Recordaste que {rule}. Ahora puedes usar {concept} para resolver cuentas reales de la feria.", "variables": ["rule", "concept"]},
+              {"template_id": "tpl_04_mis", "feedback_category": "MISCONCEPTION_REMEDIATION", "raw_template_text": "Revisemos tu planteamiento: {student_error}. Recuerda que {rule}. ¿Qué obtienes si intentas {guiding_question}?", "variables": ["student_error", "rule", "guiding_question"]}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {"source_node_id": "node_01_concept", "target_node_id": "node_02_practice", "edge_type": "PREREQUISITE", "trigger_condition": null},
+    {"source_node_id": "node_02_practice", "target_node_id": "node_02_remediation", "edge_type": "REMEDIATION_BRANCH", "trigger_condition": {"operator": "LT", "mastery_value": 0.7}},
+    {"source_node_id": "node_02_practice", "target_node_id": "node_03_advanced", "edge_type": "ACCELERATION_SHORTCUT", "trigger_condition": {"operator": "GTE", "mastery_value": 0.72}},
+    {"source_node_id": "node_02_practice", "target_node_id": "node_04_checkpoint", "edge_type": "PREREQUISITE", "trigger_condition": null},
+    {"source_node_id": "node_02_remediation", "target_node_id": "node_02_practice", "edge_type": "PREREQUISITE", "trigger_condition": null},
+    {"source_node_id": "node_03_advanced", "target_node_id": "node_04_checkpoint", "edge_type": "PREREQUISITE", "trigger_condition": null}
+  ]
+}

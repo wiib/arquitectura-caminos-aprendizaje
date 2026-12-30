@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-14",
+  "status": "DRAFT pending review by the teammate (thesis/EVALUATION_PROTOCOL.md §12). Revised by the author on 2026-11-24: wording of math-quadratic-function-10mo, science-food-webs-8no and science-rock-cycle-10mo so that the verb matches bloom_target; no bloom_target changed. The skills are fixed by the draw; only the learning_objective wording and bloom_target may change in review. The SHA-256 is recomputed and recorded in §12 when the text is approved, before the first real call.",
+  "protocol": "thesis/EVALUATION_PROTOCOL.md (adenda B, §12, draft 2026-11-14)",
+  "curriculum_source": "Currículo de los Niveles de Educación Obligatoria — Subnivel Superior (MINEDUC, 2019). https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+  "seed_files": [
+    "prototypes/reference_implementation/src/cloud_generation_service/rag/curriculum_data/seed_math_egb.json",
+    "prototypes/reference_implementation/src/cloud_generation_service/rag/curriculum_data/seed_science_egb.json"
+  ],
+  "draw": {
+    "seed": 20261114,
+    "excluded_set": "data/results/golden_set_2026-10-21.json",
+    "rule": "Eligible skills: seed entries whose curriculum_standard_code is not the code of any objective in the excluded set. For each subject (MATHEMATICS, then NATURAL_SCIENCES) and grade (8VO, 9NO, 10MO), the eligible codes of the stratum are sorted with a natural sort of the code and random.Random(20261114).sample(stratum, 2) is taken with one generator across the six strata in that order. Strata with exactly 2 codes take both, and sample is still called so the generator state is reproducible. Run once on 2026-11-14 (Python 3.14.9); no redraw.",
+    "strata": {
+      "MATHEMATICS/EGB_SUPERIOR_8VO": {
+        "eligible": [
+          "M.4.1.18",
+          "M.4.2.6",
+          "M.4.2.15"
+        ],
+        "drawn": [
+          "M.4.1.18",
+          "M.4.2.15"
+        ]
+      },
+      "MATHEMATICS/EGB_SUPERIOR_9NO": {
+        "eligible": [
+          "M.4.1.39",
+          "M.4.1.50",
+          "M.4.2.18",
+          "M.4.3.7",
+          "M.4.3.10"
+        ],
+        "drawn": [
+          "M.4.3.10",
+          "M.4.3.7"
+        ]
+      },
+      "MATHEMATICS/EGB_SUPERIOR_10MO": {
+        "eligible": [
+          "M.4.1.57",
+          "M.4.1.59"
+        ],
+        "drawn": [
+          "M.4.1.57",
+          "M.4.1.59"
+        ]
+      },
+      "NATURAL_SCIENCES/EGB_SUPERIOR_8VO": {
+        "eligible": [
+          "CN.4.1.11",
+          "CN.4.3.3",
+          "CN.4.4.3"
+        ],
+        "drawn": [
+          "CN.4.1.11",
+          "CN.4.3.3"
+        ]
+      },
+      "NATURAL_SCIENCES/EGB_SUPERIOR_9NO": {
+        "eligible": [
+          "CN.4.1.6",
+          "CN.4.3.5",
+          "CN.4.5.5"
+        ],
+        "drawn": [
+          "CN.4.1.6",
+          "CN.4.3.5"
+        ]
+      },
+      "NATURAL_SCIENCES/EGB_SUPERIOR_10MO": {
+        "eligible": [
+          "CN.4.2.7",
+          "CN.4.4.17"
+        ],
+        "drawn": [
+          "CN.4.2.7",
+          "CN.4.4.17"
+        ]
+      }
+    }
+  },
+  "design": {
+    "objectives": 12,
+    "mathematics_objectives": 6,
+    "natural_sciences_objectives": 6,
+    "repetitions_per_objective": 3,
+    "arms": [
+      "ONE_SHOT",
+      "SKELETON_FIRST"
+    ],
+    "pair_count": 36,
+    "generation_count": 72,
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "randomization": "Objective order and arm order are counterbalanced with a fixed seed by scripts/run_ab_evaluation.py (adenda B: --seed 20261116). The first repetition of each objective is labelled cold_expected; the others warm_expected.",
+    "grade_placement_note": "Grades are the seed entries' grade_level. M.4.1.18 keeps the prototype's sequencing, as in the 2026-10-21 set; the other eleven skills take the first grade whose 2025 MINEDUC textbook cites the code (PLAN-curriculum-expansion.md, CE-D4). The MINEDUC matrix itself covers the Básica Superior subnivel (8.º–10.º) without a per-grade mandate.",
+    "bloom_note": "bloom_target was chosen by the drafter so that the spread matches the 2026-10-21 set (7 APPLY, 3 ANALYZE, 2 UNDERSTAND overall; Mathematics 5 APPLY and 1 ANALYZE; Natural Sciences 2 of each)."
+  },
+  "objectives": [
+    {
+      "objective_id": "math-rational-powers-8no",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_8VO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.1.18",
+      "learning_objective": "Calcular potencias de números racionales con exponentes enteros, positivos y negativos, determinando correctamente el signo del resultado.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "M.4.1.18"
+        ],
+        "allowed_codes": [
+          "M.4.1.8",
+          "M.4.1.10",
+          "M.4.1.18",
+          "M.4.1.20",
+          "M.4.1.21",
+          "M.4.1.39",
+          "M.4.1.50",
+          "M.4.1.55",
+          "M.4.1.56",
+          "M.4.1.57",
+          "M.4.1.59",
+          "M.4.2.6",
+          "M.4.2.15",
+          "M.4.2.18",
+          "M.4.3.7",
+          "M.4.3.10"
+        ],
+        "source_page": "p. 389"
+      }
+    },
+    {
+      "objective_id": "math-pythagorean-theorem-8no",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_8VO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.2.15",
+      "learning_objective": "Aplicar el teorema de Pitágoras para calcular la longitud desconocida de la hipotenusa o de un cateto en triángulos rectángulos.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "M.4.2.15"
+        ],
+        "allowed_codes": [
+          "M.4.1.8",
+          "M.4.1.10",
+          "M.4.1.18",
+          "M.4.1.20",
+          "M.4.1.21",
+          "M.4.1.39",
+          "M.4.1.50",
+          "M.4.1.55",
+          "M.4.1.56",
+          "M.4.1.57",
+          "M.4.1.59",
+          "M.4.2.6",
+          "M.4.2.15",
+          "M.4.2.18",
+          "M.4.3.7",
+          "M.4.3.10"
+        ],
+        "source_page": "p. 393"
+      }
+    },
+    {
+      "objective_id": "math-counting-probability-9no",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_9NO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.3.10",
+      "learning_objective": "Aplicar el principio de multiplicación, las permutaciones y las combinaciones para contar los resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "M.4.3.10"
+        ],
+        "allowed_codes": [
+          "M.4.1.8",
+          "M.4.1.10",
+          "M.4.1.18",
+          "M.4.1.20",
+          "M.4.1.21",
+          "M.4.1.39",
+          "M.4.1.50",
+          "M.4.1.55",
+          "M.4.1.56",
+          "M.4.1.57",
+          "M.4.1.59",
+          "M.4.2.6",
+          "M.4.2.15",
+          "M.4.2.18",
+          "M.4.3.7",
+          "M.4.3.10"
+        ],
+        "source_page": "p. 395"
+      }
+    },
+    {
+      "objective_id": "math-central-dispersion-9no",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_9NO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.3.7",
+      "learning_objective": "Calcular e interpretar la media, la mediana, la moda, el rango, la varianza y la desviación estándar de un conjunto de datos para resolver problemas.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "M.4.3.7"
+        ],
+        "allowed_codes": [
+          "M.4.1.8",
+          "M.4.1.10",
+          "M.4.1.18",
+          "M.4.1.20",
+          "M.4.1.21",
+          "M.4.1.39",
+          "M.4.1.50",
+          "M.4.1.55",
+          "M.4.1.56",
+          "M.4.1.57",
+          "M.4.1.59",
+          "M.4.2.6",
+          "M.4.2.15",
+          "M.4.2.18",
+          "M.4.3.7",
+          "M.4.3.10"
+        ],
+        "source_page": "p. 395"
+      }
+    },
+    {
+      "objective_id": "math-quadratic-function-10mo",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_10MO",
+      "bloom_target": "ANALYZE",
+      "curriculum_standard_code": "M.4.1.57",
+      "learning_objective": "Analizar una función cuadrática en sus representaciones algebraica y gráfica para determinar su dominio, recorrido, monotonía, paridad, vértice y máximo o mínimo.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "M.4.1.57"
+        ],
+        "allowed_codes": [
+          "M.4.1.8",
+          "M.4.1.10",
+          "M.4.1.18",
+          "M.4.1.20",
+          "M.4.1.21",
+          "M.4.1.39",
+          "M.4.1.50",
+          "M.4.1.55",
+          "M.4.1.56",
+          "M.4.1.57",
+          "M.4.1.59",
+          "M.4.2.6",
+          "M.4.2.15",
+          "M.4.2.18",
+          "M.4.3.7",
+          "M.4.3.10"
+        ],
+        "source_page": "p. 392"
+      }
+    },
+    {
+      "objective_id": "math-quadratic-equations-10mo",
+      "subject": "MATHEMATICS",
+      "grade_level": "EGB_SUPERIOR_10MO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "M.4.1.59",
+      "learning_objective": "Resolver problemas mediante ecuaciones de segundo grado con una incógnita, aplicando factoreo, completación de cuadrados o la fórmula general para hallar sus raíces.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "M.4.1.59"
+        ],
+        "allowed_codes": [
+          "M.4.1.8",
+          "M.4.1.10",
+          "M.4.1.18",
+          "M.4.1.20",
+          "M.4.1.21",
+          "M.4.1.39",
+          "M.4.1.50",
+          "M.4.1.55",
+          "M.4.1.56",
+          "M.4.1.57",
+          "M.4.1.59",
+          "M.4.2.6",
+          "M.4.2.15",
+          "M.4.2.18",
+          "M.4.3.7",
+          "M.4.3.10"
+        ],
+        "source_page": "p. 392"
+      }
+    },
+    {
+      "objective_id": "science-food-webs-8no",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_8VO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "CN.4.1.11",
+      "learning_objective": "Usar modelos de cadenas y redes alimenticias para representar el flujo de energía y determinar el rol de productores, consumidores y descomponedores en cada nivel trófico.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "CN.4.1.11"
+        ],
+        "allowed_codes": [
+          "CN.4.1.3",
+          "CN.4.1.6",
+          "CN.4.1.11",
+          "CN.4.2.3",
+          "CN.4.2.7",
+          "CN.4.3.3",
+          "CN.4.3.5",
+          "CN.4.3.8",
+          "CN.4.3.9",
+          "CN.4.4.3",
+          "CN.4.4.7",
+          "CN.4.4.10",
+          "CN.4.4.17",
+          "CN.4.5.5"
+        ],
+        "source_page": "p. 205"
+      }
+    },
+    {
+      "objective_id": "science-velocity-8no",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_8VO",
+      "bloom_target": "ANALYZE",
+      "curriculum_standard_code": "CN.4.3.3",
+      "learning_objective": "Analizar la velocidad de un objeto según su dirección y rapidez, e inferir sus características a partir del desplazamiento y de gráficas de posición-tiempo.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "CN.4.3.3"
+        ],
+        "allowed_codes": [
+          "CN.4.1.3",
+          "CN.4.1.6",
+          "CN.4.1.11",
+          "CN.4.2.3",
+          "CN.4.2.7",
+          "CN.4.3.3",
+          "CN.4.3.5",
+          "CN.4.3.8",
+          "CN.4.3.9",
+          "CN.4.4.3",
+          "CN.4.4.7",
+          "CN.4.4.10",
+          "CN.4.4.17",
+          "CN.4.5.5"
+        ],
+        "source_page": "p. 207"
+      }
+    },
+    {
+      "objective_id": "science-cell-cycle-9no",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_9NO",
+      "bloom_target": "UNDERSTAND",
+      "curriculum_standard_code": "CN.4.1.6",
+      "learning_objective": "Describir el ciclo celular, la mitosis y la meiosis, y explicar su importancia en la proliferación celular y en la formación de gametos.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "CN.4.1.6"
+        ],
+        "allowed_codes": [
+          "CN.4.1.3",
+          "CN.4.1.6",
+          "CN.4.1.11",
+          "CN.4.2.3",
+          "CN.4.2.7",
+          "CN.4.3.3",
+          "CN.4.3.5",
+          "CN.4.3.8",
+          "CN.4.3.9",
+          "CN.4.4.3",
+          "CN.4.4.7",
+          "CN.4.4.10",
+          "CN.4.4.17",
+          "CN.4.5.5"
+        ],
+        "source_page": "p. 204"
+      }
+    },
+    {
+      "objective_id": "science-balanced-forces-9no",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_9NO",
+      "bloom_target": "APPLY",
+      "curriculum_standard_code": "CN.4.3.5",
+      "learning_objective": "Experimentar con fuerzas equilibradas sobre un objeto en una superficie horizontal con mínima fricción y concluir que su velocidad no cambia.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "CN.4.3.5"
+        ],
+        "allowed_codes": [
+          "CN.4.1.3",
+          "CN.4.1.6",
+          "CN.4.1.11",
+          "CN.4.2.3",
+          "CN.4.2.7",
+          "CN.4.3.3",
+          "CN.4.3.5",
+          "CN.4.3.8",
+          "CN.4.3.9",
+          "CN.4.4.3",
+          "CN.4.4.7",
+          "CN.4.4.10",
+          "CN.4.4.17",
+          "CN.4.5.5"
+        ],
+        "source_page": "p. 207"
+      }
+    },
+    {
+      "objective_id": "science-viruses-10mo",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_10MO",
+      "bloom_target": "UNDERSTAND",
+      "curriculum_standard_code": "CN.4.2.7",
+      "learning_objective": "Describir las características de los virus, sus formas de transmisión y las medidas preventivas, incluida la vacunación, para evitar el contagio.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "CN.4.2.7"
+        ],
+        "allowed_codes": [
+          "CN.4.1.3",
+          "CN.4.1.6",
+          "CN.4.1.11",
+          "CN.4.2.3",
+          "CN.4.2.7",
+          "CN.4.3.3",
+          "CN.4.3.5",
+          "CN.4.3.8",
+          "CN.4.3.9",
+          "CN.4.4.3",
+          "CN.4.4.7",
+          "CN.4.4.10",
+          "CN.4.4.17",
+          "CN.4.5.5"
+        ],
+        "source_page": "p. 206"
+      }
+    },
+    {
+      "objective_id": "science-rock-cycle-10mo",
+      "subject": "NATURAL_SCIENCES",
+      "grade_level": "EGB_SUPERIOR_10MO",
+      "bloom_target": "ANALYZE",
+      "curriculum_standard_code": "CN.4.4.17",
+      "learning_objective": "Analizar el ciclo de las rocas para relacionar los procesos de formación de las rocas ígneas, sedimentarias y metamórficas con su composición.",
+      "requested_artifact_types": [
+        "THEORETICAL_EXPLANATION",
+        "CONTEXTUAL_ANALOGY",
+        "WORKED_EXAMPLE",
+        "PRACTICE_EXERCISE",
+        "FORMATIVE_ASSESSMENT"
+      ],
+      "rag_expectations": {
+        "status": "indexed",
+        "expected_codes": [
+          "CN.4.4.17"
+        ],
+        "allowed_codes": [
+          "CN.4.1.3",
+          "CN.4.1.6",
+          "CN.4.1.11",
+          "CN.4.2.3",
+          "CN.4.2.7",
+          "CN.4.3.3",
+          "CN.4.3.5",
+          "CN.4.3.8",
+          "CN.4.3.9",
+          "CN.4.4.3",
+          "CN.4.4.7",
+          "CN.4.4.10",
+          "CN.4.4.17",
+          "CN.4.5.5"
+        ],
+        "source_page": "p. 210"
+      }
+    }
+  ]
+}

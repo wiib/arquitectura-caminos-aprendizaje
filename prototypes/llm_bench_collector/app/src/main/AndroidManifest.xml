@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        INTERNET solo es necesario para el Paso 10 del protocolo (envío del
+        campo `respuesta_generada` a un modelo juez en la nube). El Paso 9
+        (exportación/consolidación) y toda la recolección (Pasos 1-8) son
+        estrictamente locales, en modo avión. Esta app NO llama a ningún
+        modelo juez por sí misma: solo recolecta y exporta. Se declara el
+        permiso únicamente para no bloquear una futura extensión de ese
+        paso; si prefieres verificar que la recolección es 100% offline,
+        puedes quitar esta línea sin romper nada del MVP.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Necesarios para correr la recolección como Service en primer plano
+         (ver CollectionService y la respuesta a "qué pasa si la app se
+         cierra por falta de RAM"): un Service en primer plano tiene mucha
+         más prioridad ante el Low Memory Killer que una Activity en
+         segundo plano durante una corrida larga desatendida. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Requerido en Android 13+ (API 33) para que la notificación del
+         Service sea visible; se solicita en tiempo de ejecución desde
+         MainActivity. El Service en sí corre igual sin este permiso. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".BenchApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.LLMBenchCollector"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".CollectionService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Necesario para compartir el CSV/JSONL exportado vía Sharesheet
+             (Intent.ACTION_SEND), tal como describe "Protocolo" > Exportación. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+
+</manifest>

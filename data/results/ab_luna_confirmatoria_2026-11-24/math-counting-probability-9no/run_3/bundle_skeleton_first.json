@@ -1,0 +1,358 @@
+{
+  "bundle_id": "4138a05e-21cd-4690-95cc-5de8942151ed",
+  "version": 1,
+  "curriculum_metadata": {
+    "title": "Conteo y probabilidad de experimentos aleatorios sencillos",
+    "subject": "MATHEMATICS",
+    "target_level": "EGB_SUPERIOR_9NO",
+    "learning_objective": "Aplicar el principio de multiplicación, las permutaciones y las combinaciones para contar los resultados posibles y calcular probabilidades de experimentos aleatorios sencillos.",
+    "bloom_target": "APPLY",
+    "rag_source_references": [
+      "M.4.3.10",
+      "M.4.1.20",
+      "M.4.1.21"
+    ]
+  },
+  "nodes": [
+    {
+      "node_id": "node_01",
+      "title": "Principio de multiplicación y conteo de resultados",
+      "node_type": "STANDARD",
+      "bloom_level": "UNDERSTAND",
+      "concept_key": "principio_multiplicacion",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_01_01",
+          "artifact_type": "CONTEXTUAL_ANALOGY",
+          "content_payload": {
+            "text_content": "Para preparar una merienda, puedes elegir 1 de 3 frutas y 1 de 2 bebidas. Cada fruta puede combinarse con cualquiera de las bebidas: por cada fruta hay 2 meriendas posibles. Como hay 3 frutas, el total se cuenta multiplicando las opciones de las etapas: 3 × 2 = 6 meriendas diferentes. Esta idea se llama principio de multiplicación: cuando una elección tiene etapas sucesivas, se multiplican las opciones disponibles en cada etapa.",
+            "hints": [
+              "Identifica qué eliges primero y qué eliges después; luego piensa cuántas opciones de la segunda etapa acompañan a cada opción de la primera."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [
+              {
+                "template_id": "tpl_01_01",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Separa la situación en etapas: {concept}. ¿Cuántas opciones tienes en cada etapa?",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_01_02",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Comprueba si reconoces las etapas sucesivas y cómo contar todos los resultados posibles usando el principio de multiplicación.",
+            "hints": [
+              "Piensa en cada combinación posible de una opción de la primera etapa con una opción de la segunda."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "En una cafetería puedes elegir 1 de 4 sándwiches y 1 de 3 jugos. ¿Cuántas meriendas diferentes puedes formar si eliges un sándwich y un jugo?",
+              "options": [
+                {
+                  "option_id": "opt_1",
+                  "text": "12 meriendas diferentes",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Hay dos etapas de elección: 4 opciones de sándwich y 3 de jugo. Cada sándwich puede combinarse con cada jugo, así que 4 × 3 = 12.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_2",
+                  "text": "7 meriendas diferentes",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Sumar las opciones cuenta las alternativas de cada etapa por separado, pero no las combinaciones entre un sándwich y un jugo.",
+                  "misconception_type": "SUMA_EN_LUGAR_DE_MULTIPLICACION",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_3",
+                  "text": "4 meriendas diferentes",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Contar solo los sándwiches omite la etapa de elegir un jugo; cada sándwich puede formar varias meriendas distintas.",
+                  "misconception_type": "OMISION_DE_ETAPA",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [
+              {
+                "template_id": "tpl_01_02",
+                "feedback_category": "SOCRATIC_HINT",
+                "raw_template_text": "Revisa las etapas de {concept}. ¿Contaste todas las opciones de cada elección?",
+                "variables": [
+                  "concept"
+                ]
+              }
+            ],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_02",
+      "title": "Permutaciones y factorial",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "permutaciones_factorial",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_02_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Una permutación es una forma de ordenar elementos distintos cuando el orden sí importa. Por ejemplo, ubicar a Ana y a Luis en dos puestos puede dar resultados diferentes si se intercambian sus lugares.\n\nEl factorial de un número natural n, escrito n!, es el producto de los números enteros positivos desde n hasta 1. Por ejemplo, 4! = 4 × 3 × 2 × 1 = 24.\n\nPara ordenar todos los elementos distintos de un grupo, se aplica el factorial de la cantidad de elementos: hay n! ordenamientos. Esto se entiende contando las opciones para cada posición: primero hay n opciones, luego n − 1, y así hasta llegar a 1. El principio de multiplicación permite multiplicar esas opciones. Usa este método cuando cada elemento se ordena una sola vez y cambiar el orden produce un resultado diferente.",
+            "hints": [],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_02",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "Cuatro estudiantes distintos se ubican en una fila para una foto. ¿De cuántas maneras pueden ordenarse?\n\nComo cambiar el lugar de los estudiantes produce un orden distinto, importa el orden. Para el primer puesto hay 4 opciones; para el segundo, quedan 3; para el tercero, 2; y para el último, 1.\n\nAplicamos el principio de multiplicación: 4 × 3 × 2 × 1 = 4! = 24.\n\nPor tanto, los cuatro estudiantes pueden ordenarse de 24 maneras diferentes.",
+            "hints": [],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_02_03",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Cinco libros distintos se colocarán en una fila sobre una mesa. ¿De cuántas maneras diferentes pueden ordenarse los cinco libros? Escribe la multiplicación de opciones y exprésala también con un factorial.",
+            "hints": [
+              "Considera cuántos libros pueden ocupar el primer lugar y cuántos quedan para cada posición siguiente.",
+              "Comprueba si cambiar de lugar dos libros produce un orden diferente."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_03",
+      "title": "Combinaciones y coeficiente binomial",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "combinaciones_coeficiente_binomial",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_03_01",
+          "artifact_type": "THEORETICAL_EXPLANATION",
+          "content_payload": {
+            "text_content": "Una combinación permite elegir algunos elementos de un grupo cuando el orden de selección no importa. Por ejemplo, elegir a Ana y Luis representa el mismo grupo que elegir a Luis y Ana. Si se eligen r elementos distintos de un grupo de n, sin repetirlos, el número de combinaciones se calcula con el coeficiente binomial: C(n, r) = n! / (r! × (n − r)!). Aquí n! es el factorial de n. Se divide entre r! porque cada grupo se puede ordenar de r! maneras, aunque esos órdenes no formen grupos diferentes. Antes de aplicar la fórmula, verifica que cambiar el orden no cambie la selección.",
+            "hints": [],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_03_02",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "En un grupo de 5 estudiantes se elegirán 3 para integrar un equipo. ¿Cuántos equipos distintos se pueden formar?\n\nComo se elige un equipo, cambiar el orden de los nombres no produce un equipo diferente. Por eso usamos combinaciones:\nC(5, 3) = 5! / (3! × (5 − 3)!)\n= (5 × 4 × 3 × 2 × 1) / [(3 × 2 × 1) × (2 × 1)]\n= 120 / 12 = 10.\n\nSe pueden formar 10 equipos distintos. Si importara el orden de los tres estudiantes, contaríamos ordenamientos: 5 × 4 × 3 = 60. Cada equipo se ordena de 3! = 6 maneras, así que esos 60 ordenamientos representan 60 / 6 = 10 equipos. Esto muestra por qué no se cuentan como diferentes los órdenes dentro de un equipo.",
+            "hints": [],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_03_03",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "Una biblioteca tiene 6 libros distintos y se escogerán 2 para llevar a casa. ¿Cuántas selecciones diferentes se pueden hacer? Decide si el orden importa y calcula usando el coeficiente binomial. Escribe la operación y explica brevemente por qué corresponde usar una combinación.",
+            "hints": [
+              "Piensa si escoger primero un libro y luego el otro forma una selección diferente de escogerlos en el orden contrario.",
+              "Identifica n y r en C(n, r) y sustituye esos valores en la fórmula."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    },
+    {
+      "node_id": "node_04",
+      "title": "Probabilidad mediante técnicas de conteo",
+      "node_type": "STANDARD",
+      "bloom_level": "APPLY",
+      "concept_key": "probabilidad_conteo",
+      "mastery_threshold": 0.7,
+      "artifacts": [
+        {
+          "artifact_id": "art_04_01",
+          "artifact_type": "WORKED_EXAMPLE",
+          "content_payload": {
+            "text_content": "En una bolsa hay 2 fichas con estrella y 3 fichas con círculo. Se extraen 2 fichas al mismo tiempo, sin reemplazo. ¿Cuál es la probabilidad de que ambas tengan estrella?\n\nComo se extraen al mismo tiempo, el orden no importa. El número total de pares posibles es C(5, 2) = 10. Los pares favorables se forman eligiendo las 2 fichas con estrella: C(2, 2) = 1.\n\nEntonces, P(ambas con estrella) = resultados favorables / resultados posibles = 1/10. La probabilidad es 1/10.",
+            "hints": [
+              "Decide primero si cambiar el orden de las dos fichas produce un resultado diferente.",
+              "Cuenta por separado todos los pares posibles y los pares que cumplen la condición."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_02",
+          "artifact_type": "PRACTICE_EXERCISE",
+          "content_payload": {
+            "text_content": "En una actividad, se asignan al azar y sin repetir cargos de capitán y secretario a 2 estudiantes de un grupo de 5. ¿Cuál es la probabilidad de que Ana sea capitana y Luis secretario?\n\nResuelve contando los resultados posibles y los favorables. Ten en cuenta si intercambiar los cargos produce el mismo resultado. Escribe la probabilidad como una fracción simplificada.",
+            "hints": [
+              "Capitán y secretario son cargos distintos: analiza si el orden de asignación importa.",
+              "Cuenta primero las opciones para el primer cargo y luego las opciones restantes para el segundo."
+            ],
+            "assessment_rubric": null,
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        },
+        {
+          "artifact_id": "art_04_03",
+          "artifact_type": "FORMATIVE_ASSESSMENT",
+          "content_payload": {
+            "text_content": "Una ruleta equilibrada tiene 4 sectores iguales, numerados del 1 al 4. Se gira una vez y, al mismo tiempo, se lanza una moneda equilibrada. ¿Cuál es la probabilidad de obtener un número par en la ruleta y cara en la moneda?",
+            "hints": [
+              "Representa los resultados como pares: número de la ruleta y resultado de la moneda.",
+              "Cuenta cuántos resultados cumplen ambas condiciones y cuántos resultados hay en total."
+            ],
+            "assessment_rubric": {
+              "question_prompt": "¿Cuál es la probabilidad de obtener un número par y cara?",
+              "options": [
+                {
+                  "option_id": "opt_1",
+                  "text": "1/4",
+                  "is_correct": true,
+                  "pedagogical_explanation": "Hay 8 resultados igualmente posibles al combinar los 4 sectores con los 2 resultados de la moneda. Dos resultados cumplen ambas condiciones: (2, cara) y (4, cara). Por tanto, la probabilidad es 2/8 = 1/4.",
+                  "misconception_type": null,
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_2",
+                  "text": "1/2",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta considera que la ruleta dé un número par, pero no incorpora la condición de que la moneda también salga cara.",
+                  "misconception_type": "OMISION_DE_CONDICION_DEL_EVENTO",
+                  "error_summary": null
+                },
+                {
+                  "option_id": "opt_3",
+                  "text": "1/8",
+                  "is_correct": false,
+                  "pedagogical_explanation": "Esta respuesta cuenta solo uno de los dos resultados favorables posibles: tanto el 2 como el 4 pueden salir junto con cara.",
+                  "misconception_type": "OMISION_DE_RESULTADO_FAVORABLE",
+                  "error_summary": null
+                }
+              ]
+            },
+            "static_templates": [],
+            "feedback_variables": null,
+            "video_brief": null,
+            "media_material_id": null,
+            "rich_content": null,
+            "blocks": null,
+            "speech_text": null
+          },
+          "origin": "AI_GENERATED"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_node_id": "node_01",
+      "target_node_id": "node_02",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_02",
+      "target_node_id": "node_03",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    },
+    {
+      "source_node_id": "node_03",
+      "target_node_id": "node_04",
+      "edge_type": "PREREQUISITE",
+      "trigger_condition": null
+    }
+  ]
+}

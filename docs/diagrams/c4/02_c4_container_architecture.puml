@@ -1,0 +1,68 @@
+@startuml 02_c4_container_architecture
+!include <C4/C4_Container>
+
+LAYOUT_WITH_LEGEND()
+LAYOUT_LEFT_RIGHT()
+skinparam linetype polyline
+skinparam ranksep 60
+skinparam nodesep 40
+
+title Diagrama de Contenedores (C4 - Nivel 2): Arquitectura de Dos Niveles
+
+Person(docente, "Docente STEM", "Diseña, revisa y aprueba caminos")
+
+System_Boundary(cloud_tier, "Nivel Nube (Cloud Tier)") {
+    Container(web_app, "Portal Web Docente", "TypeScript, React", "Parametriza objetivos, revisa planes y borradores, gestiona material y medios.")
+    Container(api_gateway, "API Gateway & Auth", "FastAPI / Nginx", "Entrada HTTPS, autenticación, rate limiting y enrutamiento.")
+    Container(gen_service, "Servicio de Generación Curricular", "Python, FastAPI", "Esqueleto-primero: plan revisable y materialización por nodo en bloques tipados; ruta de un solo paso como línea base. RAG, catálogo de modelos, registro de prompts y validación con reparación.")
+    Container(review_service, "Servicio de Revisión y Material Docente", "Python, FastAPI", "Revisión de planes y borradores (aprobar / cambios / regenerar / rechazar), material del docente, imágenes por espacio, guías de video y empaquetado tras aprobar.")
+    Container(sync_service, "Servicio de Telemetría y Sync", "Python, FastAPI", "Ingesta idempotente de deltas de aprendizaje y distribución de bundles.")
+    ContainerDb(cloud_db, "Base de Datos Central", "PostgreSQL + pgvector", "Perfiles, métricas agregadas, embeddings curriculares, planes y borradores.")
+    ContainerDb(bundle_store, "Almacén de Bundles", "Object Storage / File System", "Archivos .bundle con media/ y sumas SHA-256 en manifest.json.")
+}
+
+System_Ext(llm_back, "Servidor de Modelos del Backend Propio (BACK)", "Modelo auto-hospedado, API compatible OpenAI. Opcional.")
+System_Ext(llm_cloud, "Proveedores de IA en la Nube (NUBE)", "DeepSeek / OpenAI / Gemini, por catálogo: JSON e imágenes.")
+
+Person(estudiante, "Estudiante EGB Superior", "Aprende de forma autónoma, también offline")
+
+System_Boundary(mobile_tier, "Nivel Edge Móvil (dispositivo del estudiante, 2 a 6 GB de RAM)") {
+    Container(mobile_ui, "App Móvil Educativa", "Android, Kotlin, Jetpack Compose", "Muestra los bloques de cada artefacto (texto, pasos, visualizaciones, imágenes) y la retroalimentación.")
+    Container(adaptation_core, "Motor de Adaptación Local", "Kotlin", "Evalúa tareas, actualiza el dominio conceptual y recorre el DAG.")
+    Container(feedback_svc, "Servicio de Retroalimentación & Modelo de Decisión", "Kotlin", "Elige categoría y modalidad: plantilla determinista o reformulación inteligente.")
+    Container(deg_arbiter, "Árbitro de Degradación & Hardware Profiler", "Kotlin", "Aplica EDGE -> BACK -> NUBE -> plantilla según hardware y conectividad.")
+    Container(llama_runtime, "Runtime llama.cpp Embebido", "C++ / JNI, GGUF Q4_K_M", "SLM local restringido a reformular plantillas.")
+    Container(template_catalog, "Catálogo de Plantillas Validadas", "JSON embebido", "Plantillas deterministas para retroalimentación instantánea.")
+    Container(sync_worker, "Agente de Sincronización", "Android WorkManager", "Al recuperar internet: sube sync_outbox y descarga bundles pendientes.")
+    ContainerDb(local_db, "Base de Datos Embebida", "SQLite (Room)", "DAG, artefactos, medios, perfil cognitivo y transactional outbox.")
+}
+
+' --- Nivel Nube
+Rel(docente, web_app, "Usa", "HTTPS")
+Rel(web_app, api_gateway, "Llamadas a la API", "JSON/HTTPS")
+Rel(api_gateway, gen_service, "Generación de planes y nodos", "HTTP interno")
+Rel(api_gateway, review_service, "Revisión, material, medios y guías de video", "HTTP interno")
+Rel(api_gateway, sync_service, "Sincronización", "HTTP interno")
+Rel(review_service, gen_service, "Regeneración con instrucciones del revisor", "Llamada Python")
+Rel(gen_service, cloud_db, "RAG curricular; planes y trabajos", "SQL / Vector Search")
+Rel(review_service, bundle_store, "Empaqueta solo borradores APROBADOS", "File I/O")
+Rel(sync_service, cloud_db, "Persiste intentos y maestría", "SQL")
+Rel(sync_service, bundle_store, "Lee bundles para descarga", "File I/O")
+Rel(gen_service, llm_back, "1.er intento (si está configurado)", "JSON/HTTPS")
+Rel(gen_service, llm_cloud, "2.º intento: generación estructurada", "JSON/HTTPS")
+Rel(review_service, llm_cloud, "Imagen a pedido del docente", "HTTPS")
+
+' --- Nivel Edge
+Rel(estudiante, mobile_ui, "Interactúa con tareas y lecturas", "Táctil")
+Rel(mobile_ui, adaptation_core, "Notifica respuestas", "Llamada directa")
+Rel(adaptation_core, local_db, "Lee/escribe estado y dominio", "Room")
+Rel(adaptation_core, feedback_svc, "Contexto del intento", "En memoria")
+Rel(feedback_svc, deg_arbiter, "Solo en modalidad INTELIGENTE", "En memoria")
+Rel(deg_arbiter, llama_runtime, "1.er nivel: EDGE (si el hardware califica)", "JNI")
+Rel(deg_arbiter, template_catalog, "Fallback determinista", "Memoria")
+Rel(deg_arbiter, llm_back, "2.º nivel: BACK (solo con internet)", "JSON/HTTPS")
+Rel_Back(api_gateway, deg_arbiter, "3.er nivel: NUBE (solo con internet)", "JSON/HTTPS")
+Rel(sync_worker, local_db, "Lee sync_outbox; instala bundles", "SQL")
+Rel_Back(api_gateway, sync_worker, "Sube deltas y descarga .bundle", "JSON/HTTPS")
+
+@enduml

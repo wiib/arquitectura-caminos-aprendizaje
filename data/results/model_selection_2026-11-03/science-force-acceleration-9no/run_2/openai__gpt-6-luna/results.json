@@ -1,0 +1,924 @@
+{
+  "run_id": "openai__gpt-6-luna",
+  "started_at": "2026-11-04T06:45:49.386048+00:00",
+  "config": {
+    "objective_id": "science-force-acceleration-9no",
+    "objective": "Explicar experimentalmente la relación entre masa, fuerza y aceleración, distinguiendo fuerza neta de fuerza aplicada.",
+    "subject": "NATURAL_SCIENCES",
+    "grade_level": "EGB_SUPERIOR_9NO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 2,
+    "cache_state": "warm_expected",
+    "arm_order": "skeleton_first",
+    "arms": "skeleton_first",
+    "code": {
+      "commit": "cba0de4a39d1e9db0bf40ca207aa9daedebd8633",
+      "dirty": true
+    },
+    "python": "3.14.8",
+    "platform": "Linux-7.2.11-1-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": null,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v3",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v3",
+        "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v2",
+        "prompt_sha256": "98d80eea92712bf51f087085c9dbe9e8dbfce49dc4edcb8491182ecf87660a1e"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 1,
+    "fragments": [
+      {
+        "curriculum_standard_code": "CN.4.3.8",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 207. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.8022,
+        "documented_misconceptions": [
+          {
+            "type": "FORCE_AS_MOVER",
+            "description": "Creer que una fuerza es necesaria para mantener un objeto en movimiento, en lugar de entender que una fuerza neta produce un cambio de velocidad (aceleración).",
+            "source": "Motlhabane (2016), Learner's alternative and misconceptions in physics, pp. 424-425 (force-as-mover / impetus misconception). https://files.eric.ed.gov/fulltext/EJ1426182.pdf"
+          },
+          {
+            "type": "MASS_WEIGHT_CONFUSION",
+            "description": "Usar masa y peso como sinónimos y no distinguir que la masa es una propiedad del cuerpo mientras el peso depende de la gravedad.",
+            "source": "Panagou et al. (2024), Medical school students' misconceptions regarding concept of density, p. 3 (students confuse mass with weight). https://doi.org/10.33902/JPR.202426211"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.3.8: Experimentar y explicar la relación entre masa y fuerza y la respuesta de un objeto en forma de aceleración."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 12662,
+    "prompt": {
+      "message_count": 4,
+      "characters": 7442,
+      "sha256": "27eda600f935b2520d695abad0206e61fec528bc0603e20dd8730488deb654c8"
+    },
+    "metrics": {
+      "total_tokens_consumed": 3343,
+      "prompt_tokens": 1932,
+      "completion_tokens": 1411,
+      "reasoning_tokens": 611,
+      "text_completion_tokens": 800,
+      "estimated_cost_usd": 0.000899,
+      "total_generation_time_ms": 12622,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 1932,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1411,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 12626
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "7ce89d1f-36b4-4e44-aa1c-fcfae6eff30f",
+      "title": "Masa, fuerza y aceleración: exploración experimental",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 5,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Fuerza neta y cambio de movimiento",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "fuerza_neta_y_aceleracion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar la relación conceptual entre fuerza neta, masa y aceleración."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Apoyar la comprensión de cómo una fuerza neta cambia el movimiento de un objeto."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Explorar experimentalmente masa, fuerza y aceleración",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "relacion_masa_fuerza_aceleracion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la interpretación de resultados experimentales sobre masa, fuerza y aceleración."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Distinguir fuerza aplicada de fuerza neta",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "fuerza_aplicada_y_fuerza_neta",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la identificación de la fuerza aplicada y la fuerza neta en una situación."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Comprobar la aplicación de las relaciones",
+          "node_type": "CHECKPOINT",
+          "bloom_level": "APPLY",
+          "concept_key": "aplicacion_relaciones_fuerza_movimiento",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Evaluar la aplicación de los conceptos a situaciones experimentales y de movimiento."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "CN.4.3.8"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 12662,
+      "prompt": {
+        "message_count": 4,
+        "characters": 7442,
+        "sha256": "27eda600f935b2520d695abad0206e61fec528bc0603e20dd8730488deb654c8"
+      },
+      "metrics": {
+        "total_tokens_consumed": 3343,
+        "prompt_tokens": 1932,
+        "completion_tokens": 1411,
+        "reasoning_tokens": 611,
+        "text_completion_tokens": 800,
+        "estimated_cost_usd": 0.000899,
+        "total_generation_time_ms": 12622,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 1932,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1411,
+        "validation_warnings": [],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 12626
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "7ce89d1f-36b4-4e44-aa1c-fcfae6eff30f",
+        "title": "Masa, fuerza y aceleración: exploración experimental",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 5,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Fuerza neta y cambio de movimiento",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "fuerza_neta_y_aceleracion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar la relación conceptual entre fuerza neta, masa y aceleración."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Apoyar la comprensión de cómo una fuerza neta cambia el movimiento de un objeto."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Explorar experimentalmente masa, fuerza y aceleración",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "relacion_masa_fuerza_aceleracion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la interpretación de resultados experimentales sobre masa, fuerza y aceleración."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Distinguir fuerza aplicada de fuerza neta",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "fuerza_aplicada_y_fuerza_neta",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la identificación de la fuerza aplicada y la fuerza neta en una situación."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Comprobar la aplicación de las relaciones",
+            "node_type": "CHECKPOINT",
+            "bloom_level": "APPLY",
+            "concept_key": "aplicacion_relaciones_fuerza_movimiento",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Evaluar la aplicación de los conceptos a situaciones experimentales y de movimiento."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "CN.4.3.8"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 37267,
+      "job_id": "dfb80ebf-4c2b-4189-991f-59a047ca9263",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 22521,
+        "completion_tokens": 4178,
+        "reasoning_tokens": 1786,
+        "text_completion_tokens": 2392,
+        "total_tokens": 26699,
+        "total_generation_time_ms": 37232,
+        "estimated_cost_usd": 0.003371,
+        "cache_hit_tokens": 10784,
+        "cache_miss_tokens": 11737
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 13286,
+          "prompt": {
+            "message_count": 4,
+            "characters": 20125,
+            "sha256": "814d7c17804f38ee285fe9ecafccf470f4f2a99d1fef8b839ebe017ba6519914"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6930,
+            "prompt_tokens": 5482,
+            "completion_tokens": 1448,
+            "reasoning_tokens": 801,
+            "text_completion_tokens": 647,
+            "estimated_cost_usd": 0.00103,
+            "total_generation_time_ms": 13284,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 2786,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1448,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 13285
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01"
+          ],
+          "wall_ms": 8189,
+          "prompt": {
+            "message_count": 4,
+            "characters": 20980,
+            "sha256": "577b212edf3fa728b4d7ab31d31a849607a54bd1dd487391aada5201e7e54c12"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6553,
+            "prompt_tokens": 5669,
+            "completion_tokens": 884,
+            "reasoning_tokens": 367,
+            "text_completion_tokens": 517,
+            "estimated_cost_usd": 0.000766,
+            "total_generation_time_ms": 8187,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 2973,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 884,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 8188
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "fuerza_neta_y_aceleracion"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01"
+          ],
+          "wall_ms": 8088,
+          "prompt": {
+            "message_count": 4,
+            "characters": 20670,
+            "sha256": "c0476c5738c08dcb8329c090a0f88cb8e0de74daadf1b457ad31ba9327c86afd"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6596,
+            "prompt_tokens": 5638,
+            "completion_tokens": 958,
+            "reasoning_tokens": 318,
+            "text_completion_tokens": 640,
+            "estimated_cost_usd": 0.0008,
+            "total_generation_time_ms": 8086,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 2942,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 958,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 8086
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "fuerza_neta_y_aceleracion",
+              "relacion_masa_fuerza_aceleracion"
+            ],
+            "misconceptions": [
+              "INVERSE_FORCE_ACCELERATION_RELATION",
+              "MASS_ONLY_DETERMINES_ACCELERATION"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 449
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01"
+          ],
+          "wall_ms": 7677,
+          "prompt": {
+            "message_count": 4,
+            "characters": 21060,
+            "sha256": "7ed402ad79697cb934a51dba1bd829387a5a9b9f300aa0b68e72041e17c2e520"
+          },
+          "metrics": {
+            "total_tokens_consumed": 6620,
+            "prompt_tokens": 5732,
+            "completion_tokens": 888,
+            "reasoning_tokens": 300,
+            "text_completion_tokens": 588,
+            "estimated_cost_usd": 0.000775,
+            "total_generation_time_ms": 7675,
+            "cache_hit_tokens": 2696,
+            "cache_miss_tokens": 3036,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v3",
+            "prompt_sha256": "95d0dad85b43f6e3e40ca920fc57b40cca09bbd0b3fc073dec9f552ab561f08a",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 888,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7676
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "fuerza_neta_y_aceleracion",
+              "relacion_masa_fuerza_aceleracion",
+              "fuerza_aplicada_y_fuerza_neta"
+            ],
+            "misconceptions": [
+              "INVERSE_FORCE_ACCELERATION_RELATION",
+              "MASS_ONLY_DETERMINES_ACCELERATION"
+            ],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "ec0b504a-b363-4347-a45b-5194806f6681",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "7ce89d1f-36b4-4e44-aa1c-fcfae6eff30f",
+        "bundle": {
+          "bundle_id": "2b384f37-019f-4cc2-913b-f40300cf99c9",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 5,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 612,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Fuerza neta y cambio de movimiento",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "fuerza_neta_y_aceleracion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 846
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 650
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Explorar experimentalmente masa, fuerza y aceleración",
+              "bloom_level": "APPLY",
+              "concept_key": "relacion_masa_fuerza_aceleracion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 417
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Distinguir fuerza aplicada de fuerza neta",
+              "bloom_level": "APPLY",
+              "concept_key": "fuerza_aplicada_y_fuerza_neta",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 1254
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Comprobar la aplicación de las relaciones",
+              "bloom_level": "APPLY",
+              "concept_key": "aplicacion_relaciones_fuerza_movimiento",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 330
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 10,
+          "mean_jaccard": 0.2073,
+          "max_jaccard": 0.3371,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Las fuerzas pueden cambiar el movimiento de un objeto. Para comprender cómo ocurre, es importante considerar la fuerza neta y la masa del objeto.\n\nLa fuerza neta es el resultado conjunto de las fuerzas que actúan sobre un objeto. La masa es una propiedad del objeto; no es una fuerza.\n\nSi las fuerzas se equilibran, la fuerza neta es cero y la velocidad del objeto no cambia: puede permanecer en reposo o continuar moviéndose con velocidad constante. Si la fuerza neta no es cero, la velocidad cambia; ese cambio se llama aceleración.\n\nAl comparar situaciones, si la masa se mantiene igual, una fuerza neta mayor produce mayor aceleración. Si la fuerza neta se mantiene igual, un objeto de mayor masa"
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina un carrito en un pasillo. Dos personas lo empujan en sentidos opuestos con la misma intensidad: sus empujes se equilibran. Si una persona empuja con más intensidad que la otra, el carrito cambia su velocidad hacia el lado del empuje más intenso.\n\nEn el ejemplo, los empujes opuestos se combinan para formar la fuerza neta. Cuando se equilibran, la fuerza neta es cero y no cambia la velocidad del carrito; esto no significa que necesariamente esté quieto. Cuando no se equilibran, la fuerza neta cambia su velocidad y produce aceleración. La masa es una propiedad del carrito: con la misma fuerza neta, un carrito de mayor masa acelera menos."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "PRACTICE_EXERCISE",
+            "excerpt": "En una experiencia se aplicó distinta fuerza neta al mismo objeto, cuya masa se mantuvo en 2 kg. En el ensayo A, la fuerza neta fue 2 N y la aceleración fue 1 m/s². En el ensayo B, la fuerza neta fue 4 N y la aceleración fue 2 m/s². ¿Qué conclusión está mejor respaldada por estos resultados?\n\nAl comparar los dos ensayos, ¿qué relación entre fuerza neta y aceleración se observa cuando la masa se mantiene constante?"
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 27,
+        "status": "APPROVED",
+        "published_sha256": "5e6a77e50f25ff8d23ea60dfde0221fd02b56af8810842c3c33ebb9445aed4fc"
+      }
+    }
+  },
+  "baseline": {
+    "ok": null,
+    "skipped": true
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 30042,
+      "prompt_tokens": 24453,
+      "completion_tokens": 5589,
+      "reasoning_tokens": 2397,
+      "cost_usd": 0.00427,
+      "cost_breakdown": {
+        "prompt_usd": 0.001475,
+        "completion_usd": 0.002795,
+        "total_usd": 0.004269,
+        "output_share": 0.6546
+      },
+      "generation_ms": 49854,
+      "wall_ms": 49929,
+      "attempts": 5,
+      "path_first_pass": true,
+      "cache_hit_tokens": 10784,
+      "cache_miss_tokens": 13669,
+      "node_count": 4,
+      "artifact_count": 5,
+      "words": 612,
+      "words_per_artifact": 122.4,
+      "cost_per_artifact": 0.000854,
+      "cost_per_1k_words": 0.006977,
+      "avg_node_ms": 9308.0,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 12662,
+      "slowest_node_ms": 13286
+    },
+    "one_shot": null,
+    "ratios": null
+  },
+  "finished_at": "2026-11-04T06:46:39.381696+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "3cc54f5ec52cdf650ef46f3bbbad320e9ae6456a51db53c4a0bf6c05e5972f2b"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "d5721e54006f96ab0ae84d5e7071c9a94d9b7cb16732dbaf97e8832d8ee152ec"
+    }
+  }
+}

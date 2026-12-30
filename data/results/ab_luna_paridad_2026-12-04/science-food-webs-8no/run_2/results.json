@@ -1,0 +1,1074 @@
+{
+  "run_id": "run_2",
+  "started_at": "2026-12-05T05:33:21.701904+00:00",
+  "config": {
+    "objective_id": "science-food-webs-8no",
+    "objective": "Usar modelos de cadenas y redes alimenticias para representar el flujo de energía y determinar el rol de productores, consumidores y descomponedores en cada nivel trófico.",
+    "subject": "NATURAL_SCIENCES",
+    "grade_level": "EGB_SUPERIOR_8VO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 2,
+    "cache_state": "warm_expected",
+    "arm_order": "skeleton_first",
+    "arms": "both",
+    "code": {
+      "commit": "01f9abfa1edfa029f783510da708346c27b390dc",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v2"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v2",
+        "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      },
+      "cloud.feedback_reformulation": {
+        "prompt_id": "cloud.feedback_reformulation",
+        "prompt_version": "feedback-reformulation-v1",
+        "prompt_sha256": "277d3b66f44bef05dd2cee9adf7eebcc715ad3dd734a5bf2eeefb64f3cef8a05"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 1,
+    "fragments": [
+      {
+        "curriculum_standard_code": "CN.4.1.11",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 205. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.5945,
+        "documented_misconceptions": [
+          {
+            "type": "ENERGY_RECYCLED",
+            "description": "Creer que la energía se recicla en el ecosistema: que los descomponedores la devuelven y las plantas la reutilizan, confundiendo el flujo de energía con el ciclo de la materia.",
+            "source": "Wernecke, Schütte, Schwanewedel & Harms (2018), Enhancing Conceptual Knowledge of Energy in Biology with Incorrect Representations, CBE—Life Sciences Education 17(1), ar5, introducción. https://doi.org/10.1187/cbe.17-07-0133"
+          },
+          {
+            "type": "PLANTS_ENERGY_FROM_SOIL",
+            "description": "Creer que las plantas obtienen parte de su energía del suelo, en lugar de la luz solar.",
+            "source": "Wernecke et al. (2018), introducción y diseño del diagrama. https://doi.org/10.1187/cbe.17-07-0133"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.1.11: Diseñar modelos representativos del flujo de energía en cadenas y redes alimenticias, explicar y demostrar el rol de los seres vivos en la trasmisión de energía en los diferentes niveles tróficos."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 5797,
+    "prompt": {
+      "message_count": 4,
+      "characters": 7539,
+      "sha256": "92e8658ea6b7d109edf6a8f113230fa0153fd4b44be497ec0288d273b8fe4512"
+    },
+    "metrics": {
+      "total_tokens_consumed": 3036,
+      "prompt_tokens": 1975,
+      "completion_tokens": 1061,
+      "reasoning_tokens": 416,
+      "text_completion_tokens": 645,
+      "estimated_cost_usd": 0.000551,
+      "total_generation_time_ms": 5769,
+      "cache_hit_tokens": 1972,
+      "cache_miss_tokens": 3,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1061,
+      "validation_warnings": [
+        "El nodo 'Representación de cadenas y redes alimenticias' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 5771
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "9afddc1b-2f4c-47ae-adf4-263b8a130762",
+      "title": "Flujo de energía en cadenas y redes alimenticias",
+      "node_count": 3,
+      "edge_count": 2,
+      "artifact_count": 5,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Roles de los seres vivos en los niveles tróficos",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "roles_niveles_troficos",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Apoyar la comprensión de los roles de los seres vivos en los niveles tróficos."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Relacionar los roles tróficos con un contexto familiar para el estudiantado."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Flujo de energía entre niveles tróficos",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "flujo_energia_niveles_troficos",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Mostrar un modelo guiado para seguir la transmisión de energía entre niveles tróficos."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Representación de cadenas y redes alimenticias",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "modelos_cadenas_redes_alimenticias",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la elaboración e interpretación de modelos de cadenas y redes alimenticias."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar la aplicación de los roles tróficos y del flujo de energía en modelos."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "CN.4.1.11"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 5797,
+      "prompt": {
+        "message_count": 4,
+        "characters": 7539,
+        "sha256": "92e8658ea6b7d109edf6a8f113230fa0153fd4b44be497ec0288d273b8fe4512"
+      },
+      "metrics": {
+        "total_tokens_consumed": 3036,
+        "prompt_tokens": 1975,
+        "completion_tokens": 1061,
+        "reasoning_tokens": 416,
+        "text_completion_tokens": 645,
+        "estimated_cost_usd": 0.000551,
+        "total_generation_time_ms": 5769,
+        "cache_hit_tokens": 1972,
+        "cache_miss_tokens": 3,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1061,
+        "validation_warnings": [
+          "El nodo 'Representación de cadenas y redes alimenticias' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 5771
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "9afddc1b-2f4c-47ae-adf4-263b8a130762",
+        "title": "Flujo de energía en cadenas y redes alimenticias",
+        "node_count": 3,
+        "edge_count": 2,
+        "artifact_count": 5,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Roles de los seres vivos en los niveles tróficos",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "roles_niveles_troficos",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Apoyar la comprensión de los roles de los seres vivos en los niveles tróficos."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Relacionar los roles tróficos con un contexto familiar para el estudiantado."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Flujo de energía entre niveles tróficos",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "flujo_energia_niveles_troficos",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Mostrar un modelo guiado para seguir la transmisión de energía entre niveles tróficos."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Representación de cadenas y redes alimenticias",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "modelos_cadenas_redes_alimenticias",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la elaboración e interpretación de modelos de cadenas y redes alimenticias."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar la aplicación de los roles tróficos y del flujo de energía en modelos."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "CN.4.1.11"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 19552,
+      "job_id": "c6969b72-9ade-4d46-97f6-bbc6c0d0595f",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 3,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 3,
+        "prompt_tokens": 8367,
+        "completion_tokens": 2978,
+        "reasoning_tokens": 1596,
+        "text_completion_tokens": 1382,
+        "total_tokens": 11345,
+        "total_generation_time_ms": 19521,
+        "estimated_cost_usd": 0.002326,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 8367
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 4307,
+          "prompt": {
+            "message_count": 4,
+            "characters": 10556,
+            "sha256": "cef3813c1c6843bb18817f510d2cf96c94348b3dabf8b0c375548e5cf1e370ee"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3287,
+            "prompt_tokens": 2686,
+            "completion_tokens": 601,
+            "reasoning_tokens": 299,
+            "text_completion_tokens": 302,
+            "estimated_cost_usd": 0.000569,
+            "total_generation_time_ms": 4301,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2686,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 601,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 4302
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01"
+          ],
+          "wall_ms": 3587,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11244,
+            "sha256": "cbd381324e0941301c7e2f0835478d8dc688ec4990c72f88515e01e6148568d2"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3320,
+            "prompt_tokens": 2845,
+            "completion_tokens": 475,
+            "reasoning_tokens": 273,
+            "text_completion_tokens": 202,
+            "estimated_cost_usd": 0.000522,
+            "total_generation_time_ms": 3580,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2845,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 475,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 3581
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "roles_niveles_troficos"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 749
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02"
+          ],
+          "wall_ms": 11647,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11159,
+            "sha256": "d316d8f022afab532a7b40a267f556a95ce456660c3e4599a3fc6559ef7bfd11"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4738,
+            "prompt_tokens": 2836,
+            "completion_tokens": 1902,
+            "reasoning_tokens": 1024,
+            "text_completion_tokens": 878,
+            "estimated_cost_usd": 0.001235,
+            "total_generation_time_ms": 11640,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2836,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1902,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 11641
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "roles_niveles_troficos",
+              "flujo_energia_niveles_troficos"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 604
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "74050c82-489b-44d2-826d-96ec5dbdaea3",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "9afddc1b-2f4c-47ae-adf4-263b8a130762",
+        "bundle": {
+          "bundle_id": "04dbca16-dd75-442d-b7bf-cdaf2424f848",
+          "version": 1,
+          "node_count": 3,
+          "edge_count": 2,
+          "artifact_count": 5,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 325,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Roles de los seres vivos en los niveles tróficos",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "roles_niveles_troficos",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 383
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 294
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Flujo de energía entre niveles tróficos",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "flujo_energia_niveles_troficos",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 575
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Representación de cadenas y redes alimenticias",
+              "bloom_level": "APPLY",
+              "concept_key": "modelos_cadenas_redes_alimenticias",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 526
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 171
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 10,
+          "mean_jaccard": 0.1817,
+          "max_jaccard": 0.2969,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "En una cadena alimenticia, los seres vivos cumplen distintos roles. Los productores, como las plantas, elaboran su propio alimento. Los consumidores obtienen alimento al comer plantas u otros seres vivos. Los descomponedores, como algunos hongos y bacterias, descomponen restos de seres vivos. Estos roles permiten reconocer qué función cumple cada organismo en los niveles tróficos."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Imagina un huerto: las plantas producen su propio alimento; un caracol que come hojas es consumidor; y los hongos que descomponen restos de plantas cumplen el rol de descomponedores. Como en un equipo, cada uno tiene una función distinta. Observa qué hace cada ser vivo para identificar su rol."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Ejemplo guiado: sigue la energía en la secuencia luz solar → hierba → saltamontes → rana.\n\n1. La hierba es productora y capta energía de la luz solar para elaborar su alimento. No obtiene esa energía del suelo.\n2. Cuando el saltamontes come hierba, recibe energía que estaba en la hierba. El saltamontes es consumidor.\n3. Cuando la rana come al saltamontes, recibe energía que pasó por esos niveles. La rana también es consumidora.\n\nAsí, el modelo muestra la transmisión de energía desde la luz solar hacia los seres vivos, a medida que un organismo sirve de alimento a otro."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 1,
+        "status": "APPROVED",
+        "published_sha256": "b6d658acfbdc315230343fc5ebe9b956792213d0a21be6e1f565dc06e0cff44e"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 48615,
+    "prompt": {
+      "message_count": 4,
+      "characters": 10817,
+      "sha256": "877e5edb5ebea1a99316e04423627924b385971f1e31f2ac474f8fa072e69491"
+    },
+    "metrics": {
+      "total_tokens_consumed": 18782,
+      "prompt_tokens": 9067,
+      "completion_tokens": 9715,
+      "reasoning_tokens": 1365,
+      "text_completion_tokens": 8350,
+      "estimated_cost_usd": 0.005243,
+      "total_generation_time_ms": 48601,
+      "cache_hit_tokens": 5784,
+      "cache_miss_tokens": 3283,
+      "regeneration_attempts": 2,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v2",
+      "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop",
+        "stop"
+      ],
+      "price_periods": [
+        null,
+        null
+      ],
+      "max_call_completion_tokens": 5601,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 48610
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'nodes.0.artifacts.0.content_payload.assessment_rubric': {'question_prompt': '', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.1.artifacts.0.content_payload.assessment_rubric': {'question_prompt': '', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.2.artifacts.0.content_payload.assessment_rubric': {'question_prompt': '', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.2.artifacts.1.content_payload.assessment_rubric': {'question_prompt': '', 'options': []} is not valid under any of the given schemas",
+            "Campo 'nodes.3.artifacts.0.content_payload.assessment_rubric': {'question_prompt': '', 'options': []} is not valid under any of the given schemas"
+          ],
+          "total_tokens": 7009,
+          "generation_time_ms": 21743,
+          "completion_tokens": 4114,
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "7d2c4a91-6b83-4f10-ae57-9c1b2d8e6f40",
+      "version": 1,
+      "node_count": 5,
+      "edge_count": 5,
+      "artifact_count": 7,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 433,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Roles y flujo de energía en los niveles tróficos",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "roles_flujo_energia",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 552
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Una ruta de energía como recorrido",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "analogia_ruta_energia",
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 453
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Construir e interpretar una cadena alimenticia",
+          "bloom_level": "APPLY",
+          "concept_key": "construir_cadena_alimenticia",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 526
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 340
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 116
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Apoyo: revisar la dirección de las flechas y los roles",
+          "bloom_level": "APPLY",
+          "concept_key": "remediar_direccion_y_roles",
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 501
+            }
+          ]
+        },
+        {
+          "node_id": "node_05",
+          "title": "Comprobar la aplicación del modelo",
+          "bloom_level": "APPLY",
+          "concept_key": "evaluar_modelo_flujo_energia",
+          "artifacts": [
+            {
+              "artifact_id": "art_05_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 159
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_03",
+          "target": "node_05",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_04",
+          "target": "node_05",
+          "type": "PREREQUISITE"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 21,
+      "mean_jaccard": 0.2204,
+      "max_jaccard": 0.6087,
+      "pairs_over_0_5": 1,
+      "pairs_over_0_5_rate": 0.0476,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01",
+        "artifact_id": "art_01_01",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Una cadena alimenticia representa cómo se transmite la energía entre seres vivos. Las flechas muestran la dirección del flujo: desde el organismo que sirve de alimento hacia el que lo consume. Los productores, como las plantas, usan la energía de la luz solar para producir su alimento. Los consumidores obtienen energía al alimentarse de otros seres vivos. Los descomponedores obtienen energía de restos de seres vivos y contribuyen a descomponerlos. La energía fluye por el ecosistema; no regresa a las plantas para reutilizarse como si se reciclara."
+      },
+      {
+        "node_id": "node_02",
+        "artifact_id": "art_02_01",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina que la energía sigue una ruta de entrega. La luz solar es la fuente que permite que una planta, el productor, almacene energía en el alimento que produce. Un consumidor recibe parte de esa energía al alimentarse de la planta o de otro consumidor. Un descomponedor obtiene energía de restos de seres vivos. Las flechas del modelo son como señales que indican hacia dónde continúa la energía; no indican que la energía vuelva al inicio de la ruta."
+      },
+      {
+        "node_id": "node_03",
+        "artifact_id": "art_03_01",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Ejemplo: en una cadena formada por hierba, conejo y zorro, representa el flujo con las flechas hierba → conejo → zorro. La hierba es productora porque usa la energía de la luz solar para producir su alimento. El conejo es consumidor porque obtiene energía al alimentarse de la hierba. El zorro es consumidor porque obtiene energía al alimentarse del conejo. Si se agregan hongos que obtienen energía de restos de estos seres vivos, se representan como descomponedores; no se dibuja una flecha que devuelva energía a la hierba."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 14381,
+      "prompt_tokens": 10342,
+      "completion_tokens": 4039,
+      "reasoning_tokens": 2012,
+      "cost_usd": 0.002877,
+      "cost_breakdown": {
+        "prompt_usd": 0.000857,
+        "completion_usd": 0.00202,
+        "total_usd": 0.002876,
+        "output_share": 0.7021
+      },
+      "generation_ms": 25290,
+      "wall_ms": 25349,
+      "attempts": 4,
+      "path_first_pass": true,
+      "cache_hit_tokens": 1972,
+      "cache_miss_tokens": 8370,
+      "node_count": 3,
+      "artifact_count": 5,
+      "words": 325,
+      "words_per_artifact": 65.0,
+      "cost_per_artifact": 0.000575,
+      "cost_per_1k_words": 0.008852,
+      "avg_node_ms": 6507.0,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 5797,
+      "slowest_node_ms": 11647
+    },
+    "one_shot": {
+      "tokens": 18782,
+      "prompt_tokens": 9067,
+      "completion_tokens": 9715,
+      "reasoning_tokens": 1365,
+      "cost_usd": 0.005243,
+      "cost_breakdown": {
+        "prompt_usd": 0.000386,
+        "completion_usd": 0.004857,
+        "total_usd": 0.005244,
+        "output_share": 0.9264
+      },
+      "generation_ms": 48601,
+      "wall_ms": 48615,
+      "attempts": 2,
+      "path_first_pass": false,
+      "cache_hit_tokens": 5784,
+      "cache_miss_tokens": 3283,
+      "node_count": 5,
+      "artifact_count": 7,
+      "words": 433,
+      "words_per_artifact": 61.9,
+      "cost_per_artifact": 0.000749,
+      "cost_per_1k_words": 0.012109
+    },
+    "ratios": {
+      "tokens": 0.7657,
+      "cost_usd": 0.5487,
+      "generation_ms": 0.5204,
+      "wall_ms": 0.5214,
+      "cost_per_1k_words": 0.731,
+      "cost_per_artifact": 0.7677
+    }
+  },
+  "finished_at": "2026-12-05T05:34:35.706984+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "44c21962808cccc3dbb663fcf5476a0d32a142aae57c3e0258bf232335b0fd0f"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "ffbf0629ab56b3eba23ec7d2c8a7e94d88ebff0f1d955a5777221e0ef3e77fb5"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "7114e26acaf3eef6da5fe51365db16defbf8f377537278ca0419d8743c8e085c"
+    }
+  }
+}

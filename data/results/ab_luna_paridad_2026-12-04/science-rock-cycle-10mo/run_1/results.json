@@ -1,0 +1,1210 @@
+{
+  "run_id": "run_1",
+  "started_at": "2026-12-05T05:17:47.795976+00:00",
+  "config": {
+    "objective_id": "science-rock-cycle-10mo",
+    "objective": "Analizar el ciclo de las rocas para relacionar los procesos de formación de las rocas ígneas, sedimentarias y metamórficas con su composición.",
+    "subject": "NATURAL_SCIENCES",
+    "grade_level": "EGB_SUPERIOR_10MO",
+    "bloom_target": "ANALYZE",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 1,
+    "cache_state": "cold_expected",
+    "arm_order": "baseline_first",
+    "arms": "both",
+    "code": {
+      "commit": "01f9abfa1edfa029f783510da708346c27b390dc",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.6-3-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v2"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v2",
+        "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      },
+      "cloud.feedback_reformulation": {
+        "prompt_id": "cloud.feedback_reformulation",
+        "prompt_version": "feedback-reformulation-v1",
+        "prompt_sha256": "277d3b66f44bef05dd2cee9adf7eebcc715ad3dd734a5bf2eeefb64f3cef8a05"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 2,
+    "fragments": [
+      {
+        "curriculum_standard_code": "CN.4.4.17",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 210. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.7358,
+        "documented_misconceptions": [
+          {
+            "type": "ROCKS_GROW",
+            "description": "Creer que las rocas o los guijarros crecen como seres vivos.",
+            "source": "Kusnick (2002), Growing pebbles and conceptual prisms: understanding the source of student misconceptions about rock formation, Journal of Geoscience Education 50, pp. 31-39 (resumen en SERC). https://serc.carleton.edu/resources/40037.html"
+          },
+          {
+            "type": "SEDIMENTARY_FROM_DRYING_PUDDLES",
+            "description": "Creer que las rocas sedimentarias se forman cuando se secan los charcos, sin compactación ni cementación de sedimentos durante largos periodos.",
+            "source": "Kusnick (2002), resumen en SERC. https://serc.carleton.edu/resources/40037.html"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.4.17: Indagar sobre la formación y el ciclo de las rocas, clasificarlas y describirlas de acuerdo a los procesos de formación y su composición."
+      },
+      {
+        "curriculum_standard_code": "CN.4.5.5",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Ciencias Naturales (MINEDUC, 2019), p. 211. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.2435,
+        "documented_misconceptions": [
+          {
+            "type": "ONLY_DIRECT_CAUSES",
+            "description": "Reconocer solo causas directas y visibles de la pérdida de hábitats (tala, incendios, contaminación, caza) y omitir causas indirectas como el consumo, el crecimiento de la población o las obras de infraestructura.",
+            "source": "González García & Salinas Hernández, Conocimientos y concepciones sobre biodiversidad en alumnos de educación secundaria (manuscrito de los autores, Universidad de Granada, entregado en 2004), pp. 10-11. https://wpd.ugr.es/~pagoga/wp-content/uploads/2023/05/biodiversidad.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño CN.4.5.5: Indagar, con uso de las TIC y otros recursos, y analizar las causas de los impactos de las actividades humanas en los hábitats, inferir sus consecuencias y discutir los resultados."
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 6112,
+    "prompt": {
+      "message_count": 4,
+      "characters": 8431,
+      "sha256": "37186c2033c9c26119f23568316d0bd5d6919a0bd2ec64b1781706094e5a82fc"
+    },
+    "metrics": {
+      "total_tokens_consumed": 3338,
+      "prompt_tokens": 2208,
+      "completion_tokens": 1130,
+      "reasoning_tokens": 291,
+      "text_completion_tokens": 839,
+      "estimated_cost_usd": 0.000786,
+      "total_generation_time_ms": 6084,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 2208,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1130,
+      "validation_warnings": [
+        "El nodo 'Clasificación por formación y composición' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Relaciones entre los procesos del ciclo de las rocas' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Análisis integrado del ciclo y la composición' (node_04) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 6087
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "c0727a3a-1212-4076-bb69-8b9151fc462d",
+      "title": "Ciclo de las rocas: formación, clasificación y composición",
+      "node_count": 4,
+      "edge_count": 3,
+      "artifact_count": 6,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Procesos de formación de las rocas",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "procesos_formacion_rocas",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar los procesos de formación de las rocas de acuerdo con la destreza CN.4.4.17."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Apoyar la comprensión de que las rocas se forman mediante procesos y no crecen como seres vivos."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Clasificación por formación y composición",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "clasificacion_rocas_composicion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar cómo relacionar características de una roca con su proceso de formación y composición."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la clasificación de ejemplos de rocas usando criterios de formación y composición."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Relaciones entre los procesos del ciclo de las rocas",
+          "node_type": "STANDARD",
+          "bloom_level": "ANALYZE",
+          "concept_key": "relaciones_ciclo_rocas",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la capacidad de relacionar procesos de formación con tipos y composición de rocas."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Análisis integrado del ciclo y la composición",
+          "node_type": "STANDARD",
+          "bloom_level": "ANALYZE",
+          "concept_key": "analisis_integrado_ciclo_composicion",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Analizar un caso de rocas y justificar relaciones entre su formación, clasificación y composición."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "CN.4.4.17",
+        "CN.4.5.5"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 6112,
+      "prompt": {
+        "message_count": 4,
+        "characters": 8431,
+        "sha256": "37186c2033c9c26119f23568316d0bd5d6919a0bd2ec64b1781706094e5a82fc"
+      },
+      "metrics": {
+        "total_tokens_consumed": 3338,
+        "prompt_tokens": 2208,
+        "completion_tokens": 1130,
+        "reasoning_tokens": 291,
+        "text_completion_tokens": 839,
+        "estimated_cost_usd": 0.000786,
+        "total_generation_time_ms": 6084,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 2208,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1130,
+        "validation_warnings": [
+          "El nodo 'Clasificación por formación y composición' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Relaciones entre los procesos del ciclo de las rocas' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Análisis integrado del ciclo y la composición' (node_04) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 6087
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "c0727a3a-1212-4076-bb69-8b9151fc462d",
+        "title": "Ciclo de las rocas: formación, clasificación y composición",
+        "node_count": 4,
+        "edge_count": 3,
+        "artifact_count": 6,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Procesos de formación de las rocas",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "procesos_formacion_rocas",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar los procesos de formación de las rocas de acuerdo con la destreza CN.4.4.17."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Apoyar la comprensión de que las rocas se forman mediante procesos y no crecen como seres vivos."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Clasificación por formación y composición",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "clasificacion_rocas_composicion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar cómo relacionar características de una roca con su proceso de formación y composición."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la clasificación de ejemplos de rocas usando criterios de formación y composición."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Relaciones entre los procesos del ciclo de las rocas",
+            "node_type": "STANDARD",
+            "bloom_level": "ANALYZE",
+            "concept_key": "relaciones_ciclo_rocas",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la capacidad de relacionar procesos de formación con tipos y composición de rocas."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Análisis integrado del ciclo y la composición",
+            "node_type": "STANDARD",
+            "bloom_level": "ANALYZE",
+            "concept_key": "analisis_integrado_ciclo_composicion",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Analizar un caso de rocas y justificar relaciones entre su formación, clasificación y composición."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "CN.4.4.17",
+          "CN.4.5.5"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 26897,
+      "job_id": "0d3fddd8-5014-4d3d-b3dc-ffa8a228e931",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 4,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 4,
+        "prompt_tokens": 12203,
+        "completion_tokens": 4104,
+        "reasoning_tokens": 2485,
+        "text_completion_tokens": 1619,
+        "total_tokens": 16307,
+        "total_generation_time_ms": 26860,
+        "estimated_cost_usd": 0.003272,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 12203
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02"
+          ],
+          "wall_ms": 6226,
+          "prompt": {
+            "message_count": 4,
+            "characters": 10815,
+            "sha256": "e18c403d55b753fb297c72256b8a6022aa1ec8970e6671f2ba074a446433b6cb"
+          },
+          "metrics": {
+            "total_tokens_consumed": 3636,
+            "prompt_tokens": 2757,
+            "completion_tokens": 879,
+            "reasoning_tokens": 492,
+            "text_completion_tokens": 387,
+            "estimated_cost_usd": 0.000715,
+            "total_generation_time_ms": 6219,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2757,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 879,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 6220
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 7458,
+          "prompt": {
+            "message_count": 4,
+            "characters": 11779,
+            "sha256": "6bf7cf54409ff7b5c54c34dca507e48074a3ba91a4b69a29ca48bc8185df7d91"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4153,
+            "prompt_tokens": 2985,
+            "completion_tokens": 1168,
+            "reasoning_tokens": 689,
+            "text_completion_tokens": 479,
+            "estimated_cost_usd": 0.000883,
+            "total_generation_time_ms": 7451,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 2985,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1168,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7452
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "procesos_formacion_rocas"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01"
+          ],
+          "wall_ms": 6375,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12743,
+            "sha256": "533e57ed8a00be274fe7782bc9215e079b252101648f195f252f9e4e2eefb86a"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4246,
+            "prompt_tokens": 3254,
+            "completion_tokens": 992,
+            "reasoning_tokens": 512,
+            "text_completion_tokens": 480,
+            "estimated_cost_usd": 0.000821,
+            "total_generation_time_ms": 6369,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3254,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 992,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 6370
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "procesos_formacion_rocas",
+              "clasificacion_rocas_composicion"
+            ],
+            "misconceptions": [],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01"
+          ],
+          "wall_ms": 6827,
+          "prompt": {
+            "message_count": 4,
+            "characters": 12549,
+            "sha256": "ebd224aecd8901e8a08ee00e6b75e4a6166beade91acfbc405eeabf042bef157"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4272,
+            "prompt_tokens": 3207,
+            "completion_tokens": 1065,
+            "reasoning_tokens": 792,
+            "text_completion_tokens": 273,
+            "estimated_cost_usd": 0.000853,
+            "total_generation_time_ms": 6821,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3207,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1065,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 6821
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "procesos_formacion_rocas",
+              "clasificacion_rocas_composicion",
+              "relaciones_ciclo_rocas"
+            ],
+            "misconceptions": [
+              "CLASSIFICATION_BY_COMPOSITION_ONLY",
+              "SEDIMENTARY_FROM_DRYING_PUDDLES"
+            ],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 441
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "ca659159-5604-4834-8be3-ba056c3ac1d7",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "c0727a3a-1212-4076-bb69-8b9151fc462d",
+        "bundle": {
+          "bundle_id": "50af9351-400e-4f54-9d11-01fb16b01ad6",
+          "version": 1,
+          "node_count": 4,
+          "edge_count": 3,
+          "artifact_count": 6,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 571,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Procesos de formación de las rocas",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "procesos_formacion_rocas",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 558
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 523
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Clasificación por formación y composición",
+              "bloom_level": "APPLY",
+              "concept_key": "clasificacion_rocas_composicion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 532
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 683
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Relaciones entre los procesos del ciclo de las rocas",
+              "bloom_level": "ANALYZE",
+              "concept_key": "relaciones_ciclo_rocas",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 406
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Análisis integrado del ciclo y la composición",
+              "bloom_level": "ANALYZE",
+              "concept_key": "analisis_integrado_ciclo_composicion",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 688
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 15,
+          "mean_jaccard": 0.2551,
+          "max_jaccard": 0.4242,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Las rocas se forman mediante procesos naturales; no crecen como los seres vivos. Según el proceso de formación, se distinguen tres tipos principales: las rocas ígneas se forman cuando el magma o la lava se enfrían y se solidifican; las sedimentarias, cuando los sedimentos se acumulan y, con el tiempo, se compactan y cementan; y las metamórficas, cuando una roca cambia por la acción del calor y la presión sin llegar a fundirse. Estos procesos forman parte del ciclo de las rocas: los materiales pueden transformarse y dar origen a distintos tipos de roca."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Piensa en una misma masa de materiales que puede seguir distintas rutas de transformación, como una preparación que cambia según el proceso aplicado. Si se enfría y se endurece, recuerda la formación de una roca ígnea; si se acumula en capas y se comprime con el tiempo, recuerda la de una sedimentaria; y si una roca cambia por el calor y la presión sin fundirse, recuerda la de una metamórfica. La comparación ayuda a distinguir procesos, pero las rocas no son seres vivos ni crecen: se forman mediante cambios naturales."
+          },
+          {
+            "node_id": "node_02",
+            "artifact_id": "art_02_01",
+            "artifact_type": "WORKED_EXAMPLE",
+            "excerpt": "Ejemplo resuelto: una ficha describe la muestra A así: «Se originó cuando el magma se enfrió y se solidificó. Su composición registrada incluye los componentes minerales M y N». Para clasificarla, relacionamos la evidencia del proceso con el tipo de roca: el enfriamiento y la solidificación del magma corresponden a una roca ígnea. Los componentes M y N describen su composición; por sí solos, esos nombres no reemplazan la evidencia sobre cómo se formó. Conclusión: la muestra A es ígnea y su composición registrada incluye M y N."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 2,
+        "status": "APPROVED",
+        "published_sha256": "d19a1d2a657a690847b357609ac5d08373e785d190fd2f15678d5aa9e7918cca"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 29857,
+    "prompt": {
+      "message_count": 4,
+      "characters": 11721,
+      "sha256": "6c6177ea766d79017072b8148caf1ac8674e72eafa62c0020b1dc1e5b4274d7e"
+    },
+    "metrics": {
+      "total_tokens_consumed": 8245,
+      "prompt_tokens": 3150,
+      "completion_tokens": 5095,
+      "reasoning_tokens": 821,
+      "text_completion_tokens": 4274,
+      "estimated_cost_usd": 0.002766,
+      "total_generation_time_ms": 29848,
+      "cache_hit_tokens": 1075,
+      "cache_miss_tokens": 2075,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v2",
+      "prompt_sha256": "a047d5b16d3aaf62fc510922c982b144327f1b6983bdfdeae539cb41524ebe93",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 5095,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 29851
+        }
+      ],
+      "failed_attempts": []
+    },
+    "bundle": {
+      "bundle_id": "7a4e1d92-6c3b-4f81-9a25-3e8b0d6f2c14",
+      "version": 1,
+      "node_count": 4,
+      "edge_count": 4,
+      "artifact_count": 9,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 501,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Clasificamos las rocas por su formación",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "clasificacion_rocas_formacion_composicion",
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 496
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 551
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Relacionamos evidencias con procesos de formación",
+          "bloom_level": "APPLY",
+          "concept_key": "evidencias_y_procesos_de_formacion",
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 419
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 300
+            },
+            {
+              "artifact_id": "art_02_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 174
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Revisamos una idea frecuente sobre los sedimentos",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "remediacion_formacion_sedimentaria",
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 476
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 125
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Analizamos relaciones dentro del ciclo de las rocas",
+          "bloom_level": "ANALYZE",
+          "concept_key": "analisis_ciclo_rocas_procesos_composicion",
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 395
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 210
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_02",
+          "target": "node_04",
+          "type": "ACCELERATION_SHORTCUT"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 36,
+      "mean_jaccard": 0.1818,
+      "max_jaccard": 0.2727,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01",
+        "artifact_id": "art_01_01",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Las rocas se clasifican según los procesos que las forman y su composición. Las rocas ígneas se originan cuando el magma o la lava se enfrían y solidifican. Las sedimentarias se forman cuando los sedimentos se acumulan y, con el tiempo, se compactan y cementan. Las metamórficas proceden de rocas preexistentes que cambian por efecto del calor y la presión, sin llegar a fundirse. La composición mineral y las características observables ayudan a relacionar cada roca con su proceso de formación."
+      },
+      {
+        "node_id": "node_01",
+        "artifact_id": "art_01_02",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Imagina tres maneras distintas de transformar materiales. Un líquido que se enfría y se endurece recuerda la formación de una roca ígnea. Un conjunto de partículas que se deposita en capas y queda unido con el tiempo ayuda a imaginar una roca sedimentaria. Una pieza de material que cambia por calor y presión, pero no se derrite, sirve para representar la formación de una roca metamórfica. La analogía orienta la comparación de procesos, pero las rocas reales se forman mediante procesos geológicos y pueden tener composiciones minerales diferentes."
+      },
+      {
+        "node_id": "node_02",
+        "artifact_id": "art_02_01",
+        "artifact_type": "WORKED_EXAMPLE",
+        "excerpt": "Ejemplo: una muestra presenta granos o fragmentos unidos en capas. Para clasificarla, relacionamos la evidencia con el proceso: los fragmentos pueden ser sedimentos que se acumularon y luego se compactaron y cementaron. Por ello, la muestra es compatible con una roca sedimentaria. La clasificación se apoya en el proceso de formación y en la composición observable; no basta con decir que la muestra parece una piedra."
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 19645,
+      "prompt_tokens": 14411,
+      "completion_tokens": 5234,
+      "reasoning_tokens": 2776,
+      "cost_usd": 0.004058,
+      "cost_breakdown": {
+        "prompt_usd": 0.001441,
+        "completion_usd": 0.002617,
+        "total_usd": 0.004058,
+        "output_share": 0.6449
+      },
+      "generation_ms": 32944,
+      "wall_ms": 33009,
+      "attempts": 5,
+      "path_first_pass": true,
+      "cache_hit_tokens": 0,
+      "cache_miss_tokens": 14411,
+      "node_count": 4,
+      "artifact_count": 6,
+      "words": 571,
+      "words_per_artifact": 95.2,
+      "cost_per_artifact": 0.000676,
+      "cost_per_1k_words": 0.007107,
+      "avg_node_ms": 6715.0,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 6112,
+      "slowest_node_ms": 7458
+    },
+    "one_shot": {
+      "tokens": 8245,
+      "prompt_tokens": 3150,
+      "completion_tokens": 5095,
+      "reasoning_tokens": 821,
+      "cost_usd": 0.002766,
+      "cost_breakdown": {
+        "prompt_usd": 0.000218,
+        "completion_usd": 0.002547,
+        "total_usd": 0.002766,
+        "output_share": 0.9211
+      },
+      "generation_ms": 29848,
+      "wall_ms": 29857,
+      "attempts": 1,
+      "path_first_pass": true,
+      "cache_hit_tokens": 1075,
+      "cache_miss_tokens": 2075,
+      "node_count": 4,
+      "artifact_count": 9,
+      "words": 501,
+      "words_per_artifact": 55.7,
+      "cost_per_artifact": 0.000307,
+      "cost_per_1k_words": 0.005521
+    },
+    "ratios": {
+      "tokens": 2.3827,
+      "cost_usd": 1.4671,
+      "generation_ms": 1.1037,
+      "wall_ms": 1.1056,
+      "cost_per_1k_words": 1.2873,
+      "cost_per_artifact": 2.202
+    }
+  },
+  "finished_at": "2026-12-05T05:18:50.703963+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "d7e249de9fa5b02ba9637727f93af127d821b66e8ab0f7cf60addab10352c2da"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "7894c2141fe81f694ae56f197dc053cfec3b55e90a1e81a326840c528fecdcd4"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "2fb942d3f687d37f6b2f05f0411275e4b87dc1ad415acf8038afd289fba084e4"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "descripcion": "Curso y unidades del prototipo. Cada unidad es un camino de aprendizaje (grafo). La unidad 'camino' usa el bundle de ejemplo (bundle_ecuaciones_9no.json); las demás agrupan los ejercicios de prueba (ejercicios_prueba.json) por tema. La agrupación y los prerrequisitos se redactaron para el prototipo (origin PROTOTYPE_AUTHORED): debe validarlos un docente.",
+  "curso": {
+    "id": "matematica",
+    "titulo": "Matemática",
+    "nivel": "EGB Superior",
+    "descripcion": "Números, álgebra, geometría y estadística del currículo de 8.º a 10.º"
+  },
+  "unidades": [
+    {
+      "id": "u_numeros",
+      "titulo": "Números racionales y operaciones",
+      "descripcion": "Fracciones y decimales, propiedad distributiva, notación científica y radicales.",
+      "nodos": ["corta_racionales_decimal", "corta_propiedad_distributiva", "corta_notacion_cientifica", "multiturno_racionalizacion"],
+      "prerrequisitos": [
+        ["corta_racionales_decimal", "corta_propiedad_distributiva"],
+        ["corta_racionales_decimal", "corta_notacion_cientifica"],
+        ["corta_propiedad_distributiva", "multiturno_racionalizacion"],
+        ["corta_notacion_cientifica", "multiturno_racionalizacion"]
+      ]
+    },
+    {
+      "id": "u_ecuaciones",
+      "camino": "bundle"
+    },
+    {
+      "id": "u_algebra",
+      "titulo": "Inecuaciones, sistemas y funciones",
+      "descripcion": "Inecuaciones lineales, sistemas de ecuaciones y funciones lineal y cuadrática.",
+      "nodos": ["media_inecuaciones", "razonamiento_sistema_ecuaciones", "media_funcion_lineal", "multiturno_funcion_cuadratica"],
+      "prerrequisitos": [
+        ["media_inecuaciones", "media_funcion_lineal"],
+        ["razonamiento_sistema_ecuaciones", "media_funcion_lineal"],
+        ["media_funcion_lineal", "multiturno_funcion_cuadratica"]
+      ]
+    },
+    {
+      "id": "u_geometria",
+      "titulo": "Proporcionalidad y geometría",
+      "descripcion": "Reparto proporcional, semejanza, teorema de Pitágoras, razones trigonométricas y volumen.",
+      "nodos": ["razonamiento_presupuesto", "media_semejanza_thales", "razonamiento_pitagoras", "multiturno_razones_trigonometricas", "extensa_volumen_solidos"],
+      "prerrequisitos": [
+        ["razonamiento_presupuesto", "media_semejanza_thales"],
+        ["media_semejanza_thales", "razonamiento_pitagoras"],
+        ["razonamiento_pitagoras", "multiturno_razones_trigonometricas"],
+        ["razonamiento_pitagoras", "extensa_volumen_solidos"]
+      ]
+    },
+    {
+      "id": "u_estadistica",
+      "titulo": "Estadística y probabilidad",
+      "descripcion": "Medidas de tendencia central y probabilidad con combinaciones.",
+      "nodos": ["extensa_medidas_tendencia_central", "extensa_probabilidad_combinatoria"],
+      "prerrequisitos": [
+        ["extensa_medidas_tendencia_central", "extensa_probabilidad_combinatoria"]
+      ]
+    }
+  ]
+}

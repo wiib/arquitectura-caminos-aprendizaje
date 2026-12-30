@@ -1,0 +1,93 @@
+{
+  "definition": {
+    "contract_enum_fields": [
+      "node_type",
+      "edge_type",
+      "artifact_type",
+      "feedback_category"
+    ],
+    "contract_required_fields": [
+      "concept_key",
+      "text_content"
+    ],
+    "first_pass": "baseline.metrics.regeneration_attempts == 1",
+    "error_limit_per_attempt": 10,
+    "errors_by_kind": "enum = valor fuera de los enumerados del contrato; other = cualquier otro error de esquema o de Pydantic (campos obligatorios incluidos)"
+  },
+  "runs": [
+    {
+      "run_dir": "ab_2026-10-22",
+      "one_shot_with_metrics": 33,
+      "first_pass": 9,
+      "failed_first_attempt_with_errors": 24,
+      "failed_only_by_contract_fields": 20,
+      "of_which_hit_error_limit": 2,
+      "failed_first_attempts_hitting_error_limit": 3,
+      "failed_first_attempts_with_an_enum_error": 24,
+      "failed_first_attempts_only_enum_errors": 19,
+      "errors_by_kind": {
+        "enum": 125,
+        "other": 12
+      },
+      "error_classes": {
+        "feedback_category:enum": 117,
+        "edge_type:enum": 8,
+        "text_content:required": 5,
+        "otro:curriculum_metadata.rag_source_references.N": 5,
+        "otro:version": 1,
+        "otro:nodes.N.artifacts.N.content_payload.assessment_rubric": 1
+      }
+    },
+    {
+      "run_dir": "ab_luna_2026-11-12_corrida2",
+      "one_shot_with_metrics": 36,
+      "first_pass": 0,
+      "failed_first_attempt_with_errors": 36,
+      "failed_only_by_contract_fields": 30,
+      "of_which_hit_error_limit": 7,
+      "failed_first_attempts_hitting_error_limit": 8,
+      "failed_first_attempts_with_an_enum_error": 36,
+      "failed_first_attempts_only_enum_errors": 18,
+      "errors_by_kind": {
+        "enum": 203,
+        "other": 46
+      },
+      "error_classes": {
+        "feedback_category:enum": 73,
+        "edge_type:enum": 66,
+        "node_type:enum": 63,
+        "text_content:required": 33,
+        "otro:curriculum_metadata.rag_source_references.N": 7,
+        "concept_key:required": 3,
+        "otro:curriculum_metadata": 2,
+        "otro:nodes.N.artifacts.N.content_payload.assessment_rubric": 1,
+        "artifact_type:enum": 1
+      }
+    },
+    {
+      "run_dir": "ab_luna_confirmatoria_2026-11-24",
+      "one_shot_with_metrics": 35,
+      "first_pass": 1,
+      "failed_first_attempt_with_errors": 34,
+      "failed_only_by_contract_fields": 28,
+      "of_which_hit_error_limit": 9,
+      "failed_first_attempts_hitting_error_limit": 10,
+      "failed_first_attempts_with_an_enum_error": 34,
+      "failed_first_attempts_only_enum_errors": 19,
+      "errors_by_kind": {
+        "enum": 207,
+        "other": 29
+      },
+      "error_classes": {
+        "node_type:enum": 80,
+        "feedback_category:enum": 78,
+        "edge_type:enum": 49,
+        "text_content:required": 13,
+        "concept_key:required": 9,
+        "otro:curriculum_metadata.rag_source_references.N": 4,
+        "otro:curriculum_metadata": 2,
+        "otro:nodes.N.artifacts.N.content_payload.assessment_rubric": 1
+      }
+    }
+  ]
+}

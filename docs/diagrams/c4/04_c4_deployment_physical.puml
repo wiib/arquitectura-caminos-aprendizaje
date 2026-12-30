@@ -1,0 +1,54 @@
+@startuml 04_c4_deployment_physical
+!include <C4/C4_Deployment>
+
+LAYOUT_WITH_LEGEND()
+skinparam linetype polyline
+skinparam ranksep 50
+skinparam nodesep 35
+
+title Diagrama de Despliegue Físico: Nube y Terminal Móvil (Edge)
+
+Deployment_Node(cloud_infra, "Infraestructura Cloud", "Servidor Linux Ubuntu 22.04 LTS (x86_64)") {
+    Deployment_Node(docker_env, "Docker Engine / Runtime", "Contenedores OCI Aislados") {
+        Container(nginx_proxy, "Nginx Reverse Proxy", "Nginx", "Terminación TLS 1.3 y enrutamiento.")
+        Container(fastapi_backend, "Backend Application Server", "Python >= 3.10 / FastAPI", "Aloja los servicios de generación, revisión y sincronización.")
+        ContainerDb(postgres_pgvector, "PostgreSQL 16 Database", "PostgreSQL + pgvector", "Persistencia central y búsqueda de embeddings RAG.")
+        Container(bundle_disk, "Volumen de Bundles", "POSIX File Storage", "Archivos .bundle con media/ y sumas SHA-256; material y medios del docente.")
+    }
+}
+
+Deployment_Node(external_cloud_ai, "Servicios Externos de IA", "Infraestructura de Proveedores LLM") {
+    System_Ext(deepseek_openai, "APIs Comerciales de IA", "Endpoints HTTPS (DeepSeek / OpenAI / Gemini): texto e imágenes")
+}
+
+Deployment_Node(mobile_device, "Dispositivo Móvil del Estudiante", "Smartphone Android 10+ (arm64-v8a)") {
+    Deployment_Node(android_os, "Android Operating System", "Android Runtime (ART) / Linux Kernel") {
+        Container(app_android, "Proceso de la App Educativa", "JVM / Kotlin", "Ejecuta UI Compose, Motor de Adaptación y Room DB.")
+        Deployment_Node(native_libs, "Capa Nativa (JNI)", "C++ Shared Objects (.so)") {
+            Container(llama_so, "libllama.so", "llama.cpp con ARM NEON", "Motor de inferencia cuantizada Q4_K_M.")
+        }
+        Deployment_Node(flash_storage, "Almacenamiento Interno (Flash)", "eMMC 5.1 / UFS 2.1") {
+            ContainerDb(sqlite_file, "thesis_education.db", "Archivo SQLite local", "Base de datos embebida con outbox y grafos.")
+            Container(model_gguf, "model_q4.gguf", "Archivo de Pesos SLM (~1.1 GB)", "Pesos del modelo cuantizado (solo en RAM >= 3GB).")
+        }
+    }
+}
+
+Deployment_Node(back_infra, "Servidor de Modelos del Backend Propio (BACK)", "Servidor Linux del proyecto, publicado en internet (opcional)") {
+    Container(back_llm, "Servidor de Modelo Auto-hospedado", "Ollama / vLLM / llama.cpp server", "Expone API compatible OpenAI; atiende generación y retroalimentación antes de la nube.")
+}
+
+Rel(app_android, llama_so, "Invocación de inferencia restringida", "JNI Native Calls")
+Rel(app_android, sqlite_file, "Lectura y escritura transaccional", "Room SQLite API")
+Rel(llama_so, model_gguf, "Lectura de tensores en memoria (mmap)", "POSIX read")
+
+Rel(nginx_proxy, fastapi_backend, "Proxy inverso", "HTTP / Unix Socket")
+Rel(fastapi_backend, postgres_pgvector, "Consultas y persistencia", "TCP / Puerto 5432")
+Rel(fastapi_backend, bundle_disk, "Lectura y escritura de bundles", "POSIX I/O")
+Rel(fastapi_backend, back_llm, "1.er intento de generación (BACK)", "HTTPS")
+Rel(fastapi_backend, deepseek_openai, "2.º intento (NUBE) e imágenes a pedido del docente", "HTTPS / Puerto 443")
+Rel(app_android, back_llm, "Retroalimentación inteligente si EDGE no califica y hay internet", "HTTPS / Puerto 443")
+
+Rel(app_android, nginx_proxy, "Sincronización asíncrona eventual (cuando hay red)", "HTTPS / TLS 1.3")
+
+@enduml

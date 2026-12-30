@@ -1,0 +1,1548 @@
+{
+  "run_id": "run_3",
+  "started_at": "2026-11-25T02:35:43.587107+00:00",
+  "config": {
+    "objective_id": "math-quadratic-equations-10mo",
+    "objective": "Resolver problemas mediante ecuaciones de segundo grado con una incógnita, aplicando factoreo, completación de cuadrados o la fórmula general para hallar sus raíces.",
+    "subject": "MATHEMATICS",
+    "grade_level": "EGB_SUPERIOR_10MO",
+    "bloom_target": "APPLY",
+    "requested_artifact_types": [
+      "THEORETICAL_EXPLANATION",
+      "CONTEXTUAL_ANALOGY",
+      "WORKED_EXAMPLE",
+      "PRACTICE_EXERCISE",
+      "FORMATIVE_ASSESSMENT"
+    ],
+    "run_index": 3,
+    "cache_state": "warm_expected",
+    "arm_order": "skeleton_first",
+    "arms": "both",
+    "code": {
+      "commit": "8b4934a29ae949ebd3b98f128b008f5c66329833",
+      "dirty": false
+    },
+    "python": "3.14.10",
+    "platform": "Linux-7.3.5-2-cachyos-x86_64-with-glibc2.44",
+    "model": "openai:gpt-6-luna",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.2,
+    "send_sampling_params": false,
+    "ignored_sampling_params": [],
+    "reasoning_mode": "valor por defecto del proveedor",
+    "max_regeneration_retries": 3,
+    "max_tokens": 40960,
+    "max_tokens_by_call": {
+      "skeleton": 40960,
+      "node": 40960
+    },
+    "input_cost_per_million_usd": 0.1,
+    "output_cost_per_million_usd": 0.5,
+    "cached_input_cost_per_million_usd": 0.01,
+    "off_peak": null,
+    "back_tier_configured": false,
+    "back_tier_used": false,
+    "prompt_versions": {
+      "skeleton": "skeleton-v1",
+      "node": "node-v1",
+      "one_shot": "bundle-v1"
+    },
+    "prompt_registry": {
+      "cloud.skeleton": {
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c"
+      },
+      "cloud.node": {
+        "prompt_id": "cloud.node",
+        "prompt_version": "node-v1",
+        "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340"
+      },
+      "cloud.generation": {
+        "prompt_id": "cloud.generation",
+        "prompt_version": "bundle-v1",
+        "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc"
+      },
+      "cloud.regeneration": {
+        "prompt_id": "cloud.regeneration",
+        "prompt_version": "regeneration-v3",
+        "prompt_sha256": "5cf7a26dee0fc26a2d99ee389a52d8732a75647ade37c446052729360c1fb830"
+      },
+      "cloud.video_brief": {
+        "prompt_id": "cloud.video_brief",
+        "prompt_version": "video-brief-v1",
+        "prompt_sha256": "bfb24fd5be764ff830190067ece8e422981d02d38a67ae091548f61f2df9d2a4"
+      },
+      "cloud.image": {
+        "prompt_id": "cloud.image",
+        "prompt_version": "image-v1",
+        "prompt_sha256": "318f016b552448b364665af719794fd1eaac83430c346305ab6da911909888ff"
+      },
+      "cloud.feedback_correction": {
+        "prompt_id": "cloud.feedback_correction",
+        "prompt_version": "feedback-correction-v3",
+        "prompt_sha256": "27465df56f9e6f94398a1b47ed2f05eef66330f80acae87bd0d862d3118de8df"
+      }
+    },
+    "pricing_note": "Costo orientativo del modelo: $0.1/M tokens de entrada y $0.5/M de salida."
+  },
+  "rag": {
+    "fragment_count": 3,
+    "fragments": [
+      {
+        "curriculum_standard_code": "M.4.1.59",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 392. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.6114,
+        "documented_misconceptions": [
+          {
+            "type": "FACTORING_ONLY_METHOD",
+            "description": "Asociar la ecuación de segundo grado solo con el factoreo y abandonar el problema cuando el trinomio no se factoriza con números enteros, en lugar de usar la fórmula general o la completación de cuadrados.",
+            "source": "Didiş Kabar (2018), Secondary School Students' Conception of Quadratic Equations with One Unknown, International Journal for Mathematics Teaching and Learning 19(1), pp. 120-121. https://doi.org/10.4256/ijmtl.v19i1.94"
+          },
+          {
+            "type": "EXPRESSION_AS_EQUATION",
+            "description": "Confundir una expresión cuadrática con una ecuación: escribir x² + x − 12 sin el signo igual y tratarla como ecuación por resolver.",
+            "source": "Didiş Kabar (2018), pp. 120-121 y 125. https://doi.org/10.4256/ijmtl.v19i1.94"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.59: Resolver la ecuación de segundo grado con una incógnita de manera analítica (por factoreo, completación de cuadrados, fórmula binomial) en la solución de problemas. Criterio de evaluación CE.M.4.3: Define funciones elementales (función real, función cuadrática), reconoce sus representaciones, propiedades y fórmulas algebraicas, analiza la importancia de ejes, unidades, dominio y escalas, y resuelve problemas que pueden ser modelados a través de funcio"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.56",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 391. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.213,
+        "documented_misconceptions": [
+          {
+            "type": "VARIABLE_SINGLE_VALUE",
+            "description": "Tratar la variable como una etiqueta o un valor fijo, sin definir qué cantidad representa en el enunciado ni permitir que tome distintos valores.",
+            "source": "Booth et al. (2014), p. 1 and Table 3 (variable errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "EQUALS_AS_OPERATOR",
+            "description": "Plantear una igualdad como una secuencia de operaciones sin mantener la equivalencia entre las dos expresiones del enunciado.",
+            "source": "Booth et al. (2014), Table 3 (equality/inequality errors). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.56: Resolver y plantear problemas de texto con enunciados que involucren funciones lineales y sistemas de dos ecuaciones lineales con dos incógnitas; e interpretar y juzgar la validez de las soluciones obtenidas dentro del contexto del problema. Criterio de evaluación CE.M.4.3: Define funciones elementales (función real, función cuadrática), reconoce sus representaciones, propiedades y fórmulas algebraicas, analiza la importancia de ejes, unidades, domini"
+      },
+      {
+        "curriculum_standard_code": "M.4.1.55",
+        "official_source": "Currículo Nacional de Educación General Básica Superior, Matemática (MINEDUC, 2019), p. 391. https://educacion.gob.ec/wp-content/uploads/downloads/2019/09/EGB-Superior.pdf",
+        "relevance_score": 0.1835,
+        "documented_misconceptions": [
+          {
+            "type": "SOLVE_FOR_ONE_VARIABLE_ONLY",
+            "description": "Resolver solo una de las dos incógnitas y no completar el par ordenado que satisface ambas ecuaciones.",
+            "source": "Booth et al. (2014), Table 3 (variable errors: 'solving for only one variable' in systems). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          },
+          {
+            "type": "ELIMINATION_SIGN_ERROR",
+            "description": "Eliminar términos sin alinear las variables o sin cambiar el signo de toda la ecuación, y obtener un valor que no satisface el sistema original.",
+            "source": "Booth et al. (2014), Table 3 (negative sign errors were the most frequent in systems of equations). https://files.eric.ed.gov/fulltext/EJ1059995.pdf"
+          }
+        ],
+        "content_text": "Destreza con Criterio de Desempeño M.4.1.55: Resolver un sistema de dos ecuaciones lineales con dos incógnitas de manera algebraica, utilizando los métodos de determinante (Cramer), de igualación, y de eliminación gaussiana. Criterio de evaluación CE.M.4.3: Define funciones elementales (función real, función cuadrática), reconoce sus representaciones, propiedades y fórmulas algebraicas, analiza la importancia de ejes, unidades, dominio y escalas, y resuelve problemas que pueden ser modelados a t"
+      }
+    ]
+  },
+  "skeleton": {
+    "ok": true,
+    "wall_ms": 12339,
+    "prompt": {
+      "message_count": 4,
+      "characters": 11358,
+      "sha256": "ad6f734f48f2c2e92ae3d3e0120227ddd0581316d1a9ffc23ea7bf2bffb24838"
+    },
+    "metrics": {
+      "total_tokens_consumed": 4703,
+      "prompt_tokens": 2912,
+      "completion_tokens": 1791,
+      "reasoning_tokens": 446,
+      "text_completion_tokens": 1345,
+      "estimated_cost_usd": 0.000925,
+      "total_generation_time_ms": 12273,
+      "cache_hit_tokens": 2909,
+      "cache_miss_tokens": 3,
+      "regeneration_attempts": 1,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.skeleton",
+      "prompt_version": "skeleton-v1",
+      "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop"
+      ],
+      "price_periods": [
+        null
+      ],
+      "max_call_completion_tokens": 1791,
+      "validation_warnings": [
+        "El nodo 'Resolver ecuaciones cuadráticas por factoreo' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Resolver ecuaciones por completación de cuadrados' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Resolver ecuaciones mediante la fórmula general' (node_04) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+        "El nodo 'Resolver problemas mediante ecuaciones cuadráticas' (node_05) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+      ],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 12283
+        }
+      ],
+      "failed_attempts": []
+    },
+    "structure": {
+      "plan_id": "2220e8bd-edc3-4fa4-abc0-a73c525be1f6",
+      "title": "Resolución de ecuaciones de segundo grado con una incógnita",
+      "node_count": 5,
+      "edge_count": 4,
+      "artifact_count": 14,
+      "nodes": [
+        {
+          "node_id": "node_01",
+          "title": "Reconocer y organizar una ecuación cuadrática",
+          "node_type": "STANDARD",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "ecuacion_cuadratica_forma_estandar",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_01_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar los elementos de una ecuación de segundo grado y su organización para resolverla."
+            },
+            {
+              "artifact_id": "art_01_02",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Apoyar la comprensión de la igualdad y de las transformaciones que conservan sus soluciones."
+            },
+            {
+              "artifact_id": "art_01_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Verificar la distinción entre expresiones cuadráticas y ecuaciones de segundo grado."
+            }
+          ]
+        },
+        {
+          "node_id": "node_02",
+          "title": "Resolver ecuaciones cuadráticas por factoreo",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "resolucion_por_factoreo",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_02_01",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la aplicación ordenada del factoreo para obtener las raíces."
+            },
+            {
+              "artifact_id": "art_02_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar la resolución y comprobación de ecuaciones cuadráticas factorizables."
+            }
+          ]
+        },
+        {
+          "node_id": "node_03",
+          "title": "Resolver ecuaciones por completación de cuadrados",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "resolucion_por_completacion_cuadrados",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_03_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Organizar los pasos de la completación de cuadrados para hallar las raíces."
+            },
+            {
+              "artifact_id": "art_03_02",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Mostrar la aplicación del método en una ecuación de segundo grado."
+            },
+            {
+              "artifact_id": "art_03_03",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Ejercitar la aplicación del método y la verificación de las soluciones."
+            }
+          ]
+        },
+        {
+          "node_id": "node_04",
+          "title": "Resolver ecuaciones mediante la fórmula general",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "resolucion_por_formula_general",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_04_01",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "purpose": "Presentar la fórmula general y el orden de aplicación para resolver ecuaciones."
+            },
+            {
+              "artifact_id": "art_04_02",
+              "artifact_type": "WORKED_EXAMPLE",
+              "purpose": "Modelar la sustitución de datos y el cálculo de las raíces con la fórmula general."
+            },
+            {
+              "artifact_id": "art_04_03",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar el uso de la fórmula general y comprobar las raíces obtenidas."
+            }
+          ]
+        },
+        {
+          "node_id": "node_05",
+          "title": "Resolver problemas mediante ecuaciones cuadráticas",
+          "node_type": "STANDARD",
+          "bloom_level": "APPLY",
+          "concept_key": "problemas_con_ecuaciones_cuadraticas",
+          "mastery_threshold": 0.7,
+          "artifacts": [
+            {
+              "artifact_id": "art_05_01",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "purpose": "Vincular las raíces de una ecuación con las posibles respuestas de una situación contextualizada."
+            },
+            {
+              "artifact_id": "art_05_02",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "purpose": "Practicar el planteamiento, la resolución y la interpretación de problemas con ecuaciones cuadráticas."
+            },
+            {
+              "artifact_id": "art_05_03",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "purpose": "Comprobar la elección y aplicación de un método y la interpretación de las soluciones en contexto."
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01",
+          "target": "node_02",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_02",
+          "target": "node_03",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03",
+          "target": "node_04",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_04",
+          "target": "node_05",
+          "type": "PREREQUISITE"
+        }
+      ],
+      "rag_source_references": [
+        "M.4.1.59",
+        "M.4.1.56",
+        "M.4.1.55"
+      ]
+    }
+  },
+  "skeleton_first": {
+    "ok": true,
+    "plan_status": "MATERIALIZED",
+    "skeleton": {
+      "ok": true,
+      "wall_ms": 12339,
+      "prompt": {
+        "message_count": 4,
+        "characters": 11358,
+        "sha256": "ad6f734f48f2c2e92ae3d3e0120227ddd0581316d1a9ffc23ea7bf2bffb24838"
+      },
+      "metrics": {
+        "total_tokens_consumed": 4703,
+        "prompt_tokens": 2912,
+        "completion_tokens": 1791,
+        "reasoning_tokens": 446,
+        "text_completion_tokens": 1345,
+        "estimated_cost_usd": 0.000925,
+        "total_generation_time_ms": 12273,
+        "cache_hit_tokens": 2909,
+        "cache_miss_tokens": 3,
+        "regeneration_attempts": 1,
+        "validation_passed": true,
+        "tier_used": "CLOUD",
+        "model_used": "gpt-6-luna",
+        "prompt_id": "cloud.skeleton",
+        "prompt_version": "skeleton-v1",
+        "prompt_sha256": "0ec9dc224071d764807093dc796551c1da0fec1e9a3e5564787720c605426b4c",
+        "truncated_calls": 0,
+        "params_sent": {
+          "response_format": "json_object",
+          "max_tokens": 40960
+        },
+        "params_documented_ignored": [],
+        "reasoning_mode": "valor por defecto del proveedor",
+        "served_model": "gpt-6-luna",
+        "max_tokens_param": "max_completion_tokens",
+        "finish_reasons": [
+          "stop"
+        ],
+        "price_periods": [
+          null
+        ],
+        "max_call_completion_tokens": 1791,
+        "validation_warnings": [
+          "El nodo 'Resolver ecuaciones cuadráticas por factoreo' (node_02) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Resolver ecuaciones por completación de cuadrados' (node_03) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Resolver ecuaciones mediante la fórmula general' (node_04) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar.",
+          "El nodo 'Resolver problemas mediante ecuaciones cuadráticas' (node_05) no tiene un nodo de refuerzo: si el estudiante no alcanza el dominio, solo recibirá pistas para reintentar."
+        ],
+        "tier_trace": [
+          {
+            "tier": "BACK",
+            "outcome": "SKIPPED_UNAVAILABLE",
+            "detail": "",
+            "latency_ms": 0
+          },
+          {
+            "tier": "CLOUD",
+            "outcome": "SUCCEEDED",
+            "detail": "",
+            "latency_ms": 12283
+          }
+        ],
+        "failed_attempts": []
+      },
+      "structure": {
+        "plan_id": "2220e8bd-edc3-4fa4-abc0-a73c525be1f6",
+        "title": "Resolución de ecuaciones de segundo grado con una incógnita",
+        "node_count": 5,
+        "edge_count": 4,
+        "artifact_count": 14,
+        "nodes": [
+          {
+            "node_id": "node_01",
+            "title": "Reconocer y organizar una ecuación cuadrática",
+            "node_type": "STANDARD",
+            "bloom_level": "UNDERSTAND",
+            "concept_key": "ecuacion_cuadratica_forma_estandar",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_01_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar los elementos de una ecuación de segundo grado y su organización para resolverla."
+              },
+              {
+                "artifact_id": "art_01_02",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Apoyar la comprensión de la igualdad y de las transformaciones que conservan sus soluciones."
+              },
+              {
+                "artifact_id": "art_01_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Verificar la distinción entre expresiones cuadráticas y ecuaciones de segundo grado."
+              }
+            ]
+          },
+          {
+            "node_id": "node_02",
+            "title": "Resolver ecuaciones cuadráticas por factoreo",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "resolucion_por_factoreo",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_02_01",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la aplicación ordenada del factoreo para obtener las raíces."
+              },
+              {
+                "artifact_id": "art_02_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar la resolución y comprobación de ecuaciones cuadráticas factorizables."
+              }
+            ]
+          },
+          {
+            "node_id": "node_03",
+            "title": "Resolver ecuaciones por completación de cuadrados",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "resolucion_por_completacion_cuadrados",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_03_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Organizar los pasos de la completación de cuadrados para hallar las raíces."
+              },
+              {
+                "artifact_id": "art_03_02",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Mostrar la aplicación del método en una ecuación de segundo grado."
+              },
+              {
+                "artifact_id": "art_03_03",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Ejercitar la aplicación del método y la verificación de las soluciones."
+              }
+            ]
+          },
+          {
+            "node_id": "node_04",
+            "title": "Resolver ecuaciones mediante la fórmula general",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "resolucion_por_formula_general",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_04_01",
+                "artifact_type": "THEORETICAL_EXPLANATION",
+                "purpose": "Presentar la fórmula general y el orden de aplicación para resolver ecuaciones."
+              },
+              {
+                "artifact_id": "art_04_02",
+                "artifact_type": "WORKED_EXAMPLE",
+                "purpose": "Modelar la sustitución de datos y el cálculo de las raíces con la fórmula general."
+              },
+              {
+                "artifact_id": "art_04_03",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar el uso de la fórmula general y comprobar las raíces obtenidas."
+              }
+            ]
+          },
+          {
+            "node_id": "node_05",
+            "title": "Resolver problemas mediante ecuaciones cuadráticas",
+            "node_type": "STANDARD",
+            "bloom_level": "APPLY",
+            "concept_key": "problemas_con_ecuaciones_cuadraticas",
+            "mastery_threshold": 0.7,
+            "artifacts": [
+              {
+                "artifact_id": "art_05_01",
+                "artifact_type": "CONTEXTUAL_ANALOGY",
+                "purpose": "Vincular las raíces de una ecuación con las posibles respuestas de una situación contextualizada."
+              },
+              {
+                "artifact_id": "art_05_02",
+                "artifact_type": "PRACTICE_EXERCISE",
+                "purpose": "Practicar el planteamiento, la resolución y la interpretación de problemas con ecuaciones cuadráticas."
+              },
+              {
+                "artifact_id": "art_05_03",
+                "artifact_type": "FORMATIVE_ASSESSMENT",
+                "purpose": "Comprobar la elección y aplicación de un método y la interpretación de las soluciones en contexto."
+              }
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "source": "node_01",
+            "target": "node_02",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_02",
+            "target": "node_03",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_03",
+            "target": "node_04",
+            "type": "PREREQUISITE"
+          },
+          {
+            "source": "node_04",
+            "target": "node_05",
+            "type": "PREREQUISITE"
+          }
+        ],
+        "rag_source_references": [
+          "M.4.1.59",
+          "M.4.1.56",
+          "M.4.1.55"
+        ]
+      }
+    },
+    "materialization": {
+      "ok": true,
+      "wall_ms": 42767,
+      "job_id": "3283c9b9-ede7-4ff2-a567-f8b5af877486",
+      "status": "COMPLETED",
+      "error": null,
+      "totals": {
+        "nodes_completed": 5,
+        "nodes_pending": 0,
+        "nodes_failed": 0,
+        "attempts": 5,
+        "prompt_tokens": 19075,
+        "completion_tokens": 6162,
+        "reasoning_tokens": 2633,
+        "text_completion_tokens": 3529,
+        "total_tokens": 25237,
+        "total_generation_time_ms": 42704,
+        "estimated_cost_usd": 0.004988,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 19075
+      },
+      "per_node": [
+        {
+          "node_id": "node_01",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_01_01",
+            "art_01_02",
+            "art_01_03"
+          ],
+          "wall_ms": 8361,
+          "prompt": {
+            "message_count": 4,
+            "characters": 14059,
+            "sha256": "20f6b5620ed4d4141f489553230c0d752fae7bb07a6c86df2f240612af3108fc"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4954,
+            "prompt_tokens": 3622,
+            "completion_tokens": 1332,
+            "reasoning_tokens": 562,
+            "text_completion_tokens": 770,
+            "estimated_cost_usd": 0.001028,
+            "total_generation_time_ms": 8358,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3622,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1332,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 8359
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [],
+            "misconceptions": [],
+            "prerequisite_edge_count": 0,
+            "previous_node_id": null,
+            "previous_generated": false,
+            "previous_excerpt_chars": 0
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_02",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_02_01",
+            "art_02_02"
+          ],
+          "wall_ms": 5799,
+          "prompt": {
+            "message_count": 4,
+            "characters": 14744,
+            "sha256": "091edec27f357992363ddff459dd78a77097b60b7b4e09c476b50f1356708d4f"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4566,
+            "prompt_tokens": 3774,
+            "completion_tokens": 792,
+            "reasoning_tokens": 370,
+            "text_completion_tokens": 422,
+            "estimated_cost_usd": 0.000773,
+            "total_generation_time_ms": 5796,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3774,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 792,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 5797
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "ecuacion_cuadratica_forma_estandar"
+            ],
+            "misconceptions": [
+              "EXPRESSION_AS_EQUATION",
+              "DEGREE_IDENTIFICATION_ERROR"
+            ],
+            "prerequisite_edge_count": 1,
+            "previous_node_id": "node_01",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_03",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_03_01",
+            "art_03_02",
+            "art_03_03"
+          ],
+          "wall_ms": 10086,
+          "prompt": {
+            "message_count": 4,
+            "characters": 14766,
+            "sha256": "8c3f229cea18225adad50d2c02bec7205f0db0aed8f6b7d26552b1cf59e70365"
+          },
+          "metrics": {
+            "total_tokens_consumed": 5083,
+            "prompt_tokens": 3834,
+            "completion_tokens": 1249,
+            "reasoning_tokens": 608,
+            "text_completion_tokens": 641,
+            "estimated_cost_usd": 0.001008,
+            "total_generation_time_ms": 10083,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3834,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1249,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 10084
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "ecuacion_cuadratica_forma_estandar",
+              "resolucion_por_factoreo"
+            ],
+            "misconceptions": [
+              "EXPRESSION_AS_EQUATION",
+              "DEGREE_IDENTIFICATION_ERROR"
+            ],
+            "prerequisite_edge_count": 2,
+            "previous_node_id": "node_02",
+            "previous_generated": true,
+            "previous_excerpt_chars": 636
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_04",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_04_01",
+            "art_04_02",
+            "art_04_03"
+          ],
+          "wall_ms": 7343,
+          "prompt": {
+            "message_count": 4,
+            "characters": 15167,
+            "sha256": "90212dc949f3c2003f76441c835ad8a63048ff88c5a2414fca351dcac21a9f72"
+          },
+          "metrics": {
+            "total_tokens_consumed": 4982,
+            "prompt_tokens": 3904,
+            "completion_tokens": 1078,
+            "reasoning_tokens": 512,
+            "text_completion_tokens": 566,
+            "estimated_cost_usd": 0.000929,
+            "total_generation_time_ms": 7341,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3904,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1078,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 7342
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "ecuacion_cuadratica_forma_estandar",
+              "resolucion_por_factoreo",
+              "resolucion_por_completacion_cuadrados"
+            ],
+            "misconceptions": [
+              "EXPRESSION_AS_EQUATION",
+              "DEGREE_IDENTIFICATION_ERROR"
+            ],
+            "prerequisite_edge_count": 3,
+            "previous_node_id": "node_03",
+            "previous_generated": true,
+            "previous_excerpt_chars": 900
+          },
+          "error": null
+        },
+        {
+          "node_id": "node_05",
+          "status": "SUCCEEDED",
+          "attempts": 1,
+          "artifacts": [
+            "art_05_01",
+            "art_05_02",
+            "art_05_03"
+          ],
+          "wall_ms": 11129,
+          "prompt": {
+            "message_count": 4,
+            "characters": 15130,
+            "sha256": "62adb0602871c55fa819c63a123e671cd34248a82de334cb04f06d1ef7eff235"
+          },
+          "metrics": {
+            "total_tokens_consumed": 5652,
+            "prompt_tokens": 3941,
+            "completion_tokens": 1711,
+            "reasoning_tokens": 581,
+            "text_completion_tokens": 1130,
+            "estimated_cost_usd": 0.00125,
+            "total_generation_time_ms": 11126,
+            "cache_hit_tokens": 0,
+            "cache_miss_tokens": 3941,
+            "regeneration_attempts": 1,
+            "validation_passed": true,
+            "tier_used": "CLOUD",
+            "model_used": "gpt-6-luna",
+            "prompt_id": "cloud.node",
+            "prompt_version": "node-v1",
+            "prompt_sha256": "f2b8c1de9e63680a74252f1be5fe069d004d266d566adaebe0ce04fcf5714340",
+            "truncated_calls": 0,
+            "params_sent": {
+              "response_format": "json_object",
+              "max_tokens": 40960
+            },
+            "params_documented_ignored": [],
+            "reasoning_mode": "valor por defecto del proveedor",
+            "served_model": "gpt-6-luna",
+            "max_tokens_param": "max_completion_tokens",
+            "finish_reasons": [
+              "stop"
+            ],
+            "price_periods": [
+              null
+            ],
+            "max_call_completion_tokens": 1711,
+            "validation_warnings": [],
+            "tier_trace": [
+              {
+                "tier": "BACK",
+                "outcome": "SKIPPED_UNAVAILABLE",
+                "detail": "",
+                "latency_ms": 0
+              },
+              {
+                "tier": "CLOUD",
+                "outcome": "SUCCEEDED",
+                "detail": "",
+                "latency_ms": 11127
+              }
+            ],
+            "failed_attempts": []
+          },
+          "continuity": {
+            "concept_keys": [
+              "ecuacion_cuadratica_forma_estandar",
+              "resolucion_por_factoreo",
+              "resolucion_por_completacion_cuadrados",
+              "resolucion_por_formula_general"
+            ],
+            "misconceptions": [
+              "EXPRESSION_AS_EQUATION",
+              "DEGREE_IDENTIFICATION_ERROR"
+            ],
+            "prerequisite_edge_count": 4,
+            "previous_node_id": "node_04",
+            "previous_generated": true,
+            "previous_excerpt_chars": 901
+          },
+          "error": null
+        }
+      ],
+      "draft": {
+        "draft_id": "be6b8806-9167-4646-bb32-8df32a780bef",
+        "status": "PENDING_REVIEW",
+        "source_plan_id": "2220e8bd-edc3-4fa4-abc0-a73c525be1f6",
+        "bundle": {
+          "bundle_id": "3d4935fe-3321-4f86-95ca-bcdd8226cce0",
+          "version": 1,
+          "node_count": 5,
+          "edge_count": 4,
+          "artifact_count": 14,
+          "artifact_types": [
+            "CONTEXTUAL_ANALOGY",
+            "FORMATIVE_ASSESSMENT",
+            "PRACTICE_EXERCISE",
+            "THEORETICAL_EXPLANATION",
+            "WORKED_EXAMPLE"
+          ],
+          "word_count": 932,
+          "nodes": [
+            {
+              "node_id": "node_01",
+              "title": "Reconocer y organizar una ecuación cuadrática",
+              "bloom_level": "UNDERSTAND",
+              "concept_key": "ecuacion_cuadratica_forma_estandar",
+              "artifacts": [
+                {
+                  "artifact_id": "art_01_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 485
+                },
+                {
+                  "artifact_id": "art_01_02",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 404
+                },
+                {
+                  "artifact_id": "art_01_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 94
+                }
+              ]
+            },
+            {
+              "node_id": "node_02",
+              "title": "Resolver ecuaciones cuadráticas por factoreo",
+              "bloom_level": "APPLY",
+              "concept_key": "resolucion_por_factoreo",
+              "artifacts": [
+                {
+                  "artifact_id": "art_02_01",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 415
+                },
+                {
+                  "artifact_id": "art_02_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 159
+                }
+              ]
+            },
+            {
+              "node_id": "node_03",
+              "title": "Resolver ecuaciones por completación de cuadrados",
+              "bloom_level": "APPLY",
+              "concept_key": "resolucion_por_completacion_cuadrados",
+              "artifacts": [
+                {
+                  "artifact_id": "art_03_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 673
+                },
+                {
+                  "artifact_id": "art_03_02",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 463
+                },
+                {
+                  "artifact_id": "art_03_03",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 249
+                }
+              ]
+            },
+            {
+              "node_id": "node_04",
+              "title": "Resolver ecuaciones mediante la fórmula general",
+              "bloom_level": "APPLY",
+              "concept_key": "resolucion_por_formula_general",
+              "artifacts": [
+                {
+                  "artifact_id": "art_04_01",
+                  "artifact_type": "THEORETICAL_EXPLANATION",
+                  "characters": 487
+                },
+                {
+                  "artifact_id": "art_04_02",
+                  "artifact_type": "WORKED_EXAMPLE",
+                  "characters": 371
+                },
+                {
+                  "artifact_id": "art_04_03",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 178
+                }
+              ]
+            },
+            {
+              "node_id": "node_05",
+              "title": "Resolver problemas mediante ecuaciones cuadráticas",
+              "bloom_level": "APPLY",
+              "concept_key": "problemas_con_ecuaciones_cuadraticas",
+              "artifacts": [
+                {
+                  "artifact_id": "art_05_01",
+                  "artifact_type": "CONTEXTUAL_ANALOGY",
+                  "characters": 402
+                },
+                {
+                  "artifact_id": "art_05_02",
+                  "artifact_type": "PRACTICE_EXERCISE",
+                  "characters": 326
+                },
+                {
+                  "artifact_id": "art_05_03",
+                  "artifact_type": "FORMATIVE_ASSESSMENT",
+                  "characters": 104
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "node_01",
+              "target": "node_02",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_02",
+              "target": "node_03",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_03",
+              "target": "node_04",
+              "type": "PREREQUISITE"
+            },
+            {
+              "source": "node_04",
+              "target": "node_05",
+              "type": "PREREQUISITE"
+            }
+          ]
+        },
+        "duplicate_metrics": {
+          "pair_count": 91,
+          "mean_jaccard": 0.1642,
+          "max_jaccard": 0.3478,
+          "pairs_over_0_5": 0,
+          "pairs_over_0_5_rate": 0.0,
+          "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+        },
+        "samples": [
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_01",
+            "artifact_type": "THEORETICAL_EXPLANATION",
+            "excerpt": "Una ecuación de segundo grado con una incógnita contiene la incógnita elevada al cuadrado y tiene signo de igualdad. Su forma estándar es ax² + bx + c = 0, donde a, b y c son números y a ≠ 0. La condición a ≠ 0 asegura que el término cuadrático esté presente. Para organizar una ecuación en esta forma, reúne todos los términos en un lado y deja 0 en el otro. En cambio, x² + x − 12 es una expresión: no tiene signo de igualdad y, por sí sola, no es una ecuación que se pueda resolver."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_02",
+            "artifact_type": "CONTEXTUAL_ANALOGY",
+            "excerpt": "Piensa en una ecuación como una balanza equilibrada: el signo igual representa que ambos lados tienen el mismo valor. Si haces la misma operación en los dos lados, el equilibrio se mantiene y las soluciones de la ecuación no cambian. Para organizarla en forma estándar, puedes reunir los términos en un lado y dejar cero en el otro; es como cambiar la disposición de los objetos sin perder el equilibrio."
+          },
+          {
+            "node_id": "node_01",
+            "artifact_id": "art_01_03",
+            "artifact_type": "FORMATIVE_ASSESSMENT",
+            "excerpt": "Identifica cuál de las siguientes opciones es una ecuación de segundo grado con una incógnita."
+          }
+        ]
+      },
+      "approval": {
+        "ok": true,
+        "wall_ms": 8,
+        "status": "APPROVED",
+        "published_sha256": "4a75326e7cbfe71b7d994a315796e91741e367ce57ac625887e4c2f9bcf510d6"
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "wall_ms": 96726,
+    "prompt": {
+      "message_count": 4,
+      "characters": 11833,
+      "sha256": "ce6b57ed0b8cfb841f7196f8b4ac09f76c3f56e805444bde0d219af2c8d98424"
+    },
+    "metrics": {
+      "total_tokens_consumed": 45323,
+      "prompt_tokens": 27779,
+      "completion_tokens": 17544,
+      "reasoning_tokens": 2719,
+      "text_completion_tokens": 14825,
+      "estimated_cost_usd": 0.010135,
+      "total_generation_time_ms": 96696,
+      "cache_hit_tokens": 15710,
+      "cache_miss_tokens": 12069,
+      "regeneration_attempts": 3,
+      "validation_passed": true,
+      "tier_used": "CLOUD",
+      "model_used": "gpt-6-luna",
+      "prompt_id": "cloud.generation",
+      "prompt_version": "bundle-v1",
+      "prompt_sha256": "986bd789941dd5436094fec67a77c7c9b8eea4b2fb99761779dc78c088b4d5bc",
+      "truncated_calls": 0,
+      "params_sent": {
+        "response_format": "json_object",
+        "max_tokens": 40960
+      },
+      "params_documented_ignored": [],
+      "reasoning_mode": "valor por defecto del proveedor",
+      "served_model": "gpt-6-luna",
+      "max_tokens_param": "max_completion_tokens",
+      "finish_reasons": [
+        "stop",
+        "stop",
+        "stop"
+      ],
+      "price_periods": [
+        null,
+        null,
+        null
+      ],
+      "max_call_completion_tokens": 7504,
+      "validation_warnings": [],
+      "tier_trace": [
+        {
+          "tier": "BACK",
+          "outcome": "SKIPPED_UNAVAILABLE",
+          "detail": "",
+          "latency_ms": 0
+        },
+        {
+          "tier": "CLOUD",
+          "outcome": "SUCCEEDED",
+          "detail": "",
+          "latency_ms": 96724
+        }
+      ],
+      "failed_attempts": [
+        {
+          "attempt": 1,
+          "errors": [
+            "Campo 'edges.0.edge_type': 'CONDITIONAL' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'edges.1.edge_type': 'CONDITIONAL' is not one of ['PREREQUISITE', 'REMEDIATION_BRANCH', 'ACCELERATION_SHORTCUT']",
+            "Campo 'nodes.0.artifacts.0.content_payload.static_templates.0.feedback_category': 'CONCEPT_REINFORCEMENT' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.0.artifacts.1.content_payload.static_templates.0.feedback_category': 'CONTEXTUAL_SUPPORT' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.1.artifacts.0.content_payload.static_templates.0.feedback_category': 'METHOD_SUPPORT' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.1.artifacts.1.content_payload.static_templates.0.feedback_category': 'GUIDED_PRACTICE' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.3.artifacts.0.content_payload.static_templates.0.feedback_category': 'METHOD_SUPPORT' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.3.artifacts.1.content_payload.static_templates.0.feedback_category': 'SOLUTION_GUIDANCE' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.3.artifacts.2.content_payload.static_templates.0.feedback_category': 'METHOD_SELECTION' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']",
+            "Campo 'nodes.4.artifacts.1.content_payload.static_templates.0.feedback_category': 'CONTEXT_INTERPRETATION' is not one of ['CORRECT_REINFORCEMENT', 'MISCONCEPTION_REMEDIATION', 'SOCRATIC_HINT', 'GENERAL_ENCOURAGEMENT']"
+          ],
+          "total_tokens": 10698,
+          "generation_time_ms": 44509,
+          "completion_tokens": 7504,
+          "finish_reason": "stop",
+          "truncated": false
+        },
+        {
+          "attempt": 2,
+          "errors": [
+            "Campo 'nodes.4.node_type': 'ASSESSMENT' is not one of ['STANDARD', 'REMEDIATION', 'ACCELERATION', 'CHECKPOINT']"
+          ],
+          "total_tokens": 15076,
+          "generation_time_ms": 29921,
+          "completion_tokens": 5745,
+          "finish_reason": "stop",
+          "truncated": false
+        }
+      ]
+    },
+    "bundle": {
+      "bundle_id": "quadratic-equations-egb-10-apply-2026",
+      "version": 1,
+      "node_count": 5,
+      "edge_count": 5,
+      "artifact_count": 11,
+      "artifact_types": [
+        "CONTEXTUAL_ANALOGY",
+        "FORMATIVE_ASSESSMENT",
+        "PRACTICE_EXERCISE",
+        "THEORETICAL_EXPLANATION",
+        "WORKED_EXAMPLE"
+      ],
+      "word_count": 610,
+      "nodes": [
+        {
+          "node_id": "node_01_foundations",
+          "title": "Representar una situación con una ecuación cuadrática",
+          "bloom_level": "UNDERSTAND",
+          "concept_key": "quadratic_equation_modeling",
+          "artifacts": [
+            {
+              "artifact_id": "artifact_01_theory",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 563
+            },
+            {
+              "artifact_id": "artifact_02_analogy",
+              "artifact_type": "CONTEXTUAL_ANALOGY",
+              "characters": 363
+            },
+            {
+              "artifact_id": "artifact_03_diagnostic",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 137
+            }
+          ]
+        },
+        {
+          "node_id": "node_02_factoring",
+          "title": "Resolver por factoreo",
+          "bloom_level": "APPLY",
+          "concept_key": "quadratic_factoring",
+          "artifacts": [
+            {
+              "artifact_id": "artifact_04_factoring_example",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 383
+            },
+            {
+              "artifact_id": "artifact_05_factoring_practice",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 80
+            }
+          ]
+        },
+        {
+          "node_id": "node_03_completing_square",
+          "title": "Resolver mediante completación de cuadrados",
+          "bloom_level": "APPLY",
+          "concept_key": "quadratic_completing_square",
+          "artifacts": [
+            {
+              "artifact_id": "artifact_06_square_example",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 335
+            }
+          ]
+        },
+        {
+          "node_id": "node_04_general_formula",
+          "title": "Aplicar la fórmula general y elegir un método",
+          "bloom_level": "APPLY",
+          "concept_key": "quadratic_general_formula",
+          "artifacts": [
+            {
+              "artifact_id": "artifact_07_formula_explanation",
+              "artifact_type": "THEORETICAL_EXPLANATION",
+              "characters": 423
+            },
+            {
+              "artifact_id": "artifact_08_formula_example",
+              "artifact_type": "WORKED_EXAMPLE",
+              "characters": 322
+            },
+            {
+              "artifact_id": "artifact_09_method_practice",
+              "artifact_type": "PRACTICE_EXERCISE",
+              "characters": 121
+            }
+          ]
+        },
+        {
+          "node_id": "node_05_formative_assessment",
+          "title": "Evaluar y aplicar las estrategias de resolución",
+          "bloom_level": "APPLY",
+          "concept_key": "quadratic_methods_application",
+          "artifacts": [
+            {
+              "artifact_id": "artifact_10_assessment_formula",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 59
+            },
+            {
+              "artifact_id": "artifact_11_assessment_context",
+              "artifact_type": "FORMATIVE_ASSESSMENT",
+              "characters": 191
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "node_01_foundations",
+          "target": "node_02_factoring",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_01_foundations",
+          "target": "node_03_completing_square",
+          "type": "REMEDIATION_BRANCH"
+        },
+        {
+          "source": "node_02_factoring",
+          "target": "node_04_general_formula",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_03_completing_square",
+          "target": "node_04_general_formula",
+          "type": "PREREQUISITE"
+        },
+        {
+          "source": "node_04_general_formula",
+          "target": "node_05_formative_assessment",
+          "type": "PREREQUISITE"
+        }
+      ]
+    },
+    "schema_errors": [],
+    "duplicate_metrics": {
+      "pair_count": 55,
+      "mean_jaccard": 0.1326,
+      "max_jaccard": 0.3714,
+      "pairs_over_0_5": 0,
+      "pairs_over_0_5_rate": 0.0,
+      "note": "Métrica exploratoria: Jaccard de tokens sobre el texto de los artefactos."
+    },
+    "samples": [
+      {
+        "node_id": "node_01_foundations",
+        "artifact_id": "artifact_01_theory",
+        "artifact_type": "THEORETICAL_EXPLANATION",
+        "excerpt": "Una ecuación de segundo grado con una incógnita puede escribirse en la forma ax² + bx + c = 0, con a distinto de 0. Resolverla significa hallar los valores de la incógnita que hacen verdadera la igualdad. La destreza M.4.1.59 propone resolver estas ecuaciones analíticamente mediante factoreo, completación de cuadrados o fórmula binomial; en este camino se la presenta también como fórmula general. En problemas, primero define qué representa la incógnita, plantea una igualdad que represente la situación y luego resuelve e interpreta las raíces en el contexto."
+      },
+      {
+        "node_id": "node_01_foundations",
+        "artifact_id": "artifact_02_analogy",
+        "artifact_type": "CONTEXTUAL_ANALOGY",
+        "excerpt": "Piensa en diseñar un jardín rectangular cuyo ancho mide x metros y cuyo largo mide x + 3 metros. El área se obtiene multiplicando ancho por largo. Si el área es 40 m², el modelo es x(x + 3) = 40, que se puede escribir como x² + 3x − 40 = 0. La incógnita no es una etiqueta: representa una medida que debe permitir que la igualdad describa correctamente el jardín."
+      },
+      {
+        "node_id": "node_01_foundations",
+        "artifact_id": "artifact_03_diagnostic",
+        "artifact_type": "FORMATIVE_ASSESSMENT",
+        "excerpt": "El ancho de un rectángulo mide x metros, su largo mide x + 3 metros y su área es 40 m². ¿Cuál es el planteamiento correcto para hallar x?"
+      }
+    ]
+  },
+  "comparison": {
+    "available": true,
+    "skeleton_first": {
+      "tokens": 29940,
+      "prompt_tokens": 21987,
+      "completion_tokens": 7953,
+      "reasoning_tokens": 3079,
+      "cost_usd": 0.005913,
+      "cost_breakdown": {
+        "prompt_usd": 0.001937,
+        "completion_usd": 0.003976,
+        "total_usd": 0.005913,
+        "output_share": 0.6725
+      },
+      "generation_ms": 54977,
+      "wall_ms": 55106,
+      "attempts": 6,
+      "path_first_pass": true,
+      "cache_hit_tokens": 2909,
+      "cache_miss_tokens": 19078,
+      "node_count": 5,
+      "artifact_count": 14,
+      "words": 932,
+      "words_per_artifact": 66.6,
+      "cost_per_artifact": 0.000422,
+      "cost_per_1k_words": 0.006344,
+      "avg_node_ms": 8540.8,
+      "truncated_calls": 0,
+      "skeleton_wall_ms": 12339,
+      "slowest_node_ms": 11129
+    },
+    "one_shot": {
+      "tokens": 45323,
+      "prompt_tokens": 27779,
+      "completion_tokens": 17544,
+      "reasoning_tokens": 2719,
+      "cost_usd": 0.010135,
+      "cost_breakdown": {
+        "prompt_usd": 0.001364,
+        "completion_usd": 0.008772,
+        "total_usd": 0.010136,
+        "output_share": 0.8654
+      },
+      "generation_ms": 96696,
+      "wall_ms": 96726,
+      "attempts": 3,
+      "path_first_pass": false,
+      "cache_hit_tokens": 15710,
+      "cache_miss_tokens": 12069,
+      "node_count": 5,
+      "artifact_count": 11,
+      "words": 610,
+      "words_per_artifact": 55.5,
+      "cost_per_artifact": 0.000921,
+      "cost_per_1k_words": 0.016615
+    },
+    "ratios": {
+      "tokens": 0.6606,
+      "cost_usd": 0.5834,
+      "generation_ms": 0.5686,
+      "wall_ms": 0.5697,
+      "cost_per_1k_words": 0.3818,
+      "cost_per_artifact": 0.4582
+    }
+  },
+  "finished_at": "2026-11-25T02:38:15.541778+00:00",
+  "artifacts_files": {
+    "rag_context": {
+      "file": "rag_context.json",
+      "sha256": "9b4d948af74d19a9335a0b947bccf18614362d1ed5f162dbaf8d1e593d28455e"
+    },
+    "skeleton_first": {
+      "file": "bundle_skeleton_first.json",
+      "sha256": "a1918f46b6c66d15d0092a7034aa0d088643227511da67ee1930cce4b3f2ac20"
+    },
+    "one_shot": {
+      "file": "bundle_one_shot.json",
+      "sha256": "5b2025bc6a4e0dd7c41c949065643599c5024dc7ca3a39ae4bc2dd9c2b39cc94"
+    }
+  }
+}
